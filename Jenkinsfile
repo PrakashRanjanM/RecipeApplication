@@ -10,10 +10,10 @@ pipeline {
 
     stages {
                 
-        stage('Build User Service') {
+        stage('Build Recipe Service') {
             steps {
-                dir('user-service') {
-                    echo 'Building User Service Module..'
+                dir('recipe-service') {
+                    echo 'Building Recipe Service Module..'
                     sh 'chmod +x ./gradlew'
                     sh './gradlew clean build'
                     }
@@ -21,20 +21,20 @@ pipeline {
             }
 
         }
-         stage('Test User Service') {
+         stage('Test Recipe Service') {
             steps {
-                dir('user-service') {
-                    echo 'Testing User Service Module..'
+                dir('recipe-service') {
+                    echo 'Testing Recipe Service Module..'
                     sh './gradlew test'
                     }
                 
             }
 
         }
-        stage('Build User Service QA') {
+        stage('Build Recipe Service QA') {
             steps {
-                dir('user-service-qa') {
-                    echo 'Building User Service QA Module..'
+                dir('recipe-service-qa') {
+                    echo 'Building Recipe Service QA Module..'
                     sh 'chmod +x ./gradlew'
                     sh './gradlew clean build test'
                     }
