@@ -12,7 +12,7 @@ pipeline {
                 
         stage('Build Recipe Service') {
             steps {
-                dir('recipe-service') {
+                dir('recipe_service') {
                     echo 'Building Recipe Service Module..'
                     sh 'chmod +x ./gradlew'
                     sh './gradlew clean build'
@@ -23,7 +23,7 @@ pipeline {
         }
          stage('Test Recipe Service') {
             steps {
-                dir('recipe-service') {
+                dir('recipe_service') {
                     echo 'Testing Recipe Service Module..'
                     sh './gradlew test'
                     }
