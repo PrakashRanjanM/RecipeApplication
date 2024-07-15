@@ -33,7 +33,7 @@ pipeline {
         }
         stage('Build Recipe Service QA') {
             steps {
-                dir('recipe-service-qa') {
+                dir('recipe_qa') {
                     echo 'Building Recipe Service QA Module..'
                     sh 'chmod +x ./gradlew'
                     sh './gradlew clean build test'
