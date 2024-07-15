@@ -11,6 +11,7 @@ pipeline {
     stages {
                 
         stage('Build Recipe Service') {
+            echo 'Building Recipe Service Module..'
             steps {
                 dir('recipe_service') {
                     echo 'Building Recipe Service Module..'
