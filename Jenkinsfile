@@ -55,7 +55,7 @@ pipeline {
             stage('Test Recipe Platform UI') {
             steps {
                 dir('recipe_ui') {
-                    echo 'Testing Admin Service UI Module..'
+                    echo 'Testing Recipe Service UI Module..'
                     sh 'npm run test'                     
                     }
                 }
