@@ -21,7 +21,7 @@ public class RecipeEntity {
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
-    @Column(name = "description", nullable = false, length = 500)
+    @Column(name = "description", nullable = false, length = 5000)
     private String description;
 
     @Column(name = "category", nullable = false)
