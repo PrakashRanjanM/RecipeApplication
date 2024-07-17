@@ -1,6 +1,6 @@
 # Getting started
 
-## Recommended software:
+## Recommended software details:
 - Node 16.x or newer (https://nodejs.org/en/)
 - VSCode (https://code.visualstudio.com/), or other IDE with typescript support (like WebStorm)
 - yarn package manager (https://yarnpkg.com/en/)
