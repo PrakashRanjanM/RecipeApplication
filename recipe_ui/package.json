@@ -7,11 +7,12 @@
     "@epam/uui": "^5.8.1",
     "@epam/uui-components": "^5.8.1",
     "@epam/uui-core": "^5.8.1",
+    "ajv": "^8.17.1",
     "history": "^4.10.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^5.3.4",
-    "react-scripts": "5.0.1",
+    "react-scripts": "^5.0.1",
     "sass": "^1.57.1",
     "typescript": "4.9.3"
   },
