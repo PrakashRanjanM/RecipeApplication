@@ -1,0 +1,30 @@
+.form-container{
+    height: 100vh;
+    background-color: blanchedalmond;
+    display: flex;
+    justify-content: center;
+}
+
+.form{
+    height: auto; /* Changed to auto to scale with content */
+    width: 60vw;
+    padding: 20px; /* Added some padding */
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Added gap between form elements */
+}
+
+
+.form-container{
+    text-align: center;
+}
+
+.form textarea {
+    height: 100px; /* Larger height for description & ingredients */
+}
+
+.form input, .form select, .form textarea, .form button {
+    padding: 8px;
+    margin: 5px 0;
+    width: calc(100% - 16px); /* Full width minus padding */
+}
