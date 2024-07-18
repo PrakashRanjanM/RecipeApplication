@@ -33,30 +33,30 @@ class RecipeControllerTest {
 
     @Test
     void  testGetRecipeByName_ReturnsRecipeDto() throws Exception {
-        // Arrange
+
         RecipeDto expectedRecipeDto = GetTestObjects.getRecipeDto();
         when(recipeService.getRecipesByName(expectedRecipeDto.getName())).thenReturn(expectedRecipeDto);
 
         mockMvc = MockMvcBuilders.standaloneSetup(recipeController).build();
 
-        // Act & Assert
+
         mockMvc.perform(get("/recipes/{name}", expectedRecipeDto.getName())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().json(objectMapper.writeValueAsString(expectedRecipeDto)));
     }
 
-    //called with an invalid recipe name
+
     @Test
     void testGetRecipeByName_ThrowsException() throws Exception {
-        // Arrange
+
         String invalidRecipeName = "InvalidRecipe";
         when(recipeService.getRecipesByName(invalidRecipeName))
                 .thenThrow(new RecipeNotFoundException("Recipe with name " + invalidRecipeName + " not found"));
 
         mockMvc = MockMvcBuilders.standaloneSetup(recipeController).build();
 
-        // Act & Assert
+
         mockMvc.perform(get("/recipes/{name}", invalidRecipeName)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound()) // use isNotFound to check for 404 status code
