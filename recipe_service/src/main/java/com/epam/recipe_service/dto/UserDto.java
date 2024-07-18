@@ -19,11 +19,11 @@ public class UserDto {
     private Integer id;
 
     @NotBlank(message = "First Name should not be blank.")
-    @Length(max = 10,message = "Length Should not exceed 10 character")
+    @Length(max =15 ,message = "Length Should not exceed 15 character")
     private String firstName;
 
     @NotBlank(message = "Last Name should not be blank.")
-    @Length(max = 10,message = "Length Should not exceed 10 character")
+    @Length(max = 15,message = "Length Should not exceed 15 character")
     private String lastName;
 
     @Email(message = "Email should be valid.")
