@@ -37,4 +37,5 @@ public class RecipeEntity {
     private Integer servingSize;
 
 
+
 }
