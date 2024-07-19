@@ -1,6 +1,5 @@
 package com.epam.recipe_service.entity;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -2,7 +2,7 @@ package com.epam.recipe_service.controller;
 
 
 import com.epam.recipe_service.dto.UserDto;
-import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
+import com.epam.recipe_service.handler.PasswordDoesNotMatch;
 import com.epam.recipe_service.service.UserRegistrationServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +20,10 @@ public class UserRegistrationController {
     }
 
     @PostMapping
-    public ResponseEntity<UserDto> registerUser(@Valid @RequestBody UserDto userDto) throws PasswordDoesNotMatchException {
+    public ResponseEntity<UserDto> registerUser(@Valid @RequestBody UserDto userDto) throws PasswordDoesNotMatch {
         return userRegistrationService.registerUser(userDto);
     }
+
+
+
 }
