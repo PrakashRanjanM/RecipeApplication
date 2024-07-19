@@ -10,14 +10,19 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ExceptionResponseDto> handleInvalidArgumentOfUserDto(Exception e, WebRequest request){
+    public ResponseEntity<ExceptionResponseDto> handleInvalidArgumentOfUserDto(MethodArgumentNotValidException e, WebRequest request){
+        List<String> errorMessages = e.getBindingResult().getFieldErrors().stream()
+                .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
+                .toList();
+
         return new ResponseEntity<>(ExceptionResponseDto.builder()
                 .errorCode(HttpStatus.BAD_REQUEST)
-                .errorMessage(e.getLocalizedMessage())
+                .errorMessage(errorMessages)
                 .timestamp(LocalDateTime.now())
                 .requestedURI(request.getDescription(false))
                 .build(), HttpStatus.BAD_REQUEST);
