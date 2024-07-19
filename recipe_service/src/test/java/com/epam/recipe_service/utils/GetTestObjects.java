@@ -1,5 +1,10 @@
 package com.epam.recipe_service.utils;
 
+import com.epam.recipe_service.dto.RecipeDto;
+import com.epam.recipe_service.entity.RecipeEntity;
+
+import java.util.List;
+
 public class GetTestObjects {
     public static RecipeEntity getRecipeEntity() {
         return RecipeEntity.builder()
@@ -7,7 +12,7 @@ public class GetTestObjects {
                 .name("title")
                 .description("description")
                 .category("category")
-                .ingredientsList(null)
+                .ingredientsList(List.of("some", "Ingredients"))
                 .preparationTime(10)
                 .servingSize(2)
                 .build();
@@ -19,9 +24,10 @@ public class GetTestObjects {
                 .name("title")
                 .description("description")
                 .category("category")
-                .ingredientsList(null)
+                .ingredientsList(List.of("some", "Ingredients"))
                 .preparationTime(10)
                 .servingSize(2)
                 .build();
     }
+
 }
