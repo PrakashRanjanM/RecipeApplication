@@ -1,5 +1,6 @@
 package com.epam.recipe_service.service;
 
+<<<<<<< HEAD
 
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.Recipe;
@@ -15,10 +16,19 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 
+=======
+import com.epam.recipe_service.entity.RecipeEntity;
+import com.epam.recipe_service.handler.RecipeException;
+import com.epam.recipe_service.repository.RecipeRepository;
+
+import org.springframework.stereotype.Service;
+import java.util.List;
+>>>>>>> 2b0f9e8 (changed naming convention of test cases appropriately and created service and repository methods for GET API)
 
 @Service
 public class RecipeServiceImpl implements RecipeService {
 
+<<<<<<< HEAD
     private final ObjectMapper objectMapper;
     private final RecipeRepository recipeRepository;
 
@@ -103,4 +113,29 @@ public class RecipeServiceImpl implements RecipeService {
     }
 
 
+=======
+    private final RecipeRepository recipeRepository;
+
+    public RecipeServiceImpl(RecipeRepository recipeRepository) {
+        this.recipeRepository = recipeRepository;
+    }
+
+    @Override
+    public List<RecipeEntity> getAllRecipes() throws RecipeException {
+        List<RecipeEntity> recipes = recipeRepository.findAll();
+        if (recipes.isEmpty()) {
+            throw new RecipeException("No recipes found");
+        }
+        return recipes;
+    }
+
+    @Override
+    public List<RecipeEntity> getRecipesByCategory(String category) throws RecipeException {
+        List<RecipeEntity> recipes = recipeRepository.findByCategory(category);
+        if (recipes.isEmpty()) {
+            throw new RecipeException("No recipes found under category: " + category);
+        }
+        return recipes;
+    }
+>>>>>>> 2b0f9e8 (changed naming convention of test cases appropriately and created service and repository methods for GET API)
 }

@@ -255,7 +255,7 @@ class RecipeServiceImplTest {
     }
 
     @Test
-    void shouldThrowExceptionWhenNoRecipesFound() {
+    void shouldThrowException_whenNoRecipesFound() {
         when(recipeRepository.findAll()).thenReturn(Collections.emptyList());
 
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getAllRecipes());
@@ -274,7 +274,11 @@ class RecipeServiceImplTest {
     }
 
     @Test
+<<<<<<< HEAD
     void shouldThrowException_WhenNoRecipesFoundByCategory() {
+=======
+    void shouldThrowException_whenNoRecipesFoundByCategory() {
+>>>>>>> 2b0f9e8 (changed naming convention of test cases appropriately and created service and repository methods for GET API)
         String category = "Test";
         when(recipeRepository.findByCategory(category)).thenReturn(Collections.emptyList());
 

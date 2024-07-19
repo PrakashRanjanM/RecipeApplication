@@ -74,6 +74,7 @@ class RecipeControllerTest {
     }
 
     @Test
+<<<<<<< HEAD
     void getRecipeByPreparationTime_ShouldReturnRecipes() throws Exception {
 
         int time = 10;
@@ -234,6 +235,33 @@ class RecipeControllerTest {
         mockMvc.perform(get("/recipes/category?category={category}", category))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
+=======
+    void shouldReturnAllRecipes_whenGetAllRecipesIsCalled() throws RecipeException {
+        when(recipeService.getAllRecipes()).thenReturn(Arrays.asList(recipeEntity, recipeEntity));
+        ResponseEntity<String> response = recipeController.getAllRecipes();
+        assertEquals("Successfully retrieved 2 recipes.", response.getBody());
+    }
+
+    @Test
+    void shouldThrowRecipeException_whenGetAllRecipesIsCalledWithNoRecipesAvailable() throws RecipeException {
+        when(recipeService.getAllRecipes()).thenReturn(Collections.emptyList());
+        ResponseEntity<String> response = recipeController.getAllRecipes();
+        assertEquals("Successfully retrieved 0 recipes.", response.getBody());
+    }
+
+    @Test
+    void shouldReturnRecipesByCategory_whenGetRecipesByCategoryIsCalled() throws RecipeException {
+        when(recipeService.getRecipesByCategory("Test")).thenReturn(Arrays.asList(recipeEntity, recipeEntity));
+        ResponseEntity<String> response = recipeController.getRecipesByCategory("Test");
+        assertEquals("2 recipes found under category: Test", response.getBody());
+    }
+
+    @Test
+    void shouldThrowRecipeException_whenGetRecipesByCategoryIsCalledWithNoRecipesInCategory() throws RecipeException {
+        when(recipeService.getRecipesByCategory("Test")).thenReturn(Collections.emptyList());
+        ResponseEntity<String> response = recipeController.getRecipesByCategory("Test");
+        assertEquals("0 recipes found under category: Test", response.getBody());
+>>>>>>> 2b0f9e8 (changed naming convention of test cases appropriately and created service and repository methods for GET API)
     }
 }
 
