@@ -22,14 +22,17 @@ public interface RecipeService  {
 }
 =======
 import com.epam.recipe_service.entity.RecipeEntity;
-import com.epam.recipe_service.handler.RecipeException;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
 
 import java.util.List;
 
 public interface RecipeService {
-    List<RecipeEntity> getAllRecipes() throws RecipeException;
+    List<RecipeEntity> getAllRecipes() throws ResourceNotFoundException;
 
-    List<RecipeEntity> getRecipesByCategory(String category) throws RecipeException;
+    List<RecipeEntity> getRecipesByCategory(String category) throws ResourceNotFoundException;
 
 }
+<<<<<<< HEAD
 >>>>>>> 2b0f9e8 (changed naming convention of test cases appropriately and created service and repository methods for GET API)
+=======
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)

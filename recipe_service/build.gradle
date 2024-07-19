@@ -3,6 +3,7 @@ plugins {
 	id 'jacoco'
 	id 'org.springframework.boot' version '3.3.1'
 	id 'io.spring.dependency-management' version '1.1.5'
+	id 'jacoco'
 }
 
 group = 'com.epam'
@@ -58,7 +59,28 @@ dependencies {
 	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
 }
 
+<<<<<<< HEAD
 
 
+=======
+tasks.named('test') {
+	useJUnitPlatform()
+	finalizedBy('jacocoTestReport')
+	jacoco{
+		enabled = true
+		excludes = ['**/sun/*',
+					'**/*$HibernateInstantiator*.class',
+					'**/build/*']
+	}
+	jacocoTestReport {
+		dependsOn test
+		reports {
+			xml.required=true
+			html.required=true
+		}
+	}
+}
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)

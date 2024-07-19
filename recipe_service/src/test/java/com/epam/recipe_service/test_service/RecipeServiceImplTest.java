@@ -1,5 +1,6 @@
 package com.epam.recipe_service.test_service;
 
+<<<<<<< HEAD
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -16,6 +17,13 @@ import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+=======
+import com.epam.recipe_service.entity.RecipeEntity;
+
+import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.repository.RecipeRepository;
+import com.epam.recipe_service.service.RecipeServiceImpl;
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -23,9 +31,17 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+<<<<<<< HEAD
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+=======
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -42,6 +58,7 @@ class RecipeServiceImplTest {
 
 
     @Test
+<<<<<<< HEAD
     void testGetRecipesByName_EmptyName() {
         when(recipeRepository.findByName("")).thenReturn(Collections.emptyList());
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByName(""));
@@ -246,6 +263,10 @@ class RecipeServiceImplTest {
     @Test
     void shouldReturnAllRecipes() throws ResourceNotFoundException {
         List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
+=======
+    void shouldReturnAllRecipes() throws ResourceNotFoundException {
+        List<RecipeEntity> expectedRecipes = Arrays.asList(new RecipeEntity(), new RecipeEntity());
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
         when(recipeRepository.findAll()).thenReturn(expectedRecipes);
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
@@ -255,7 +276,7 @@ class RecipeServiceImplTest {
     }
 
     @Test
-    void shouldThrowException_whenNoRecipesFound() {
+    void shouldThrowExceptionWhenNoRecipesFound() {
         when(recipeRepository.findAll()).thenReturn(Collections.emptyList());
 
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getAllRecipes());
@@ -275,14 +296,21 @@ class RecipeServiceImplTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     void shouldThrowException_WhenNoRecipesFoundByCategory() {
 =======
     void shouldThrowException_whenNoRecipesFoundByCategory() {
 >>>>>>> 2b0f9e8 (changed naming convention of test cases appropriately and created service and repository methods for GET API)
+=======
+    void shouldThrowExceptionWhenNoRecipesFoundByCategory() {
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
         String category = "Test";
         when(recipeRepository.findByCategory(category)).thenReturn(Collections.emptyList());
 
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByCategory(category));
     }
+<<<<<<< HEAD
    
+=======
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
 }

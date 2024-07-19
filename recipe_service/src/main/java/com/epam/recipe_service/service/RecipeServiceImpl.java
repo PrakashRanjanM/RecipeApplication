@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 
 =======
 import com.epam.recipe_service.entity.RecipeEntity;
-import com.epam.recipe_service.handler.RecipeException;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
 
 import org.springframework.stereotype.Service;
@@ -121,19 +121,19 @@ public class RecipeServiceImpl implements RecipeService {
     }
 
     @Override
-    public List<RecipeEntity> getAllRecipes() throws RecipeException {
+    public List<RecipeEntity> getAllRecipes() throws ResourceNotFoundException {
         List<RecipeEntity> recipes = recipeRepository.findAll();
         if (recipes.isEmpty()) {
-            throw new RecipeException("No recipes found");
+            throw new ResourceNotFoundException("No recipes found");
         }
         return recipes;
     }
 
     @Override
-    public List<RecipeEntity> getRecipesByCategory(String category) throws RecipeException {
+    public List<RecipeEntity> getRecipesByCategory(String category) throws ResourceNotFoundException{
         List<RecipeEntity> recipes = recipeRepository.findByCategory(category);
         if (recipes.isEmpty()) {
-            throw new RecipeException("No recipes found under category: " + category);
+            throw new ResourceNotFoundException("No recipes found under category: " + category);
         }
         return recipes;
     }

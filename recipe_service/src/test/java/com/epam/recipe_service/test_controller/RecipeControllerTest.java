@@ -1,4 +1,5 @@
 package com.epam.recipe_service.test_controller;
+<<<<<<< HEAD
 
 
 import com.epam.recipe_service.controller.RecipeController;
@@ -7,6 +8,13 @@ import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
+=======
+import com.epam.recipe_service.controller.RecipeController;
+import com.epam.recipe_service.entity.RecipeEntity;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.service.RecipeService;
+import org.junit.jupiter.api.BeforeEach;
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,8 +26,15 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
 import java.util.Arrays;
+<<<<<<< HEAD
 import java.util.Collections;
 import java.util.List;
+=======
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
@@ -74,6 +89,7 @@ class RecipeControllerTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
     void getRecipeByPreparationTime_ShouldReturnRecipes() throws Exception {
 
@@ -237,31 +253,43 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$", hasSize(0)));
 =======
     void shouldReturnAllRecipes_whenGetAllRecipesIsCalled() throws RecipeException {
+=======
+    void getAllRecipes() throws ResourceNotFoundException {
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
         when(recipeService.getAllRecipes()).thenReturn(Arrays.asList(recipeEntity, recipeEntity));
-        ResponseEntity<String> response = recipeController.getAllRecipes();
-        assertEquals("Successfully retrieved 2 recipes.", response.getBody());
+        ResponseEntity<Map<String, Object>> response = recipeController.getAllRecipes();
+        assertEquals("Successfully retrieved 2 recipes.", response.getBody().get("message"));
+        assertEquals(2, ((List)response.getBody().get("recipes")).size());
     }
 
     @Test
-    void shouldThrowRecipeException_whenGetAllRecipesIsCalledWithNoRecipesAvailable() throws RecipeException {
+    void getAllRecipes_noRecipes() throws ResourceNotFoundException {
         when(recipeService.getAllRecipes()).thenReturn(Collections.emptyList());
-        ResponseEntity<String> response = recipeController.getAllRecipes();
-        assertEquals("Successfully retrieved 0 recipes.", response.getBody());
+        ResponseEntity<Map<String, Object>> response = recipeController.getAllRecipes();
+        assertEquals("Successfully retrieved 0 recipes.", response.getBody().get("message"));
+        assertEquals(0, ((List)response.getBody().get("recipes")).size());
     }
 
     @Test
-    void shouldReturnRecipesByCategory_whenGetRecipesByCategoryIsCalled() throws RecipeException {
+    void getRecipesByCategory() throws ResourceNotFoundException {
         when(recipeService.getRecipesByCategory("Test")).thenReturn(Arrays.asList(recipeEntity, recipeEntity));
-        ResponseEntity<String> response = recipeController.getRecipesByCategory("Test");
-        assertEquals("2 recipes found under category: Test", response.getBody());
+        ResponseEntity<Map<String, Object>> response = recipeController.getRecipesByCategory("Test");
+        assertEquals("2 recipes found under category: Test", response.getBody().get("message"));
+        assertEquals(2, ((List)response.getBody().get("recipes")).size());
     }
 
     @Test
-    void shouldThrowRecipeException_whenGetRecipesByCategoryIsCalledWithNoRecipesInCategory() throws RecipeException {
+    void getRecipesByCategory_noRecipes() throws ResourceNotFoundException {
         when(recipeService.getRecipesByCategory("Test")).thenReturn(Collections.emptyList());
+<<<<<<< HEAD
         ResponseEntity<String> response = recipeController.getRecipesByCategory("Test");
         assertEquals("0 recipes found under category: Test", response.getBody());
 >>>>>>> 2b0f9e8 (changed naming convention of test cases appropriately and created service and repository methods for GET API)
+=======
+        ResponseEntity<Map<String, Object>> response = recipeController.getRecipesByCategory("Test");
+        assertEquals("0 recipes found under category: Test", response.getBody().get("message"));
+        assertEquals(0, ((List)response.getBody().get("recipes")).size());
+>>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
     }
 }
 
