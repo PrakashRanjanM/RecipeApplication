@@ -17,12 +17,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<String> handleDataIntegrityViolationException(DataIntegrityViolationException e) {
 
-//        String errorMessage = "A database constraint violation occurred.";
         return new ResponseEntity<>(e.getLocalizedMessage(), HttpStatus.CONFLICT);
     }
 
-    @ExceptionHandler(PasswordDoesNotMatch.class)
-    public ResponseEntity<String> handlePasswordDoesNotMatchException(PasswordDoesNotMatch passwordDoesNotMatch){
-        return new ResponseEntity<>(passwordDoesNotMatch.getMessage(), HttpStatus.UNPROCESSABLE_ENTITY);
+    @ExceptionHandler(PasswordDoesNotMatchException.class)
+    public ResponseEntity<String> handlePasswordDoesNotMatchException(PasswordDoesNotMatchException passwordDoesNotMatchException){
+        return new ResponseEntity<>(passwordDoesNotMatchException.getMessage(), HttpStatus.UNPROCESSABLE_ENTITY);
     }
 }
