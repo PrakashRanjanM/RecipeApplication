@@ -47,9 +47,10 @@ class UserRegistrationControllerTest {
         when(userRegistrationService.registerUser(any(UserDto.class)))
                 .thenReturn(new ResponseEntity<>(userDto, HttpStatus.CREATED));
 
+        String json = "{\"id\":null,\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"johny@example.com\",\"phoneNumber\":\"1234557890\",\"password\":\"Passwoord@123\",\"confirmPassword\":\"Passwoord@123\"}";
         mockMvc.perform(post("/users")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(userDto)))
+                        .content(json))
                 .andExpect(status().isCreated())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.email").value(userDto.getEmail()));
@@ -57,12 +58,13 @@ class UserRegistrationControllerTest {
 
     @Test
     void shouldReturnHttpStatusUnprocessableEntity_whenPasswordConfirmationDoesNotMatch() throws Exception {
-        userDto.setConfirmPassword("WrongPassword@123");
         when(userRegistrationService.registerUser(any(UserDto.class))).thenThrow(new PasswordDoesNotMatchException("Your Password and Confirm Password does not matched."));
+
+        String json = "{\"id\":null,\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"johny@example.com\",\"phoneNumber\":\"1234557890\",\"password\":\"Passwoord@123\",\"confirmPassword\":\"Passwoord@223\"}";
 
         mockMvc.perform(post("/users")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(userDto)))
-                .andExpect(status().isBadRequest());
+                        .content(json))
+                .andExpect(status().isUnprocessableEntity());
     }
 }
