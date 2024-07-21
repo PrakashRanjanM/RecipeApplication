@@ -37,13 +37,7 @@
     font-size: 2rem;
     border: solid red 1px;
   }
-  
-  /* @media(min-width: 768px) {
-    .navbar-title {
-      display: block;
-    }
-  }
-   */
+
   .navbar-links {
     margin-left: auto;
     margin-right: 1rem;
@@ -65,7 +59,7 @@
     background-color: #565374;
     color: #fff;
   }
-  
+   
   .navbar-link-list a.active {
     color: #fff;
   }

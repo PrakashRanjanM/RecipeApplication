@@ -1,30 +1,78 @@
-import './AddrecipeStyle.css';
+import './AddRecipeStyle.css';
 import React, { useState } from 'react';
 
-
-export const Addrecipe = () => {
+export const AddRecipe = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [ingredients, setIngredients] = useState('');
   const [prepTime, setPrepTime] = useState('');
   const [servingSize, setServingSize] = useState('');
-  const [image, setImage] = useState<File | null>(null);
 
-  const categories = ['Dessert', 'Main Course', 'Appetizer', 'Beverage'];
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const categories = [
+    "American",
+    "Italian",
+    "French",
+    "Chinese",
+    "Japanese",
+    "Indian",
+    "Mexican",
+    "Mediterranean",
+    "Middle Eastern",
+    "African",
+    "South American",
+    "Caribbean"
+  ];
+  const handleSubmit =async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    console.log({ name, description, category, ingredients, prepTime, servingSize, image });
+    const ingredientsArray = ingredients.split(',').map(ingredient => ingredient.trim());
+
+    const recipeData = {
+      name,
+      description,
+      category,
+      ingredientsList: ingredientsArray,
+      preparationTime: parseInt(prepTime),
+      servingSize: parseInt(servingSize),
+    };
+
+    try {
+      const res = await fetch('http://localhost:8080/recipes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(recipeData),
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to submit recipe');
+      }
+
+      setName('');
+      setDescription('');
+      setCategory('');
+      setIngredients('');
+      setPrepTime('');
+      setServingSize('');
+
+      alert('Recipe submitted successfully!');
+    } catch (error) {
+      console.error('Error submitting recipe:', error);
+      alert('Error submitting recipe. Please try again.');
+    }
+    
   };
   return (
     <section className="form-container">
-      <form className="form">
-        <h1 className="form-title">Add Recipe</h1>
+      <form className="form" onSubmit={handleSubmit}>
+        <h1 className="recipe-name">Add your Recipe</h1>
         <input className='input-box'
           value={name}
           onChange={e => setName(e.target.value)}
-          type="text" placeholder="Recipe Title"
+          type="text" placeholder="Recipe Name"
           required minLength={3}
+          maxLength={50}
         />
 
         <textarea 
@@ -32,41 +80,45 @@ export const Addrecipe = () => {
           onChange={e => setDescription(e.target.value)}
           placeholder="Description"
           required minLength={10}
+          maxLength={5000}
         />
 
         <select 
           value={category}
           onChange={e => setCategory(e.target.value)}
           required
+
         >
-        <option value="">Select Category</option>
+        <option value="" >Select Category</option>
         {categories.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
 
         <textarea 
           value={ingredients}
           onChange={e => setIngredients(e.target.value)}
-          placeholder="Ingredients"
+          placeholder="Ingredients seperated by comma"
           required minLength={5}
         />
 
           <input 
           value={prepTime}
           onChange={e => setPrepTime(e.target.value)}
-          type="number" placeholder="Preparation Time in minutes"
-          required
+          type="number" placeholder="Enter the preparation time in minutes"
+          required 
         />
 
         <input 
           value={servingSize}
-          onChange={e => setServingSize(e.target.value)}
-          type="text" placeholder="Serving Size"
-          required
-        />
-        <input 
-          onChange={e => setImage(e.target.files![0])}
-          type="file" 
-          accept="image/*"
+          onChange={e => {
+            const value = e.target.value;
+            if (value === '' || parseInt(value) >= 0) {
+              setServingSize(value);
+            } else {
+              throw new Error('Invalid serving size');
+            }
+          }}
+          type="text" 
+          placeholder="Serving Size"
           required
         />
         <button type="submit">Submit</button>

@@ -1,5 +1,5 @@
 import React from "react";
-import "./Hero.css";
+import "./HeroBanner.css";
 
 interface HeroProps {
   title?: string;

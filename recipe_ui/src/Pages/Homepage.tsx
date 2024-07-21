@@ -1,11 +1,13 @@
-// import React from 'react'
-import {Hero} from "../Components/HeroComponent/Hero";
-
-
-export const Homepage = () => {
+import {Hero} from "../Components/HeroComponent/HeroBanner";
+import {CardComponent} from "../Components/CardComponent/CardComponent" 
+export const HomePage = () => {
   return (
-    <div>
+      <>
           <Hero/>
-      </div>
+          <div style={{ display: "flex" }}>
+              <CardComponent/>
+              <CardComponent/>
+          </div>
+      </>
   )
 }

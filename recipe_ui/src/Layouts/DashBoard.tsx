@@ -1,10 +1,10 @@
 import { Outlet } from 'react-router-dom'
-import {Navbar}  from '../Components/NavComponent/Navbar'
+import {NavBar}  from '../Components/NavComponent/NavBar'
 
 export const Mainlayout = ()=> {
   return (
     <>
-    <Navbar/>
+    <NavBar/>
     <Outlet/>
     </>
   )
