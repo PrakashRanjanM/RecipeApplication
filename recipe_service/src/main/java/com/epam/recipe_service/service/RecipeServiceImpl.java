@@ -84,4 +84,5 @@ public class RecipeServiceImpl implements RecipeService {
         List<Recipe> listOfRecipies = recipeRepository.findAll();
         return listOfRecipies.stream().map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class)).toList();
     }
+
 }
