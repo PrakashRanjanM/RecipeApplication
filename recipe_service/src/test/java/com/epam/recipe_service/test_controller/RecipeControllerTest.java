@@ -35,14 +35,12 @@ class RecipeControllerTest {
 
     @Test
     void getRecipeByName_ShouldReturnRecipes() throws Exception {
-        // Arrange
         String name = "title";
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         List<RecipeDto> recipes = Collections.singletonList(recipeDto);
 
         when(recipeService.getRecipesByName(name)).thenReturn(recipes);
 
-        // Act & Assert
         mockMvc.perform(get("/recipes/{name}", name))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
@@ -51,30 +49,28 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()))
                 .andExpect(jsonPath("$[0].servingSize").value(recipeDto.getServingSize()));
     }
+
     @Test
     void getRecipeByName_ShouldReturnNotFound() throws Exception {
-        // Arrange
+
         String name = "title";
         when(recipeService.getRecipesByName(name)).thenThrow(new ResourceNotFoundException("Recipe not found"));
 
-        // Act & Assert
         mockMvc.perform(get("/recipes/{name}", name))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))
                 .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
     }
 
-
     @Test
     void getRecipeByPreparationTime_ShouldReturnRecipes() throws Exception {
-        // Arrange
-        Integer time = 10;
+
+        int time = 10;
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         List<RecipeDto> recipes = Collections.singletonList(recipeDto);
 
         when(recipeService.getRecipesByPreparationTime(time)).thenReturn(recipes);
 
-        // Act & Assert
         mockMvc.perform(get("/recipes/preparation-time/{time}", time))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
@@ -86,11 +82,10 @@ class RecipeControllerTest {
 
     @Test
     void getRecipeByPreparationTime_ShouldReturnNotFound() throws Exception {
-        // Arrange
-        Integer time = 10;
+
+        int time = 10;
         when(recipeService.getRecipesByPreparationTime(time)).thenThrow(new ResourceNotFoundException("Recipe not found"));
 
-        // Act & Assert
         mockMvc.perform(get("/recipes/preparation-time/{time}", time))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))

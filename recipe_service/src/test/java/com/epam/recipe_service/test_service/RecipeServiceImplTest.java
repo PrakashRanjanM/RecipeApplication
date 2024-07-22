@@ -187,11 +187,6 @@ class RecipeServiceImplTest {
         assertEquals(recipeDto2, results.get(1));
     }
 
-    @Test
-    void testGetRecipesByPreparationTime_NullTime() {
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> recipeService.getRecipesByPreparationTime(0));
-        assertEquals("Preparation time must be greater than zero", exception.getMessage());
-    }
 
     @Test
     void testGetRecipesByPreparationTime_NegativeOrZeroTime() {
