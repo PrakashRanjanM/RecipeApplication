@@ -1,7 +1,5 @@
 package com.epam.recipe_service.dto;
 
-
-import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
@@ -12,9 +10,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "recipe")
 public class RecipeDto {
-
 
     private Integer id;
 

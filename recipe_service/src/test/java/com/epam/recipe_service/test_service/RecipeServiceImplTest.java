@@ -14,12 +14,12 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.RecipeEntity;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
 
 class RecipeServiceImplTest {
 
@@ -150,6 +150,7 @@ class RecipeServiceImplTest {
     @Test
     void testGetRecipesByPreparationTime_MultipleRecipes() throws ResourceNotFoundException {
         int prepTime = 30;
+
         RecipeEntity recipeEntity1 = GetTestObjects.getRecipeEntity();
         recipeEntity1.setId(1);
         recipeEntity1.setName("Recipe 1");

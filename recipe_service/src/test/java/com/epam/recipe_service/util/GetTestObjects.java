@@ -10,7 +10,7 @@ public class GetTestObjects {
                 .description("description")
                 .category("category")
                 .ingredientsList(null)
-                .preparationTime(10)
+                .preparationTime(30)
                 .servingSize(2)
                 .build();
     }
