@@ -1,14 +1,14 @@
 import React from "react";
-import "./HeroBanner.css";
+import "./WelcomeBanner.css";
 
-interface HeroProps {
+interface WelcomeProps {
   title?: string;
   subtitle?: string;
 }
 
-export const Hero: React.FC<HeroProps> = ({ title = "World of Recipes", subtitle = "Find the Perfect recipe you want to Taste" }) => {
+export const WelcomeBanner: React.FC<WelcomeProps> = ({ title = "World of Recipes", subtitle = "Find the Perfect recipe you want to Taste" }) => {
   return (
-    <section className="bgHero">
+    <section className="bgWelcome">
       <div className="container">
         <div className="textContent">
           <h1 className="title">

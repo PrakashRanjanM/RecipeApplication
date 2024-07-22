@@ -1,12 +1,12 @@
 import {Route, createBrowserRouter, RouterProvider} from 'react-router-dom';
-import { HomePage } from './Pages/HomePage';
+import { HomePage } from './pages/homePage';
 import { createRoutesFromElements } from 'react-router-dom';
-import { Mainlayout } from './Layouts/DashBoard';
-import { AddRecipe } from './Pages/AddRecipe/AddRecipe';
+import { AddRecipe } from './pages/addRecipe/AddRecipe';
+import { DashBoard } from './layouts/DashBoard';
 
 const router = createBrowserRouter(
   createRoutesFromElements(
-    <Route path="/" element={<Mainlayout />}>
+    <Route path="/" element={<DashBoard />}>
        <Route index element={<HomePage />}/>
        <Route path='/add-recipe' element={<AddRecipe />}/>
     </Route>
