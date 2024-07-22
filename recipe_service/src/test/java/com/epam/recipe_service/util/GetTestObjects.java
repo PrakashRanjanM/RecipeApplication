@@ -1,11 +1,8 @@
 package com.epam.recipe_service.util;
-
-
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.RecipeEntity;
 
 public class GetTestObjects {
-
     public static RecipeEntity getRecipeEntity() {
         return RecipeEntity.builder()
                 .id(1)
