@@ -1,6 +1,5 @@
 package com.epam.recipe_service.dto;
 
-<<<<<<< HEAD
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,20 +14,11 @@ import jakarta.persistence.Table;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-=======
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-import lombok.Data;
-import java.util.List;
-
-@Data
->>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
 @Table(name = "recipe")
 public class RecipeDto {
-
+    
     private Integer id;
-
-<<<<<<< HEAD
+    
     @NotBlank(message = "Please provide a name for the recipe")
     @Size(min = 3, message = "The recipe name must be at least 3 characters long")
     @Pattern(regexp = "^[a-zA-Z0-9 ]*$", message = "Name must not contain special characters")
@@ -50,25 +40,4 @@ public class RecipeDto {
     private Integer preparationTime;
 
 }
-=======
-    @NotBlank
-    @Size(min = 3)
-    private String name;
 
-    @NotBlank
-    private String description;
-
-    @NotBlank
-    private String category;
-
-    @NotEmpty
-    private List<String> ingredientsList;
-
-    @NotNull
-    @Max(2160)
-    private Integer preparationTime;
-
-    @NotNull
-    private Integer servingSize;
-}
->>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)

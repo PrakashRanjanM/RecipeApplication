@@ -3,7 +3,6 @@ plugins {
 	id 'jacoco'
 	id 'org.springframework.boot' version '3.3.1'
 	id 'io.spring.dependency-management' version '1.1.5'
-	id 'jacoco'
 }
 
 group = 'com.epam'
@@ -62,10 +61,8 @@ dependencies {
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
 }
 
-<<<<<<< HEAD
 
 
-=======
 tasks.named('test') {
 	useJUnitPlatform()
 	finalizedBy('jacocoTestReport')
@@ -83,4 +80,3 @@ tasks.named('test') {
 		}
 	}
 }
->>>>>>> 428d4c8 (implemented GET API by category and fetch all recipes methods for Recipe Servcie)
