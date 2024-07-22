@@ -3,7 +3,7 @@ package com.epam.recipe_service.test_service;
 
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.dto.RecipeResponse;
-import com.epam.recipe_service.entity.RecipeEntity;
+import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
 import com.epam.recipe_service.service.RecipeServiceImpl;
@@ -34,19 +34,19 @@ class RecipeServiceImplTest {
 
     @Test
     void shouldReturnUpdatedRecipe_whenUpdateRecipeIsCalled() throws Exception {
-        RecipeEntity recipeEntity = GetTestObjects.getRecipeEntity();
+        Recipe recipe = GetTestObjects.getRecipeEntity();
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         RecipeResponse expectedResponse = new RecipeResponse("Recipe: " + recipeDto.getName() + " was updated Successfully!!", recipeDto);
 
-        when(recipeRepository.findById(1)).thenReturn(Optional.of(recipeEntity));
-        when(objectMapper.convertValue(recipeEntity, RecipeDto.class)).thenReturn(recipeDto);
-        when(recipeRepository.save(any(RecipeEntity.class))).thenReturn(recipeEntity);
+        when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
+        when(objectMapper.convertValue(recipe, RecipeDto.class)).thenReturn(recipeDto);
+        when(recipeRepository.save(any(Recipe.class))).thenReturn(recipe);
 
         RecipeResponse result = recipeService.updateRecipe(1, recipeDto);
 
         assertEquals(expectedResponse, result);
         verify(recipeRepository, times(1)).findById(1);
-        verify(recipeRepository, times(1)).save(any(RecipeEntity.class));
+        verify(recipeRepository, times(1)).save(any(Recipe.class));
     }
 
     @Test
