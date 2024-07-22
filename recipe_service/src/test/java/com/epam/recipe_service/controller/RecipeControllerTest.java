@@ -1,6 +1,8 @@
 package com.epam.recipe_service.controller;
 
 
+import com.epam.recipe_service.TestObjects;
+import com.epam.recipe_service.service.RecipeService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -13,7 +15,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-import java.util.Arrays;
 
 
 @WebMvcTest
@@ -33,14 +34,7 @@ class RecipeControllerTest {
     void shouldReturnsCreatedStatus_whenRecipeIsAdded() throws Exception {
 
 
-        RecipeDto recipeDto = RecipeDto.builder()
-                .name("Chocolate Cake")
-                .description("A rich chocolate cake for special occasions")
-                .category("Dessert")
-                .ingredientsList(Arrays.asList("Flour", "Sugar", "Cocoa Powder", "Baking Powder", "Eggs", "Milk", "Vegetable Oil", "Vanilla Extract"))
-                .preparationTime(90)
-                .servingSize(8)
-                .build();
+        RecipeDto recipeDto = TestObjects.getRecipeDto();
 
         Mockito.when(recipeService.createRecipe(Mockito.any(RecipeDto.class))).thenReturn(recipeDto);
 
@@ -57,15 +51,8 @@ class RecipeControllerTest {
     @Test
     void shouldReturnBadRequestStatus_WithInvalidRecipeDto() throws Exception {
 
-        RecipeDto recipeDto = RecipeDto.builder()
-                .name("Chocolate Cake")
-                .description("A rich chocolate cake for special occasions")
-                .category("")
-                .ingredientsList(Arrays.asList("Flour", "Sugar", "Cocoa Powder", "Baking Powder", "Eggs", "Milk", "Vegetable Oil", "Vanilla Extract"))
-                .preparationTime(90)
-                .servingSize(8)
-                .build();
 
+        RecipeDto recipeDto = TestObjects.getInvalidRecipeDto();
 
         mockMvc.perform(MockMvcRequestBuilders
                         .post("/recipes")

@@ -16,4 +16,5 @@ public interface RecipeService  {
     List<RecipeDto> getRecipesByPreparationTime(int preparationTime) throws ResourceNotFoundException;
     RecipeResponse updateRecipe(Integer id, RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException;
     RecipeDto createRecipe(RecipeDto recipeDto);
+    List<RecipeDto> getAllRecipes();
 }

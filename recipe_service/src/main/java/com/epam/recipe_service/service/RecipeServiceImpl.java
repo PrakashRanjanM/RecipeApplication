@@ -15,6 +15,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+
+
 @Service
 public class RecipeServiceImpl implements RecipeService {
 
@@ -78,8 +80,7 @@ public class RecipeServiceImpl implements RecipeService {
         Recipe recipeEntity = objectMapper.convertValue(recipeDto, Recipe.class);
         return objectMapper.convertValue(recipeRepository.save(recipeEntity), RecipeDto.class);
     }
-
-    @Override
+    
     public List<RecipeDto> getAllRecipes() {
         List<Recipe> listOfRecipies = recipeRepository.findAll();
         return listOfRecipies.stream().map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class)).toList();
