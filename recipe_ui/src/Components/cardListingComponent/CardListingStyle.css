@@ -1,0 +1,8 @@
+.card-grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-gap: 1rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem;
+}
