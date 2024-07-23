@@ -1,10 +1,15 @@
 package com.epam.recipe_service.service;
 
+<<<<<<< HEAD
 import com.epam.recipe_service.dto.RecipeDto;
+=======
+import com.epam.recipe_service.dto.RecipeResponse;
+>>>>>>> 0a57f52 (refactoring of test cases)
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
 
+<<<<<<< HEAD
 import java.util.List;
 
 
@@ -21,3 +26,10 @@ public interface RecipeService  {
 }
 
 
+=======
+public interface RecipeService {
+    RecipeResponse getAllRecipes() throws ResourceNotFoundException;
+
+    RecipeResponse getRecipesByCategory(String category) throws ResourceNotFoundException;
+}
+>>>>>>> 0a57f52 (refactoring of test cases)

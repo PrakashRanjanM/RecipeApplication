@@ -1,7 +1,23 @@
 package com.epam.recipe_service.test_service;
 
+<<<<<<< HEAD
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+=======
+import com.epam.recipe_service.dto.RecipeDto;
+import com.epam.recipe_service.dto.RecipeResponse;
+import com.epam.recipe_service.entity.RecipeEntity;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.repository.RecipeRepository;
+import com.epam.recipe_service.service.RecipeServiceImpl;
+import com.epam.recipe_service.utils.GetTestObjects;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+>>>>>>> 0a57f52 (refactoring of test cases)
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -28,7 +44,14 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+<<<<<<< HEAD
+=======
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+>>>>>>> 0a57f52 (refactoring of test cases)
 import static org.mockito.Mockito.when;
+
 
 @ExtendWith(MockitoExtension.class)
 class RecipeServiceImplTest {
@@ -38,6 +61,7 @@ class RecipeServiceImplTest {
 
     @Mock
     private ObjectMapper objectMapper;
+<<<<<<< HEAD
 
     @InjectMocks
     private RecipeServiceImpl recipeService;
@@ -255,15 +279,18 @@ class RecipeServiceImplTest {
 
         assertEquals(2, actualRecipes.size());
     }
+=======
+>>>>>>> 0a57f52 (refactoring of test cases)
 
     @Test
-    void shouldThrowResourceNotFoundException_whenGetAllRecipesIsCalledWithNoRecipes(){
+    void shouldThrowException_whenNoRecipesFound() {
         when(recipeRepository.findAll()).thenReturn(Collections.emptyList());
 
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getAllRecipes());
     }
 
     @Test
+<<<<<<< HEAD
     void shouldReturnRecipes_whenGetRecipesByCategoryIsCalledWithExistingCategory() throws ResourceNotFoundException {
         String category = "Test";
         List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
@@ -279,6 +306,40 @@ class RecipeServiceImplTest {
     @Test
 
     void shouldThrowResourceNotFoundException_whenGetRecipesByCategoryIsCalledWithNoRecipesInCategory() {
+=======
+    void shouldReturnAllRecipes_whenRecipesExist() throws ResourceNotFoundException {
+
+        RecipeEntity recipeEntity = new RecipeEntity(); // replace with a real RecipeEntity
+        List<RecipeEntity> recipeEntities = Collections.singletonList(recipeEntity);
+        RecipeDto recipeDto = new RecipeDto(); // replace with a real RecipeDto
+        when(recipeRepository.findAll()).thenReturn(recipeEntities);
+        when(objectMapper.convertValue(recipeEntity, RecipeDto.class)).thenReturn(recipeDto);
+
+        RecipeResponse result = recipeService.getAllRecipes();
+
+
+        assertEquals("Successfully retrieved 1 recipes.", result.getMessage());
+        assertEquals(1, result.getRecipes().size());
+        assertEquals(recipeDto, result.getRecipes().get(0));
+    }
+
+    @Test
+    void shouldReturnUpdatedRecipes_whenGetRecipesByCategoryIsCalled() throws ResourceNotFoundException {
+        String category = "Test";
+        List<RecipeEntity> expectedRecipes = Arrays.asList(GetTestObjects.getRecipeEntity(), GetTestObjects.getRecipeEntity());
+        when(recipeRepository.findByCategory(category)).thenReturn(expectedRecipes);
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        when(objectMapper.convertValue(any(RecipeEntity.class), eq(RecipeDto.class))).thenReturn(recipeDto);
+
+        RecipeResponse actualRecipes = recipeService.getRecipesByCategory(category);
+
+        assertEquals("2 recipes found under category: Test", actualRecipes.getMessage());
+        assertEquals(2, actualRecipes.getRecipes().size());
+    }
+
+    @Test
+    void shouldThrowException_WhenNoRecipesFoundByCategory() {
+>>>>>>> 0a57f52 (refactoring of test cases)
         String category = "Test";
         when(recipeRepository.findByCategory(category)).thenReturn(Collections.emptyList());
 

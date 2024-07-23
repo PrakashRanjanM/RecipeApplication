@@ -1,5 +1,6 @@
 package com.epam.recipe_service.controller;
 
+<<<<<<< HEAD
 
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
@@ -13,10 +14,20 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 
+=======
+import com.epam.recipe_service.dto.RecipeResponse;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.service.RecipeService;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+>>>>>>> 0a57f52 (refactoring of test cases)
 @RestController
-@RequestMapping("recipes")
+@RequestMapping("/recipes")
 public class RecipeController {
 
+<<<<<<< HEAD
         private final RecipeService recipeService;
 
         public RecipeController(RecipeService recipeService) {
@@ -52,5 +63,24 @@ public class RecipeController {
         public ResponseEntity<List<RecipeDto>> getRecipesByCategory(@RequestParam String category) throws ResourceNotFoundException {
             return ResponseEntity.ok(recipeService.getRecipesByCategory(category));
         }
+=======
+    private final RecipeService recipeService;
+
+    public RecipeController(RecipeService recipeService) {
+        this.recipeService = recipeService;
+    }
+
+    @GetMapping
+    public ResponseEntity<RecipeResponse> getAllRecipes() throws ResourceNotFoundException {
+        RecipeResponse recipeResponse = recipeService.getAllRecipes();
+        return ResponseEntity.ok(recipeResponse);
+    }
+
+    @GetMapping("/category/{categoryName}")
+    public ResponseEntity<RecipeResponse> getRecipesByCategory(@PathVariable String categoryName) throws ResourceNotFoundException {
+        RecipeResponse recipeResponse = recipeService.getRecipesByCategory(categoryName);
+        return ResponseEntity.ok(recipeResponse);
+    }
+>>>>>>> 0a57f52 (refactoring of test cases)
 
 }
