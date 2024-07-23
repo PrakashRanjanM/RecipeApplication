@@ -30,4 +30,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handlePasswordDoesNotMatchException(PasswordDoesNotMatchException passwordDoesNotMatchException){
         return new ResponseEntity<>(passwordDoesNotMatchException.getMessage(), HttpStatus.UNPROCESSABLE_ENTITY);
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ExceptionResponseDto> handleResourceNotFoundException(ResourceNotFoundException ex, WebRequest request) {
+        return new ResponseEntity<>(ExceptionResponseDto.builder()
+                .errorMessage(ex.getMessage())
+                .errorCode(HttpStatus.NOT_FOUND)
+                .timestamp(LocalDateTime.now())
+                .requestedURI(request.getDescription(false))
+                .build(), HttpStatus.NOT_FOUND);
+    }
 }
