@@ -3,6 +3,7 @@ package com.epam.recipe_service.test_service;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+<<<<<<< recipe_service/src/test/java/com/epam/recipe_service/test_service/RecipeServiceImplTest.java
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -10,6 +11,16 @@ import java.util.List;
 import com.epam.recipe_service.service.RecipeServiceImpl;
 import com.epam.recipe_service.util.GetTestObjects;
 import org.junit.jupiter.api.BeforeEach;
+=======
+import com.epam.recipe_service.dto.RecipeDto;
+import com.epam.recipe_service.dto.RecipeResponse;
+import com.epam.recipe_service.entity.Recipe;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.repository.RecipeRepository;
+import com.epam.recipe_service.service.RecipeServiceImpl;
+import com.epam.recipe_service.utils.GetTestObjects;
+import com.fasterxml.jackson.databind.ObjectMapper;
+>>>>>>> recipe_service/src/test/java/com/epam/recipe_service/test_service/RecipeServiceImplTest.java
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -55,6 +66,16 @@ class RecipeServiceImplTest {
         when(recipeRepository.findByName(name)).thenReturn(recipeEntities);
         when(objectMapper.convertValue(recipeEntity, RecipeDto.class)).thenReturn(recipeDto);
 
+    @Test
+    void shouldReturnUpdatedRecipe_whenUpdateRecipeIsCalled() throws Exception {
+        Recipe recipe = GetTestObjects.getRecipeEntity();
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        RecipeResponse expectedResponse = new RecipeResponse("Recipe: " + recipeDto.getName() + " was updated Successfully!!", recipeDto);
+
+        when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
+        when(objectMapper.convertValue(recipe, RecipeDto.class)).thenReturn(recipeDto);
+        when(recipeRepository.save(any(Recipe.class))).thenReturn(recipe);
+
         List<RecipeDto> result = recipeService.getRecipesByName(name);
 
         verify(recipeRepository, times(1)).findByName(name);
@@ -97,6 +118,14 @@ class RecipeServiceImplTest {
         int prepTime = 30;
         RecipeEntity recipeEntity = GetTestObjects.getRecipeEntity();
         recipeEntity.setPreparationTime(prepTime);
+=======
+        assertEquals(expectedResponse, result);
+        verify(recipeRepository, times(1)).findById(1);
+        verify(recipeRepository, times(1)).save(any(Recipe.class));
+    }
+
+    @Test
+    void shouldThrowRecipeException_whenUpdateRecipeIsCalledWithNonExistingRecipe() {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         recipeDto.setPreparationTime(prepTime);
 
@@ -196,5 +225,8 @@ class RecipeServiceImplTest {
 
         IllegalArgumentException exception2 = assertThrows(IllegalArgumentException.class, () -> recipeService.getRecipesByPreparationTime(0));
         assertEquals("Preparation time must be greater than zero", exception2.getMessage());
+=======
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.updateRecipe(1, recipeDto));
+>>>>>>> recipe_service/src/test/java/com/epam/recipe_service/test_service/RecipeServiceImplTest.java
     }
 }

@@ -21,13 +21,4 @@ public class GlobalExceptionHandler {
                 .build(), HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ExceptionResponseDto> handleGlobalException(Exception ex, WebRequest request) {
-        return new ResponseEntity<>(ExceptionResponseDto.builder()
-                .errorMessage(ex.getMessage())
-                .errorCode(HttpStatus.INTERNAL_SERVER_ERROR)
-                .timestamp(LocalDateTime.now())
-                .requestedURI(request.getDescription(false))
-                .build(), HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-}
+

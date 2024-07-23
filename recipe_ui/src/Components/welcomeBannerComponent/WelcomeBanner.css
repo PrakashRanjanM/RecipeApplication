@@ -1,0 +1,31 @@
+.bgWelcome {
+    background-color: #f9035e; 
+    padding: 5rem 0; 
+    margin-bottom: 1rem; 
+    border: none;
+  }
+  
+  .container {
+    max-width: 112rem; 
+    margin: 0 auto; 
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .textContent {
+    text-align: center;
+  }
+  
+  .title {
+    font-size: 2.25rem; 
+    font-weight: 800; 
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+  
+  .subtitle {
+    font-size: 1.25rem;
+    color: #ffffff;
+  }

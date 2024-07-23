@@ -1,6 +1,5 @@
 package com.epam.recipe_service.dto;
 
-
 import lombok.*;
 import org.springframework.http.HttpStatus;
 
@@ -18,4 +17,3 @@ public class ExceptionResponseDto {
     private LocalDateTime timestamp;
 
 }
-

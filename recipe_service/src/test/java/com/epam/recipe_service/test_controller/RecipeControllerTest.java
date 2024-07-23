@@ -7,6 +7,13 @@ import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
 
+
+import com.epam.recipe_service.dto.RecipeDto;
+import com.epam.recipe_service.dto.RecipeResponse;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.service.RecipeService;
+import com.epam.recipe_service.utils.GetTestObjects;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +40,7 @@ class RecipeControllerTest {
     @MockBean
     private RecipeService recipeService;
 
+
     @Test
     void getRecipeByName_ShouldReturnRecipes() throws Exception {
         String name = "title";
@@ -50,11 +58,14 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$[0].servingSize").value(recipeDto.getServingSize()));
     }
 
+
     @Test
     void getRecipeByName_ShouldReturnNotFound() throws Exception {
 
         String name = "title";
         when(recipeService.getRecipesByName(name)).thenThrow(new ResourceNotFoundException("Recipe not found"));
+
+        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenThrow(new ResourceNotFoundException("Recipe not found"));
 
         mockMvc.perform(get("/recipes/{name}", name))
                 .andExpect(status().isNotFound())
@@ -92,3 +103,34 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
     }
 }
+
+    void shouldReturnInternalServerErrorAndErrorMessage_whenUpdateRecipeIsCalledAndServiceThrowsException() throws Exception {
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenThrow(new RuntimeException("Internal server error"));
+
+        mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new ObjectMapper().writeValueAsString(recipeDto)))
+                .andExpect(MockMvcResultMatchers.status().isInternalServerError())
+                .andExpect(MockMvcResultMatchers.content().string(containsString("Internal server error")))
+                .andDo(print());
+    }
+
+
+    @Test
+    void shouldReturnOkStatusAndUpdatedRecipe_whenUpdateRecipeIsCalledWithValidIdAndRecipeDto() throws Exception {
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        RecipeResponse recipeResponse = new RecipeResponse("Recipe updated successfully", recipeDto);
+
+        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenReturn(recipeResponse);
+
+        mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new ObjectMapper().writeValueAsString(recipeDto)))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.content().json(new ObjectMapper().writeValueAsString(recipeResponse)))
+                .andDo(print());
+    }
+}
+>>>>>>> recipe_service/src/test/java/com/epam/recipe_service/test_controller/RecipeControllerTest.java
