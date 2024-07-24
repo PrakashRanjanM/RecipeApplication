@@ -6,6 +6,7 @@ import com.epam.recipe_service.dto.RecipeDto;
 <<<<<<< HEAD
 =======
 import com.epam.recipe_service.dto.RecipeResponse;
+<<<<<<< HEAD
 >>>>>>> 0a57f52 (refactoring of test cases)
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
@@ -38,6 +39,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+=======
+import com.epam.recipe_service.service.RecipeService;
+import com.epam.recipe_service.utils.GetTestObjects;
+
+import org.junit.jupiter.api.Test;
+
+>>>>>>> 5a12662 (refactor on the basis of feedback)
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;

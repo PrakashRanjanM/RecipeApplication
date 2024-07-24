@@ -72,14 +72,12 @@ public class RecipeController {
 
     @GetMapping
     public ResponseEntity<RecipeResponse> getAllRecipes() throws ResourceNotFoundException {
-        RecipeResponse recipeResponse = recipeService.getAllRecipes();
-        return ResponseEntity.ok(recipeResponse);
+        return ResponseEntity.ok(recipeService.getAllRecipes());
     }
 
     @GetMapping("/category/{categoryName}")
     public ResponseEntity<RecipeResponse> getRecipesByCategory(@PathVariable String categoryName) throws ResourceNotFoundException {
-        RecipeResponse recipeResponse = recipeService.getRecipesByCategory(categoryName);
-        return ResponseEntity.ok(recipeResponse);
+        return ResponseEntity.ok(recipeService.getRecipesByCategory(categoryName));
     }
 >>>>>>> 0a57f52 (refactoring of test cases)
 

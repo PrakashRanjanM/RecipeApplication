@@ -285,7 +285,6 @@ class RecipeServiceImplTest {
     @Test
     void shouldThrowException_whenNoRecipesFound() {
         when(recipeRepository.findAll()).thenReturn(Collections.emptyList());
-
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getAllRecipes());
     }
 
