@@ -1,18 +1,26 @@
 package com.epam.recipe_service.dto;
 
+<<<<<<< recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
+=======
 
 import jakarta.persistence.*;
+>>>>>>> recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
 import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.util.List;
 
+<<<<<<< recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
+=======
 
+>>>>>>> recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+
+
 @Table(name = "recipe")
 public class RecipeDto {
 
@@ -38,4 +46,6 @@ public class RecipeDto {
 
     @NotNull(message = "Serving size cannot be null")
     private Integer servingSize;
+
 }
+>>>>>>> recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java

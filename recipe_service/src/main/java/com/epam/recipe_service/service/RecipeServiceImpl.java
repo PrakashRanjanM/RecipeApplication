@@ -1,27 +1,69 @@
 package com.epam.recipe_service.service;
 
 import com.epam.recipe_service.dto.RecipeDto;
+import com.epam.recipe_service.entity.RecipeEntity;
 import com.epam.recipe_service.dto.RecipeResponse;
 import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
-import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
-public class RecipeServiceImpl implements RecipeService{
+public class RecipeServiceImpl implements RecipeService {
 
-
-    private final RecipeRepository recipeRepository;
     private final ObjectMapper objectMapper;
+    private final RecipeRepository recipeRepository;
 
-    public RecipeServiceImpl(RecipeRepository recipeRepository, ObjectMapper objectMapper) {
-        this.recipeRepository = recipeRepository;
+    @Autowired
+    public RecipeServiceImpl(ObjectMapper objectMapper, RecipeRepository recipeRepository) {
         this.objectMapper = objectMapper;
+        this.recipeRepository = recipeRepository;
     }
 
     @Override
+    public List<RecipeDto> getRecipesByName(String name) throws ResourceNotFoundException {
+        if (name == null) {
+            throw new IllegalArgumentException("Recipe name must not be null");
+        }
+
+        List<RecipeEntity> recipeEntities = recipeRepository.findByName(name);
+        if (recipeEntities.isEmpty()) {
+            throw new ResourceNotFoundException("No recipes found with name: " + name);
+        }
+        try {
+            return recipeEntities.stream()
+                    .map(entity -> objectMapper.convertValue(entity, RecipeDto.class))
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            throw new RuntimeException("Error converting RecipeEntity to RecipeDto", e);
+        }
+    }
+
+    @Override
+    public List<RecipeDto> getRecipesByPreparationTime(int preparationTime) throws ResourceNotFoundException {
+        if (preparationTime <= 0) {
+            throw new IllegalArgumentException("Preparation time must be greater than zero");
+        }
+
+        List<RecipeEntity> recipeEntities = recipeRepository.findByPreparationTime(preparationTime);
+        if (recipeEntities.isEmpty()) {
+            throw new ResourceNotFoundException("Recipe with preparation time " + preparationTime + " not found");
+        }
+
+        try {
+            return recipeEntities.stream()
+                    .map(entity -> objectMapper.convertValue(entity, RecipeDto.class))
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            throw new RuntimeException("Error converting RecipeEntity to RecipeDto", e);
+        }
+
     public RecipeResponse updateRecipe(Integer id, RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
         Recipe existingRecipe = recipeRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recipe: " + recipeDto.getName() + " does not exist."));
         objectMapper.updateValue(existingRecipe, recipeDto);
@@ -30,4 +72,3 @@ public class RecipeServiceImpl implements RecipeService{
         return new RecipeResponse("Recipe: " + recipeDto.getName() + " was updated Successfully!!", updatedRecipeDto);
     }
 }
-
