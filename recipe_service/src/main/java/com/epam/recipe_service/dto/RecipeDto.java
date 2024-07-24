@@ -15,7 +15,6 @@ import lombok.Setter;
 
 import java.util.List;
 
-
 @Getter
 @Setter
 @AllArgsConstructor
@@ -46,4 +45,5 @@ public class RecipeDto {
 
     @NotNull(message = "Serving size cannot be null")
     private Integer servingSize;
+
 }
