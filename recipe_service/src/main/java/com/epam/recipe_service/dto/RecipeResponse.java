@@ -15,6 +15,8 @@ import lombok.EqualsAndHashCode;
 @NoArgsConstructor
 @EqualsAndHashCode
 public class RecipeResponse {
+
+
     private String message;
     private RecipeDto recipe;
 
