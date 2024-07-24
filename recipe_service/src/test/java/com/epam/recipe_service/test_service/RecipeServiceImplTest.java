@@ -6,7 +6,7 @@ import static org.mockito.Mockito.*;
 =======
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.dto.RecipeResponse;
-import com.epam.recipe_service.entity.RecipeEntity;
+import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
 import com.epam.recipe_service.service.RecipeServiceImpl;
@@ -308,8 +308,8 @@ class RecipeServiceImplTest {
 =======
     void shouldReturnAllRecipes_whenRecipesExist() throws ResourceNotFoundException {
 
-        RecipeEntity recipeEntity = new RecipeEntity(); // replace with a real RecipeEntity
-        List<RecipeEntity> recipeEntities = Collections.singletonList(recipeEntity);
+        Recipe recipeEntity = new Recipe(); // replace with a real RecipeEntity
+        List<Recipe> recipeEntities = Collections.singletonList(recipeEntity);
         RecipeDto recipeDto = new RecipeDto(); // replace with a real RecipeDto
         when(recipeRepository.findAll()).thenReturn(recipeEntities);
         when(objectMapper.convertValue(recipeEntity, RecipeDto.class)).thenReturn(recipeDto);
@@ -325,10 +325,10 @@ class RecipeServiceImplTest {
     @Test
     void shouldReturnUpdatedRecipes_whenGetRecipesByCategoryIsCalled() throws ResourceNotFoundException {
         String category = "Test";
-        List<RecipeEntity> expectedRecipes = Arrays.asList(GetTestObjects.getRecipeEntity(), GetTestObjects.getRecipeEntity());
+        List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipeEntity(), GetTestObjects.getRecipeEntity());
         when(recipeRepository.findByCategory(category)).thenReturn(expectedRecipes);
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-        when(objectMapper.convertValue(any(RecipeEntity.class), eq(RecipeDto.class))).thenReturn(recipeDto);
+        when(objectMapper.convertValue(any(Recipe.class), eq(RecipeDto.class))).thenReturn(recipeDto);
 
         RecipeResponse actualRecipes = recipeService.getRecipesByCategory(category);
 

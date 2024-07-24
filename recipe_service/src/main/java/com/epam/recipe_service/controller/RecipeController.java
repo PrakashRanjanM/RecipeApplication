@@ -19,6 +19,8 @@ import com.epam.recipe_service.dto.RecipeResponse;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,6 +29,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/recipes")
 public class RecipeController {
 
+<<<<<<< HEAD
 <<<<<<< HEAD
         private final RecipeService recipeService;
 
@@ -64,6 +67,9 @@ public class RecipeController {
             return ResponseEntity.ok(recipeService.getRecipesByCategory(category));
         }
 =======
+=======
+    private static final Logger log = LoggerFactory.getLogger(RecipeController.class);
+>>>>>>> 690f9d5 (Minor Changes)
     private final RecipeService recipeService;
 
     public RecipeController(RecipeService recipeService) {
@@ -75,9 +81,10 @@ public class RecipeController {
         return ResponseEntity.ok(recipeService.getAllRecipes());
     }
 
-    @GetMapping("/category/{categoryName}")
-    public ResponseEntity<RecipeResponse> getRecipesByCategory(@PathVariable String categoryName) throws ResourceNotFoundException {
-        return ResponseEntity.ok(recipeService.getRecipesByCategory(categoryName));
+    @GetMapping("category")
+    public ResponseEntity<RecipeResponse> getRecipesByCategory(@RequestParam String category) throws ResourceNotFoundException {
+        log.warn(category);
+        return ResponseEntity.ok(recipeService.getRecipesByCategory(category));
     }
 >>>>>>> 0a57f52 (refactoring of test cases)
 

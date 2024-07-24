@@ -316,7 +316,7 @@ class RecipeControllerTest {
         when(recipeService.getRecipesByCategory(category)).thenReturn(recipeResponse);
 
 
-        mockMvc.perform(get("/recipes/category/{category}", category))
+        mockMvc.perform(get("/recipes/category?category={category}", category))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("2 recipes found under category: Test"))
                 .andExpect(jsonPath("$.recipes", hasSize(2)))
@@ -336,7 +336,7 @@ class RecipeControllerTest {
         when(recipeService.getRecipesByCategory(category)).thenReturn(recipeResponse);
 
 
-        mockMvc.perform(get("/recipes/category/{category}", category))
+        mockMvc.perform(get("/recipes/category?category={category}", category))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("0 recipes found under category: Test"))
                 .andExpect(jsonPath("$.recipes", hasSize(0)));
