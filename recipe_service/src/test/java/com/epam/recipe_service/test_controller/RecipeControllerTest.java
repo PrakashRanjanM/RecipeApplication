@@ -2,7 +2,6 @@ package com.epam.recipe_service.test_controller;
 
 import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.dto.RecipeDto;
-
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
@@ -41,7 +40,6 @@ class RecipeControllerTest {
 
     @MockBean
     private RecipeService recipeService;
-
 
     @Test
     void getRecipeByName_ShouldReturnRecipes() throws Exception {
@@ -118,19 +116,17 @@ class RecipeControllerTest {
                 .andDo(print());
     }
 
-
     @Test
     void shouldReturnOkStatusAndUpdatedRecipe_whenUpdateRecipeIsCalledWithValidIdAndRecipeDto() throws Exception {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-        RecipeResponse recipeResponse = new RecipeResponse("Recipe updated successfully", recipeDto);
 
-        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenReturn(recipeResponse);
+        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenReturn(recipeDto);
 
         mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(new ObjectMapper().writeValueAsString(recipeDto)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().json(new ObjectMapper().writeValueAsString(recipeResponse)))
+                .andExpect(MockMvcResultMatchers.content().json(new ObjectMapper().writeValueAsString(recipeDto)))
                 .andDo(print());
     }
 }

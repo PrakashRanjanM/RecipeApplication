@@ -2,7 +2,6 @@ package com.epam.recipe_service.service;
 
 
 import com.epam.recipe_service.dto.RecipeDto;
-import com.epam.recipe_service.dto.RecipeResponse;
 import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
@@ -29,7 +28,7 @@ public class RecipeServiceImpl implements RecipeService {
         this.recipeRepository = recipeRepository;
     }
 
-    @Override
+
     public List<RecipeDto> getRecipesByName(String name) throws ResourceNotFoundException {
         if (name == null) {
             throw new IllegalArgumentException("Recipe name must not be null");
@@ -68,12 +67,12 @@ public class RecipeServiceImpl implements RecipeService {
         }
     }
 
-    public RecipeResponse updateRecipe(Integer id, RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
+    @Override
+    public RecipeDto updateRecipe(Integer id, RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
         Recipe existingRecipe = recipeRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recipe: " + recipeDto.getName() + " does not exist."));
         objectMapper.updateValue(existingRecipe, recipeDto);
         Recipe updatedRecipe = recipeRepository.save(existingRecipe);
-        RecipeDto updatedRecipeDto = objectMapper.convertValue(updatedRecipe, RecipeDto.class);
-        return new RecipeResponse("Recipe: " + recipeDto.getName() + " was updated Successfully!!", updatedRecipeDto);
+        return objectMapper.convertValue(updatedRecipe, RecipeDto.class);
     }
 
     public RecipeDto createRecipe(RecipeDto recipeDto){
