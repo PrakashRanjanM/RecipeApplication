@@ -1,13 +1,10 @@
 package com.epam.recipe_service.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
 @Getter
@@ -19,11 +16,11 @@ public class UserDto {
     private Integer id;
 
     @NotBlank(message = "First Name should not be blank.")
-    @Length(max =15 ,message = "Length Should not exceed 15 character")
+    @Length(max = 20,message = "Length Should not exceed 10 character")
     private String firstName;
 
     @NotBlank(message = "Last Name should not be blank.")
-    @Length(max = 15,message = "Length Should not exceed 15 character")
+    @Length(max = 20,message = "Length Should not exceed 10 character")
     private String lastName;
 
     @Email(message = "Email should be valid.")
@@ -35,18 +32,12 @@ public class UserDto {
     private String phoneNumber;
 
     @NotBlank(message = "Password should not be blank.")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Pattern(regexp = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$", message = "Password must contain one digit, one lower case letter, one upper case letter, one special character '@#$%^&+=', and be at least 8 characters long.")
     private String password;
 
     @NotBlank(message = "Confirm Password should not be blank.")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String confirmPassword;
 
-    @JsonIgnore
-    public String getPassword(){
-        return this.password;
-    }
-    @JsonIgnore
-    public String getConfirmPassword(){
-        return this.confirmPassword;
-    }
 }
