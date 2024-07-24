@@ -1,26 +1,22 @@
 package com.epam.recipe_service.dto;
 
-<<<<<<< recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
-=======
 
-import jakarta.persistence.*;
->>>>>>> recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.Builder;
+
 
 import java.util.List;
 
-<<<<<<< recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
-=======
-
->>>>>>> recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-
-
 @Table(name = "recipe")
 public class RecipeDto {
 
@@ -48,4 +44,3 @@ public class RecipeDto {
     private Integer servingSize;
 
 }
->>>>>>> recipe_service/src/main/java/com/epam/recipe_service/dto/RecipeDto.java

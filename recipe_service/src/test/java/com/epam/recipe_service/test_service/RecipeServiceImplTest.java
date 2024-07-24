@@ -3,33 +3,24 @@ package com.epam.recipe_service.test_service;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-<<<<<<< recipe_service/src/test/java/com/epam/recipe_service/test_service/RecipeServiceImplTest.java
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import com.epam.recipe_service.service.RecipeServiceImpl;
 import com.epam.recipe_service.util.GetTestObjects;
 import org.junit.jupiter.api.BeforeEach;
-=======
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.dto.RecipeResponse;
 import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
-import com.epam.recipe_service.service.RecipeServiceImpl;
-import com.epam.recipe_service.utils.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
->>>>>>> recipe_service/src/test/java/com/epam/recipe_service/test_service/RecipeServiceImplTest.java
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import com.epam.recipe_service.dto.RecipeDto;
-import com.epam.recipe_service.entity.RecipeEntity;
-import com.epam.recipe_service.handler.ResourceNotFoundException;
-import com.epam.recipe_service.repository.RecipeRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 class RecipeServiceImplTest {
@@ -57,18 +48,21 @@ class RecipeServiceImplTest {
     @Test
     void testGetRecipesByName() throws ResourceNotFoundException {
         String name = "Pasta";
-        RecipeEntity recipeEntity = GetTestObjects.getRecipeEntity();
-        recipeEntity.setName(name);
+        Recipe recipe = GetTestObjects.getRecipe();
+        recipe.setName(name);
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         recipeDto.setName(name);
 
-        List<RecipeEntity> recipeEntities = Collections.singletonList(recipeEntity);
+        List<Recipe> recipeEntities = Collections.singletonList(recipe);
         when(recipeRepository.findByName(name)).thenReturn(recipeEntities);
-        when(objectMapper.convertValue(recipeEntity, RecipeDto.class)).thenReturn(recipeDto);
+        when(objectMapper.convertValue(recipe, RecipeDto.class)).thenReturn(recipeDto);
+    }
 
     @Test
     void shouldReturnUpdatedRecipe_whenUpdateRecipeIsCalled() throws Exception {
-        Recipe recipe = GetTestObjects.getRecipeEntity();
+
+
+        Recipe recipe = GetTestObjects.getRecipe();
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         RecipeResponse expectedResponse = new RecipeResponse("Recipe: " + recipeDto.getName() + " was updated Successfully!!", recipeDto);
 
@@ -79,7 +73,7 @@ class RecipeServiceImplTest {
         List<RecipeDto> result = recipeService.getRecipesByName(name);
 
         verify(recipeRepository, times(1)).findByName(name);
-        verify(objectMapper, times(1)).convertValue(recipeEntity, RecipeDto.class);
+        verify(objectMapper, times(1)).convertValue(recipe, RecipeDto.class);
 
         assertNotNull(result);
         assertEquals(1, result.size());
@@ -96,12 +90,12 @@ class RecipeServiceImplTest {
     @Test
     void testGetRecipesByName_ConversionError() {
         String name = "Pasta";
-        RecipeEntity recipeEntity = GetTestObjects.getRecipeEntity();
-        recipeEntity.setName(name);
+        Recipe recipe = GetTestObjects.getRecipe();
+        recipe.setName(name);
 
-        List<RecipeEntity> recipeEntities = Collections.singletonList(recipeEntity);
+        List<Recipe> recipeEntities = Collections.singletonList(recipe);
         when(recipeRepository.findByName(name)).thenReturn(recipeEntities);
-        when(objectMapper.convertValue(recipeEntity, RecipeDto.class))
+        when(objectMapper.convertValue(recipe, RecipeDto.class))
                 .thenThrow(new RuntimeException("Error converting RecipeEntity to RecipeDto"));
 
         assertThrows(RuntimeException.class, () -> recipeService.getRecipesByName(name));
@@ -116,20 +110,33 @@ class RecipeServiceImplTest {
     @Test
     void testGetRecipesByPreparationTime() throws ResourceNotFoundException {
         int prepTime = 30;
-        RecipeEntity recipeEntity = GetTestObjects.getRecipeEntity();
-        recipeEntity.setPreparationTime(prepTime);
-=======
-        assertEquals(expectedResponse, result);
-        verify(recipeRepository, times(1)).findById(1);
-        verify(recipeRepository, times(1)).save(any(Recipe.class));
+        Recipe recipe = GetTestObjects.getRecipe();
+        recipe.setPreparationTime(prepTime);
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        recipeDto.setPreparationTime(prepTime);
+
+        List<Recipe> recipeEntities = Collections.singletonList(recipe);
+        when(recipeRepository.findByPreparationTime(prepTime)).thenReturn(recipeEntities);
+        when(objectMapper.convertValue(recipe, RecipeDto.class)).thenReturn(recipeDto);
+
+        List<RecipeDto> result = recipeService.getRecipesByPreparationTime(prepTime);
+
+        verify(recipeRepository, times(1)).findByPreparationTime(prepTime);
+        verify(objectMapper, times(1)).convertValue(recipe, RecipeDto.class);
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(prepTime, result.get(0).getPreparationTime());
     }
 
     @Test
     void shouldThrowRecipeException_whenUpdateRecipeIsCalledWithNonExistingRecipe() {
+        int prepTime = 30;
+        Recipe recipeEntity = GetTestObjects.getRecipe();
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         recipeDto.setPreparationTime(prepTime);
 
-        List<RecipeEntity> recipeEntities = Collections.singletonList(recipeEntity);
+        List<Recipe> recipeEntities = Collections.singletonList(recipeEntity);
         when(recipeRepository.findByPreparationTime(prepTime)).thenReturn(recipeEntities);
         when(objectMapper.convertValue(recipeEntity, RecipeDto.class)).thenReturn(recipeDto);
 
@@ -153,10 +160,10 @@ class RecipeServiceImplTest {
     @Test
     void testGetRecipesByPreparationTime_ConversionError() {
         int prepTime = 30;
-        RecipeEntity recipeEntity = GetTestObjects.getRecipeEntity();
+        Recipe recipeEntity = GetTestObjects.getRecipe();
         recipeEntity.setPreparationTime(prepTime);
 
-        List<RecipeEntity> recipeEntities = Collections.singletonList(recipeEntity);
+        List<Recipe> recipeEntities = Collections.singletonList(recipeEntity);
         when(recipeRepository.findByPreparationTime(prepTime)).thenReturn(recipeEntities);
         when(objectMapper.convertValue(recipeEntity, RecipeDto.class))
                 .thenThrow(new RuntimeException("Failed to convert RecipeEntity to RecipeDto"));
@@ -180,17 +187,17 @@ class RecipeServiceImplTest {
     void testGetRecipesByPreparationTime_MultipleRecipes() throws ResourceNotFoundException {
         int prepTime = 30;
 
-        RecipeEntity recipeEntity1 = GetTestObjects.getRecipeEntity();
+        Recipe recipeEntity1 = GetTestObjects.getRecipe();
         recipeEntity1.setId(1);
         recipeEntity1.setName("Recipe 1");
         recipeEntity1.setPreparationTime(prepTime);
 
-        RecipeEntity recipeEntity2 = GetTestObjects.getRecipeEntity();
+        Recipe recipeEntity2 = GetTestObjects.getRecipe();
         recipeEntity2.setId(2);
         recipeEntity2.setName("Recipe 2");
         recipeEntity2.setPreparationTime(prepTime);
 
-        List<RecipeEntity> recipeEntities = Arrays.asList(recipeEntity1, recipeEntity2);
+        List<Recipe> recipeEntities = Arrays.asList(recipeEntity1, recipeEntity2);
 
         RecipeDto recipeDto1 = GetTestObjects.getRecipeDto();
         recipeDto1.setId(1);
@@ -209,7 +216,7 @@ class RecipeServiceImplTest {
         List<RecipeDto> results = recipeService.getRecipesByPreparationTime(prepTime);
 
         verify(recipeRepository, times(1)).findByPreparationTime(prepTime);
-        verify(objectMapper, times(2)).convertValue(any(RecipeEntity.class), eq(RecipeDto.class));
+        verify(objectMapper, times(2)).convertValue(any(Recipe.class), eq(RecipeDto.class));
 
         assertNotNull(results);
         assertEquals(2, results.size());
@@ -220,13 +227,13 @@ class RecipeServiceImplTest {
 
     @Test
     void testGetRecipesByPreparationTime_NegativeOrZeroTime() {
+
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         IllegalArgumentException exception1 = assertThrows(IllegalArgumentException.class, () -> recipeService.getRecipesByPreparationTime(-10));
         assertEquals("Preparation time must be greater than zero", exception1.getMessage());
 
         IllegalArgumentException exception2 = assertThrows(IllegalArgumentException.class, () -> recipeService.getRecipesByPreparationTime(0));
         assertEquals("Preparation time must be greater than zero", exception2.getMessage());
-=======
         assertThrows(ResourceNotFoundException.class, () -> recipeService.updateRecipe(1, recipeDto));
->>>>>>> recipe_service/src/test/java/com/epam/recipe_service/test_service/RecipeServiceImplTest.java
     }
 }

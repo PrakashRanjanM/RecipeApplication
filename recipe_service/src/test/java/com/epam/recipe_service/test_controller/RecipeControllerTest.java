@@ -8,26 +8,28 @@ import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
 
 
-import com.epam.recipe_service.dto.RecipeDto;
+
 import com.epam.recipe_service.dto.RecipeResponse;
-import com.epam.recipe_service.handler.ResourceNotFoundException;
-import com.epam.recipe_service.service.RecipeService;
-import com.epam.recipe_service.utils.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
 
 import java.util.Collections;
 import java.util.List;
 
+import static org.hamcrest.Matchers.containsString;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
@@ -102,7 +104,6 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))
                 .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
     }
-}
 
     void shouldReturnInternalServerErrorAndErrorMessage_whenUpdateRecipeIsCalledAndServiceThrowsException() throws Exception {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
@@ -133,4 +134,3 @@ class RecipeControllerTest {
                 .andDo(print());
     }
 }
->>>>>>> recipe_service/src/test/java/com/epam/recipe_service/test_controller/RecipeControllerTest.java
