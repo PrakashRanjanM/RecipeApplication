@@ -4,6 +4,7 @@ import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.fasterxml.jackson.databind.JsonMappingException;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,7 +25,7 @@ public class RecipeController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<RecipeDto> updateRecipe(@PathVariable Integer id, @RequestBody RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
+    public ResponseEntity<RecipeDto> updateRecipe(@PathVariable Integer id,  @Valid @RequestBody RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
         RecipeDto updatedRecipeDto = recipeService.updateRecipe(id, recipeDto);
         return new ResponseEntity<>(updatedRecipeDto, HttpStatus.OK);
     }
