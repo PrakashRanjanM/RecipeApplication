@@ -15,14 +15,20 @@ import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<List<String>> handleUserDtoValidationException(MethodArgumentNotValidException e){
-        List<String> errorMessage = e.getBindingResult().getFieldErrors().stream()
-                .map(DefaultMessageSourceResolvable::getDefaultMessage)
+    public ResponseEntity<ExceptionResponseDto> handleInvalidArgumentOfUserDto(MethodArgumentNotValidException e, WebRequest request){
+        List<String> errorMessages = e.getBindingResult().getFieldErrors().stream()
+                .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
                 .toList();
-        return new ResponseEntity<>(errorMessage, HttpStatus.BAD_REQUEST);
+
+        return new ResponseEntity<>(ExceptionResponseDto.builder()
+                .errorCode(HttpStatus.BAD_REQUEST)
+                .errorMessage(errorMessages)
+                .timestamp(LocalDateTime.now())
+                .requestedURI(request.getDescription(false))
+                .build(), HttpStatus.BAD_REQUEST);
     }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<String> handleDataIntegrityViolationException(DataIntegrityViolationException e) {
 
@@ -43,4 +49,5 @@ public class GlobalExceptionHandler {
                 .requestedURI(request.getDescription(false))
                 .build(), HttpStatus.NOT_FOUND);
     }
+    
 }
