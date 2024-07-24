@@ -9,7 +9,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -23,7 +22,7 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(ExceptionResponseDto.builder()
                 .errorCode(HttpStatus.BAD_REQUEST)
-                .errorMessage(errorMessages)
+                .errorMessage(errorMessages.toString())
                 .timestamp(LocalDateTime.now())
                 .requestedURI(request.getDescription(false))
                 .build(), HttpStatus.BAD_REQUEST);
