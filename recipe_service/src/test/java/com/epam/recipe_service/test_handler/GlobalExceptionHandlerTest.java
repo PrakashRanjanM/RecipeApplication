@@ -1,7 +1,9 @@
 package com.epam.recipe_service.test_handler;
 
+import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.handler.GlobalExceptionHandler;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.service.RecipeService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

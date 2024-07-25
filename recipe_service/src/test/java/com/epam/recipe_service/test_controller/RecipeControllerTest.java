@@ -3,18 +3,11 @@ package com.epam.recipe_service.test_controller;
 
 import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.dto.RecipeDto;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import com.epam.recipe_service.dto.RecipeResponse;
-<<<<<<< HEAD
->>>>>>> 0a57f52 (refactoring of test cases)
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-<<<<<<< HEAD
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -35,40 +28,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-=======
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-=======
-=======
->>>>>>> 4e05a88 (did some refactoring)
-import com.epam.recipe_service.service.RecipeService;
-import com.epam.recipe_service.util.GetTestObjects;
 
-import org.junit.jupiter.api.Test;
-
-<<<<<<< HEAD
->>>>>>> 5a12662 (refactor on the basis of feedback)
-import org.springframework.beans.factory.annotation.Autowired;
-=======
->>>>>>> 4e05a88 (did some refactoring)
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.test.web.servlet.MockMvc;
-
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.hamcrest.Matchers.hasSize;
-import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
->>>>>>> 0a57f52 (refactoring of test cases)
 
 @WebMvcTest(controllers = RecipeController.class)
 class RecipeControllerTest {
@@ -79,8 +39,7 @@ class RecipeControllerTest {
     @MockBean
     private RecipeService recipeService;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
+
     @Autowired
     private ObjectMapper objectMapper;
 
@@ -276,78 +235,6 @@ class RecipeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
     }
-=======
-    private RecipeDto recipeDto;
 
 
-
-=======
->>>>>>> 4e05a88 (did some refactoring)
-    @Test
-    void shouldReturnAllRecipes_whenGetAllRecipesIsCalled() throws Exception {
-
-        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-        List<RecipeDto> recipeDtos = Arrays.asList(recipeDto, recipeDto);
-
-        when(recipeService.getAllRecipes()).thenReturn(recipeDtos);
-
-        mockMvc.perform(get("/recipes"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
-                .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
-                .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
-                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()))
-                .andExpect(jsonPath("$[0].servingSize").value(recipeDto.getServingSize()));
-    }
-
-    @Test
-    void shouldReturnEmptyList_whenNoRecipesFound() throws Exception {
-
-        List<RecipeDto> recipeDtos = Collections.emptyList();
-
-        when(recipeService.getAllRecipes()).thenReturn(recipeDtos);
-
-        mockMvc.perform(get("/recipes"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(0)));
-    }
-
-    @Test
-    void shouldReturnRecipesByCategory_whenGetRecipesByCategoryIsCalled() throws Exception {
-
-        String category = "Test";
-        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-        List<RecipeDto> recipeDtos = Arrays.asList(recipeDto, recipeDto);
-
-        when(recipeService.getRecipesByCategory(category)).thenReturn(recipeDtos);
-
-        mockMvc.perform(get("/recipes/category?category={category}", category))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
-                .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
-                .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
-                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()))
-                .andExpect(jsonPath("$[0].servingSize").value(recipeDto.getServingSize()));
-    }
-
-    @Test
-    void shouldReturnEmptyList_whenNoRecipesFoundByCategory() throws Exception {
-
-        String category = "Test";
-        List<RecipeDto> recipeDtos = Collections.emptyList();
-
-        when(recipeService.getRecipesByCategory(category)).thenReturn(recipeDtos);
-
-        mockMvc.perform(get("/recipes/category?category={category}", category))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(0)));
-    }
-
-<<<<<<< HEAD
->>>>>>> 0a57f52 (refactoring of test cases)
 }
-=======
-}
->>>>>>> 4e05a88 (did some refactoring)
