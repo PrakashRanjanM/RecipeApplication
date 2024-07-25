@@ -1,10 +1,6 @@
 package com.epam.recipe_service.dto;
 
-<<<<<<< HEAD
-=======
 
-import jakarta.persistence.*;
->>>>>>> 0a57f52 (refactoring of test cases)
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

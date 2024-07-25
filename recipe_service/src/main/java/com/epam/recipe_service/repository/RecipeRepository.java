@@ -8,10 +8,7 @@ import java.util.List;
 
 @Repository
 public interface RecipeRepository extends JpaRepository<Recipe, Integer> {
-<<<<<<< HEAD
     List<Recipe> findByName(String name);
     List<Recipe> findByPreparationTime(int preparationTime);
-=======
->>>>>>> 4e05a88 (did some refactoring)
     List<Recipe> findByCategory(String category);
 }

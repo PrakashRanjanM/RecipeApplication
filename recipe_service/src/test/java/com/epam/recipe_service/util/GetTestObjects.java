@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GetTestObjects {
-    public static Recipe getRecipeEntity() {
+    public static Recipe getRecipe() {
         return Recipe.builder()
                 .name("title")
                 .description("description")
