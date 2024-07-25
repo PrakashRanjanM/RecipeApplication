@@ -15,9 +15,9 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class ExceptionResponseDto {
+
     private HttpStatus errorCode;
-    private String errorMessage;
+    private List<String> errorMessage;
     private String requestedURI;
     private LocalDateTime timestamp;
-
 }
