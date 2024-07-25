@@ -1,0 +1,85 @@
+*{
+    font-family: "Inconsolata", monospace;
+}
+
+.form-container{
+    height: auto;
+    background-color:#f2f2f2;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.form{
+    width: 60vw;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+.recipe-name{
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+}    
+.form textarea {
+    height: 20vh;
+    outline: none; 
+}
+
+.form input, .form select, .form textarea, .form button {
+    padding: 8px;
+    margin: 5px 0;
+    border: none;
+    outline: none; 
+}
+
+.form input {
+    height: 5vh;
+}
+
+.form button {
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    width: 20vh;
+    border-radius: 3rem;
+}
+
+.form button:hover {
+    opacity: 0.8;
+}
+/* Styling of image field */
+.image-field{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-field label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.image-field input[type="file"] {
+    display: none;
+}
+
+.image-field .upload-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.image-field .upload-button:hover {
+    opacity: 0.8;
+}
+
+.image-field .preview-image {
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+}

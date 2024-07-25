@@ -1,0 +1,28 @@
+.card{
+    border: 1px solid red;
+    height:55vh;
+    width:23vw;
+    margin-left: 20%;
+    border-radius: 3%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 0px rgba(0, 0, 0, 0);
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.photo-container{
+    height: 35vh;
+    width: 23vw;
+    border-radius: 3%;
+}
+.recipe-image{
+    height: 35vh;
+    width: 23vw;
+    border-radius: 3%;
+}
+.card-content{
+    padding-top: 2%;
+    padding-left: 2%;
+}
