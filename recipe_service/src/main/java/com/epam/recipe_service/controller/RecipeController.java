@@ -11,33 +11,46 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
+
 @RestController
-@RequestMapping("recipes")
+@RequestMapping("/recipes")
 public class RecipeController {
-    
-        private final RecipeService recipeService;
 
-        public RecipeController(RecipeService recipeService) {
-            this.recipeService = recipeService;
-        }
+    private final RecipeService recipeService;
 
-        @GetMapping("name")
-        public ResponseEntity<List<RecipeDto>> getRecipeByName(@RequestParam String name) {
-            return new ResponseEntity<>(recipeService.getRecipesByName(name), HttpStatus.OK);
-        }
+    public RecipeController(RecipeService recipeService) {
+        this.recipeService = recipeService;
+    }
 
-        @GetMapping("preparation-time")
-        public ResponseEntity<List<RecipeDto>> getRecipeByPreparationTime(@RequestParam Integer time) {
-            return new ResponseEntity<>(recipeService.getRecipesByPreparationTime(time), HttpStatus.OK);
-        }
+    @GetMapping("name")
+    public ResponseEntity<List<RecipeDto>> getRecipeByName(@RequestParam String name) {
+        return new ResponseEntity<>(recipeService.getRecipesByName(name), HttpStatus.OK);
+    }
 
-        @PostMapping
-        public ResponseEntity<RecipeDto> uploadRecipe (@Valid @RequestBody RecipeDto recipeDto){
-            return new ResponseEntity<>(recipeService.createRecipe(recipeDto), HttpStatus.CREATED);
-        }
+    @GetMapping("preparation-time")
+    public ResponseEntity<List<RecipeDto>> getRecipeByPreparationTime(@RequestParam Integer time) {
+        return new ResponseEntity<>(recipeService.getRecipesByPreparationTime(time), HttpStatus.OK);
+    }
 
-        @PutMapping("{id}")
-        public ResponseEntity<RecipeDto> updateRecipe(@PathVariable Integer id,  @Valid @RequestBody RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
-            return new ResponseEntity<>(recipeService.updateRecipe(id, recipeDto), HttpStatus.OK);
-        }
+    @PostMapping
+    public ResponseEntity<RecipeDto> uploadRecipe(@Valid @RequestBody RecipeDto recipeDto) {
+        return new ResponseEntity<>(recipeService.createRecipe(recipeDto), HttpStatus.CREATED);
+    }
+
+    @PutMapping("{id}")
+    public ResponseEntity<RecipeDto> updateRecipe(@PathVariable Integer id, @Valid @RequestBody RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
+        return new ResponseEntity<>(recipeService.updateRecipe(id, recipeDto), HttpStatus.OK);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<RecipeDto>> getAllRecipes() throws ResourceNotFoundException {
+        return ResponseEntity.ok(recipeService.getAllRecipes());
+    }
+
+    @GetMapping("category")
+    public ResponseEntity<List<RecipeDto>> getRecipesByCategory(@RequestParam String category) throws ResourceNotFoundException {
+        return ResponseEntity.ok(recipeService.getRecipesByCategory(category));
+    }
 }
+

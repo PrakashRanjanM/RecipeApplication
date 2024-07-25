@@ -1,5 +1,6 @@
 package com.epam.recipe_service.dto;
 
+
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,9 +17,9 @@ import jakarta.persistence.Table;
 @Builder
 @Table(name = "recipe")
 public class RecipeDto {
-
+    
     private Integer id;
-
+    
     @NotBlank(message = "Please provide a name for the recipe")
     @Size(min = 3, message = "The recipe name must be at least 3 characters long")
     @Pattern(regexp = "^[a-zA-Z0-9 ]*$", message = "Name must not contain special characters")
@@ -40,3 +41,4 @@ public class RecipeDto {
     private Integer preparationTime;
 
 }
+

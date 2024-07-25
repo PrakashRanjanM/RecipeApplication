@@ -2,30 +2,36 @@ package com.epam.recipe_service.test_service;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-
-import com.epam.recipe_service.service.RecipeServiceImpl;
-import com.epam.recipe_service.util.GetTestObjects;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
-import com.fasterxml.jackson.databind.JsonMappingException;
+import com.epam.recipe_service.service.RecipeServiceImpl;
+import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import org.mockito.Mockito;
 
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+
+import static org.mockito.Mockito.when;
+
 
 @ExtendWith(MockitoExtension.class)
 class RecipeServiceImplTest {
@@ -241,5 +247,37 @@ class RecipeServiceImplTest {
         Mockito.verify(recipeRepository, Mockito.times(1)).save(Mockito.any());
 
     }
-   
+
+    @Test
+    void shouldReturnAllRecipes_whenGetAllRecipesIsCalled() throws ResourceNotFoundException {
+        List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
+        when(recipeRepository.findAll()).thenReturn(expectedRecipes);
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+        List<RecipeDto> actualRecipes = recipeService.getAllRecipes();
+
+        assertEquals(2, actualRecipes.size());
+    }
+
+    @Test
+    void shouldReturnRecipes_whenGetRecipesByCategoryIsCalledWithExistingCategory() throws ResourceNotFoundException {
+        String category = "Test";
+        List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
+        when(recipeRepository.findByCategory(anyString())).thenReturn(expectedRecipes);
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+
+        List<RecipeDto> actualRecipes = recipeService.getRecipesByCategory(category);
+
+        assertEquals(2, actualRecipes.size());
+    }
+
+    @Test
+    void shouldThrowException_WhenNoRecipesFoundByCategory() {
+        String category = "Test";
+        when(recipeRepository.findByCategory(category)).thenReturn(Collections.emptyList());
+
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByCategory(category));
+    }
+
 }

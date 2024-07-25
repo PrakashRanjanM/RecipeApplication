@@ -1,6 +1,5 @@
 package com.epam.recipe_service.util;
 
-
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.Recipe;
 
@@ -8,11 +7,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GetTestObjects {
-
     public static Recipe getRecipe() {
-
         return Recipe.builder()
-                .id(1)
                 .name("title")
                 .description("description")
                 .category("category")
@@ -33,6 +29,7 @@ public class GetTestObjects {
                 .preparationTime(10)
                 .build();
     }
+
     public static RecipeDto getInvalidRecipeDto(){
 
         return RecipeDto.builder()
