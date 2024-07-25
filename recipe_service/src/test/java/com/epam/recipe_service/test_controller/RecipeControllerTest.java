@@ -4,7 +4,7 @@ package com.epam.recipe_service.test_controller;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
-import com.epam.recipe_service.utils.GetTestObjects;
+import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

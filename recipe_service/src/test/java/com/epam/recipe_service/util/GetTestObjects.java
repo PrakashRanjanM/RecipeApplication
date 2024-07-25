@@ -1,4 +1,4 @@
-package com.epam.recipe_service.utils;
+package com.epam.recipe_service.util;
 
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.Recipe;
