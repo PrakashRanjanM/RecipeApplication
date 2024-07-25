@@ -16,3 +16,4 @@ public interface RecipeService  {
     List<RecipeDto> getRecipesByCategory(String category) throws ResourceNotFoundException;
 }
 
+

@@ -88,7 +88,7 @@ public class RecipeServiceImpl implements RecipeService{
     }
 
     @Override
-    public List<RecipeDto> getRecipesByCategory(String category) throws ResourceNotFoundException {
+    public List<RecipeDto> getRecipesByCategory(String category) throws ResourceNotFoundException{
         List<Recipe> recipes = recipeRepository.findByCategory(category);
         if (recipes.isEmpty()) {
             throw new ResourceNotFoundException("No recipes found under category: " + category);
@@ -98,3 +98,5 @@ public class RecipeServiceImpl implements RecipeService{
                 .collect(Collectors.toList());
     }
 }
+
+

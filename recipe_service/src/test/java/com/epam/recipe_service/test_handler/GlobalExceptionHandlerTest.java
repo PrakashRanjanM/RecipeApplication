@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
-public class GlobalExceptionHandlerTest {
+class GlobalExceptionHandlerTest {
 
     @Mock
     private RecipeService recipeService;
@@ -25,7 +25,7 @@ public class GlobalExceptionHandlerTest {
     private RecipeController recipeController;
 
     @Test
-    public void shouldReturnNotFoundStatus_whenGetAllRecipesIsCalledWithNonExistingRecipes() throws Exception {
+    void testHandleResourceNotFoundException() throws Exception {
         when(recipeService.getAllRecipes()).thenThrow(new ResourceNotFoundException("Not found"));
 
         MockMvc mockMvc = MockMvcBuilders.standaloneSetup(recipeController)
@@ -38,7 +38,7 @@ public class GlobalExceptionHandlerTest {
     }
 
     @Test
-    public void shouldReturnInternalServerError_whenGetAllRecipesIsCalledAndGeneralErrorOccurs() throws Exception {
+    void testHandleGeneralException() throws Exception {
         when(recipeService.getAllRecipes()).thenThrow(new RuntimeException("Error"));
 
         MockMvc mockMvc = MockMvcBuilders.standaloneSetup(recipeController)

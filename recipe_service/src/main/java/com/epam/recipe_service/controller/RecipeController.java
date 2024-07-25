@@ -1,6 +1,7 @@
 package com.epam.recipe_service.controller;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
@@ -16,19 +17,27 @@ import java.util.List;
 
 =======
 import com.epam.recipe_service.dto.RecipeResponse;
+=======
+import com.epam.recipe_service.dto.RecipeDto;
+>>>>>>> 4e05a88 (did some refactoring)
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+<<<<<<< HEAD
 >>>>>>> 0a57f52 (refactoring of test cases)
+=======
+import java.util.List;
+
+
+>>>>>>> 4e05a88 (did some refactoring)
 @RestController
 @RequestMapping("/recipes")
 public class RecipeController {
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         private final RecipeService recipeService;
@@ -70,6 +79,8 @@ public class RecipeController {
 =======
     private static final Logger log = LoggerFactory.getLogger(RecipeController.class);
 >>>>>>> 690f9d5 (Minor Changes)
+=======
+>>>>>>> 4e05a88 (did some refactoring)
     private final RecipeService recipeService;
 
     public RecipeController(RecipeService recipeService) {
@@ -77,15 +88,17 @@ public class RecipeController {
     }
 
     @GetMapping
-    public ResponseEntity<RecipeResponse> getAllRecipes() throws ResourceNotFoundException {
+    public ResponseEntity<List<RecipeDto>> getAllRecipes() throws ResourceNotFoundException {
         return ResponseEntity.ok(recipeService.getAllRecipes());
     }
 
     @GetMapping("category")
-    public ResponseEntity<RecipeResponse> getRecipesByCategory(@RequestParam String category) throws ResourceNotFoundException {
-        log.warn(category);
+    public ResponseEntity<List<RecipeDto>> getRecipesByCategory(@RequestParam String category) throws ResourceNotFoundException {
         return ResponseEntity.ok(recipeService.getRecipesByCategory(category));
     }
+<<<<<<< HEAD
 >>>>>>> 0a57f52 (refactoring of test cases)
-
+=======
 }
+>>>>>>> 4e05a88 (did some refactoring)
+
