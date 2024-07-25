@@ -12,5 +12,6 @@ import java.util.List;
 public interface RecipeRepository extends JpaRepository<Recipe, Integer> {
     List<Recipe> findByName(String name);
     List<Recipe> findByPreparationTime(int preparationTime);
+    List<Recipe> findByCategory(String category);
 }
 

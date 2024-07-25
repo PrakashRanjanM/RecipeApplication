@@ -1,5 +1,6 @@
 package com.epam.recipe_service.test_controller;
 
+
 import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
@@ -15,10 +16,13 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -170,4 +174,66 @@ class RecipeControllerTest {
                         .content(objectMapper.writeValueAsString(recipeDto)))
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
     }
+
+
+    @Test
+    void shouldReturnAllRecipes_whenGetAllRecipesIsCalled() throws Exception {
+
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        List<RecipeDto> recipeDtos = Arrays.asList(recipeDto, recipeDto);
+
+        when(recipeService.getAllRecipes()).thenReturn(recipeDtos);
+
+        mockMvc.perform(get("/recipes"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
+                .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
+                .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
+                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
+    }
+
+    @Test
+    void shouldReturnEmptyList_whenNoRecipesFound() throws Exception {
+
+        List<RecipeDto> recipeDtos = Collections.emptyList();
+
+        when(recipeService.getAllRecipes()).thenReturn(recipeDtos);
+
+        mockMvc.perform(get("/recipes"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    @Test
+    void shouldReturnRecipesByCategory_whenGetRecipesByCategoryIsCalled() throws Exception {
+
+        String category = "Test";
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        List<RecipeDto> recipeDtos = Arrays.asList(recipeDto, recipeDto);
+
+        when(recipeService.getRecipesByCategory(category)).thenReturn(recipeDtos);
+
+        mockMvc.perform(get("/recipes/category?category={category}", category))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
+                .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
+                .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
+                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
+    }
+
+    @Test
+    void shouldReturnEmptyList_whenNoRecipesFoundByCategory() throws Exception {
+
+        String category = "Test";
+        List<RecipeDto> recipeDtos = Collections.emptyList();
+
+        when(recipeService.getRecipesByCategory(category)).thenReturn(recipeDtos);
+
+        mockMvc.perform(get("/recipes/category?category={category}", category))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
 }
+

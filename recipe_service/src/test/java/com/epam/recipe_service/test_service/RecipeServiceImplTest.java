@@ -26,6 +26,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class RecipeServiceImplTest {
@@ -240,6 +241,44 @@ class RecipeServiceImplTest {
 
         Mockito.verify(recipeRepository, Mockito.times(1)).save(Mockito.any());
 
+    }
+
+    @Test
+    void shouldReturnAllRecipes() throws ResourceNotFoundException {
+        List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
+        when(recipeRepository.findAll()).thenReturn(expectedRecipes);
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+        List<RecipeDto> actualRecipes = recipeService.getAllRecipes();
+
+        assertEquals(2, actualRecipes.size());
+    }
+
+    @Test
+    void shouldThrowExceptionWhenNoRecipesFound() {
+        when(recipeRepository.findAll()).thenReturn(Collections.emptyList());
+
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.getAllRecipes());
+    }
+
+    @Test
+    void shouldReturnRecipesByCategory() throws ResourceNotFoundException {
+        String category = "Test";
+        List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
+        when(recipeRepository.findByCategory(anyString())).thenReturn(expectedRecipes);
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+        List<RecipeDto> actualRecipes = recipeService.getRecipesByCategory(category);
+
+        assertEquals(2, actualRecipes.size());
+    }
+
+    @Test
+    void shouldThrowException_WhenNoRecipesFoundByCategory() {
+        String category = "Test";
+        when(recipeRepository.findByCategory(category)).thenReturn(Collections.emptyList());
+
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByCategory(category));
     }
    
 }

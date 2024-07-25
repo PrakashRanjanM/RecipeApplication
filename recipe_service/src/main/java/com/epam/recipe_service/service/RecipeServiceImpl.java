@@ -80,5 +80,27 @@ public class RecipeServiceImpl implements RecipeService {
         return objectMapper.convertValue(recipeRepository.save(recipeEntity), RecipeDto.class);
     }
 
+    @Override
+    public List<RecipeDto> getAllRecipes() throws ResourceNotFoundException {
+        List<Recipe> recipes = recipeRepository.findAll();
+        if (recipes.isEmpty()) {
+            throw new ResourceNotFoundException("No recipes found");
+        }
+        return recipes.stream()
+                .map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<RecipeDto> getRecipesByCategory(String category) throws ResourceNotFoundException{
+        List<Recipe> recipes = recipeRepository.findByCategory(category);
+        if (recipes.isEmpty()) {
+            throw new ResourceNotFoundException("No recipes found under category: " + category);
+        }
+        return recipes.stream()
+                .map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class))
+                .collect(Collectors.toList());
+    }
+
 
 }

@@ -40,4 +40,14 @@ public class RecipeController {
         public ResponseEntity<RecipeDto> updateRecipe(@PathVariable Integer id,  @Valid @RequestBody RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
             return new ResponseEntity<>(recipeService.updateRecipe(id, recipeDto), HttpStatus.OK);
         }
+
+        @GetMapping
+        public ResponseEntity<List<RecipeDto>> getAllRecipes() throws ResourceNotFoundException {
+            return ResponseEntity.ok(recipeService.getAllRecipes());
+        }
+
+        @GetMapping("category")
+        public ResponseEntity<List<RecipeDto>> getRecipesByCategory(@RequestParam String category) throws ResourceNotFoundException {
+            return ResponseEntity.ok(recipeService.getRecipesByCategory(category));
+        }
 }
