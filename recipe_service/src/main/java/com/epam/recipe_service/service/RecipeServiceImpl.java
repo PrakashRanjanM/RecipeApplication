@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -25,15 +26,17 @@ public class RecipeServiceImpl implements RecipeService{
         this.objectMapper = objectMapper;
     }
 
-    public List<RecipeDto> getRecipesByName(String name) throws ResourceNotFoundException {
-        if (name == null) {
-            throw new IllegalArgumentException("Recipe name must not be null");
+    @Override
+    public List<RecipeDto> getRecipesByName(String partialName) {
+        if (partialName == null || partialName.isEmpty() || !partialName.matches("^[\\p{L} .'-]+$")) {
+            throw new IllegalArgumentException("Invalid search. The input should not be empty and should contain only valid characters.");
         }
 
-        List<Recipe> recipeEntities = recipeRepository.findByName(name);
+        List<Recipe> recipeEntities = recipeRepository.findByNameContainingIgnoreCase(partialName);
         if (recipeEntities.isEmpty()) {
-            throw new ResourceNotFoundException("No recipes found with name: " + name);
+            return Collections.emptyList();
         }
+
         try {
             return recipeEntities.stream()
                     .map(entity -> objectMapper.convertValue(entity, RecipeDto.class))
@@ -44,20 +47,20 @@ public class RecipeServiceImpl implements RecipeService{
     }
 
     @Override
-    public List<RecipeDto> getRecipesByPreparationTime(int preparationTime) throws ResourceNotFoundException {
+    public List<RecipeDto> getRecipesByPreparationTime(int preparationTime) {
         if (preparationTime <= 0) {
             throw new IllegalArgumentException("Preparation time must be greater than zero");
         }
 
-        List<Recipe> recipeEntities = recipeRepository.findByPreparationTime(preparationTime);
+        List<Recipe> recipeEntities = recipeRepository.findWithPreparationTimeLessThanEqual(preparationTime);
         if (recipeEntities.isEmpty()) {
-            throw new ResourceNotFoundException("Recipe with preparation time " + preparationTime + " not found");
+            recipeEntities = recipeRepository.findAll();
         }
 
         try {
             return recipeEntities.stream()
                     .map(entity -> objectMapper.convertValue(entity, RecipeDto.class))
-                    .toList();
+                    .collect(Collectors.toList());
         } catch (Exception e) {
             throw new RuntimeException("Error converting RecipeEntity to RecipeDto", e);
         }
