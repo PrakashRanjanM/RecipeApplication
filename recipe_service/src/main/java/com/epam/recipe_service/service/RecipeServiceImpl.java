@@ -61,7 +61,7 @@ public class RecipeServiceImpl implements RecipeService {
         try {
             return recipeEntities.stream()
                     .map(entity -> objectMapper.convertValue(entity, RecipeDto.class))
-                    .collect(Collectors.toList());
+                    .toList();
         } catch (Exception e) {
             throw new RuntimeException("Error converting RecipeEntity to RecipeDto", e);
         }
@@ -79,10 +79,6 @@ public class RecipeServiceImpl implements RecipeService {
         Recipe recipeEntity = objectMapper.convertValue(recipeDto, Recipe.class);
         return objectMapper.convertValue(recipeRepository.save(recipeEntity), RecipeDto.class);
     }
-    
-    public List<RecipeDto> getAllRecipes() {
-        List<Recipe> listOfRecipies = recipeRepository.findAll();
-        return listOfRecipies.stream().map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class)).toList();
-    }
+
 
 }

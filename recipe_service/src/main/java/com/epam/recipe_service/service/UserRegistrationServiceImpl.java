@@ -28,17 +28,13 @@ public class UserRegistrationServiceImpl implements UserRegistrationService {
 
     @Override
     public ResponseEntity<UserDto> registerUser(UserDto userDto) throws PasswordDoesNotMatchException {
-        UserDto userDto1;
-
-
         if(!userDto.getPassword().equals(userDto.getConfirmPassword())){
             throw new PasswordDoesNotMatchException("Your Password and Confirm Password does not matched.");
-        }else{
-            UserEntity userEntity = objectMapper.convertValue(userDto,UserEntity.class);
-            userEntity.setPassword(userDto.getPassword());
-            userDto1 = objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
         }
-        return new ResponseEntity<>(userDto1,HttpStatus.CREATED);
 
+        UserEntity userEntity = objectMapper.convertValue(userDto,UserEntity.class);
+        userEntity.setPassword(userDto.getPassword());
+
+        return new ResponseEntity<>(objectMapper.convertValue(userRepository.save(userEntity),UserDto.class),HttpStatus.CREATED);
     }
 }

@@ -38,7 +38,6 @@ public class Recipe {
     @Column(name = "category")
     private String category;
 
-
     @ElementCollection
     @CollectionTable(name = "ingredient", joinColumns = @JoinColumn(name = "recipe_id"))
     @Column(name = "ingredient")
@@ -46,8 +45,5 @@ public class Recipe {
 
     @Column(name = "preparation_time")
     private Integer preparationTime;
-
-    @Column(name = "serving_size")
-    private Integer servingSize;
 
 }

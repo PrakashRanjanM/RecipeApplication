@@ -1,7 +1,6 @@
 package com.epam.recipe_service.handler;
 
 import com.epam.recipe_service.dto.ExceptionResponseDto;
-import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,6 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 
 @RestControllerAdvice
@@ -22,7 +22,7 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(ExceptionResponseDto.builder()
                 .errorCode(HttpStatus.BAD_REQUEST)
-                .errorMessage(errorMessages.toString())
+                .errorMessage(errorMessages)
                 .timestamp(LocalDateTime.now())
                 .requestedURI(request.getDescription(false))
                 .build(), HttpStatus.BAD_REQUEST);
@@ -30,8 +30,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<String> handleDataIntegrityViolationException(DataIntegrityViolationException e) {
-
-        return new ResponseEntity<>(e.getLocalizedMessage(), HttpStatus.CONFLICT);
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(PasswordDoesNotMatchException.class)
@@ -42,7 +41,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ExceptionResponseDto> handleResourceNotFoundException(ResourceNotFoundException ex, WebRequest request) {
         return new ResponseEntity<>(ExceptionResponseDto.builder()
-                .errorMessage(ex.getMessage())
+                .errorMessage(Collections.singletonList(ex.getMessage()))
                 .errorCode(HttpStatus.NOT_FOUND)
                 .timestamp(LocalDateTime.now())
                 .requestedURI(request.getDescription(false))
@@ -52,7 +51,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ExceptionResponseDto> handleRuntimeException(RuntimeException ex, WebRequest request) {
         return new ResponseEntity<>(ExceptionResponseDto.builder()
-                .errorMessage(ex.getMessage())
+                .errorMessage(Collections.singletonList(ex.getMessage()))
                 .errorCode(HttpStatus.INTERNAL_SERVER_ERROR)
                 .timestamp(LocalDateTime.now())
                 .requestedURI(request.getDescription(false))
