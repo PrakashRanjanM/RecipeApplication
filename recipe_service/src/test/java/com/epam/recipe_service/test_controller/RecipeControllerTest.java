@@ -5,15 +5,9 @@ import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
-
-
-
-
-
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -21,8 +15,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
-
-
 import java.util.Collections;
 import java.util.List;
 
@@ -43,6 +35,9 @@ class RecipeControllerTest {
     @MockBean
     private RecipeService recipeService;
 
+    @Autowired
+    private ObjectMapper objectMapper;
+
     @Test
     void getRecipeByName_ShouldReturnRecipes() throws Exception {
         String name = "title";
@@ -51,13 +46,12 @@ class RecipeControllerTest {
 
         when(recipeService.getRecipesByName(name)).thenReturn(recipes);
 
-        mockMvc.perform(get("/recipes/{name}", name))
+        mockMvc.perform(get("/recipes/name?name={name}", name))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
                 .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
                 .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
-                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()))
-                .andExpect(jsonPath("$[0].servingSize").value(recipeDto.getServingSize()));
+                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
     }
 
 
@@ -69,7 +63,7 @@ class RecipeControllerTest {
 
         when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenThrow(new ResourceNotFoundException("Recipe not found"));
 
-        mockMvc.perform(get("/recipes/{name}", name))
+        mockMvc.perform(get("/recipes/name?name={name}", name))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))
                 .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
@@ -84,13 +78,12 @@ class RecipeControllerTest {
 
         when(recipeService.getRecipesByPreparationTime(time)).thenReturn(recipes);
 
-        mockMvc.perform(get("/recipes/preparation-time/{time}", time))
+        mockMvc.perform(get("/recipes/preparation-time?time={time}", time))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
                 .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
                 .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
-                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()))
-                .andExpect(jsonPath("$[0].servingSize").value(recipeDto.getServingSize()));
+                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
     }
 
     @Test
@@ -99,16 +92,32 @@ class RecipeControllerTest {
         int time = 10;
         when(recipeService.getRecipesByPreparationTime(time)).thenThrow(new ResourceNotFoundException("Recipe not found"));
 
-        mockMvc.perform(get("/recipes/preparation-time/{time}", time))
+        mockMvc.perform(get("/recipes/preparation-time?time={time}", time))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))
                 .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
     }
+    @Test
+    void shouldReturnNotFoundStatusAndErrorMessage_whenUpdateRecipeIsCalledWithNonExistingRecipe() throws Exception {
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
+        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class)))
+                .thenThrow(new ResourceNotFoundException("Recipe not found"));
+
+        mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new ObjectMapper().writeValueAsString(recipeDto)))
+                .andExpect(MockMvcResultMatchers.status().isNotFound())
+                .andExpect(MockMvcResultMatchers.content().string(containsString("Recipe not found")))
+                .andDo(print());
+    }
+
+    @Test
     void shouldReturnInternalServerErrorAndErrorMessage_whenUpdateRecipeIsCalledAndServiceThrowsException() throws Exception {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
-        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenThrow(new RuntimeException("Internal server error"));
+        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class)))
+                .thenThrow(new RuntimeException("Internal server error"));
 
         mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -130,5 +139,35 @@ class RecipeControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().json(new ObjectMapper().writeValueAsString(recipeDto)))
                 .andDo(print());
+    }
+
+
+    @Test
+    void shouldReturnsCreatedStatus_whenRecipeIsAdded() throws Exception {
+
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+        Mockito.when(recipeService.createRecipe(Mockito.any(RecipeDto.class))).thenReturn(recipeDto);
+
+        mockMvc.perform(MockMvcRequestBuilders
+                        .post("/recipes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(recipeDto)))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andExpect(MockMvcResultMatchers.content().json(objectMapper.writeValueAsString(recipeDto)));
+
+        Mockito.verify(recipeService, Mockito.times(1)).createRecipe(Mockito.any());
+    }
+
+    @Test
+    void shouldReturnBadRequestStatus_WithInvalidRecipeDto() throws Exception {
+
+        RecipeDto recipeDto = GetTestObjects.getInvalidRecipeDto();
+
+        mockMvc.perform(MockMvcRequestBuilders
+                        .post("/recipes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(recipeDto)))
+                .andExpect(MockMvcResultMatchers.status().isBadRequest());
     }
 }

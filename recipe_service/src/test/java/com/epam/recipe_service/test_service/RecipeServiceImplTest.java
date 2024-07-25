@@ -10,30 +10,24 @@ import java.util.Optional;
 
 import com.epam.recipe_service.service.RecipeServiceImpl;
 import com.epam.recipe_service.util.GetTestObjects;
-
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
-
-import com.epam.recipe_service.service.RecipeServiceImpl;
-import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import org.mockito.MockitoAnnotations;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-
 class RecipeServiceImplTest {
 
     @Mock
@@ -55,19 +49,28 @@ class RecipeServiceImplTest {
     @Test
     void testGetRecipesByName() throws ResourceNotFoundException {
         String name = "Pasta";
-        Recipe recipe = GetTestObjects.getRecipe();
-        recipe.setName(name);
+        Recipe recipeEntity = GetTestObjects.getRecipe();
+        recipeEntity.setName(name);
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         recipeDto.setName(name);
 
-        List<Recipe> recipeEntities = Collections.singletonList(recipe);
+        List<Recipe> recipeEntities = Collections.singletonList(recipeEntity);
         when(recipeRepository.findByName(name)).thenReturn(recipeEntities);
-        when(objectMapper.convertValue(recipe, RecipeDto.class)).thenReturn(recipeDto);
+        when(objectMapper.convertValue(recipeEntity, RecipeDto.class)).thenReturn(recipeDto);
+
+        List<RecipeDto> result = recipeService.getRecipesByName(name);
+
+        verify(recipeRepository, times(1)).findByName(name);
+        verify(objectMapper, times(1)).convertValue(recipeEntity, RecipeDto.class);
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(name, result.get(0).getName());
     }
 
     @Test
     void shouldReturnUpdatedRecipe_whenUpdateRecipeIsCalled() throws Exception {
-        Recipe recipe = GetTestObjects.getRecipeEntity();
+        Recipe recipe = GetTestObjects.getRecipe();
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
         when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
@@ -140,7 +143,7 @@ class RecipeServiceImplTest {
     }
      @Test
     void shouldThrowJsonMappingException_whenUpdateRecipeIsCalledWithInvalidData() throws JsonMappingException {
-        Recipe recipe = GetTestObjects.getRecipeEntity();
+        Recipe recipe = GetTestObjects.getRecipe();
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
         when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
@@ -225,5 +228,18 @@ class RecipeServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> recipeService.updateRecipe(1, recipeDto));
     }
 
+    @Test
+    void shouldCheckIf_EntitySavedSuccessfully() {
+
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        Recipe recipeEntity = GetTestObjects.getRecipe();
+
+        Mockito.when(recipeRepository.save(Mockito.any())).thenReturn(recipeEntity);
+
+        recipeService.createRecipe(recipeDto);
+
+        Mockito.verify(recipeRepository, Mockito.times(1)).save(Mockito.any());
+
+    }
    
 }
