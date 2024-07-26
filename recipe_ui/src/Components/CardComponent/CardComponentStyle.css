@@ -1,5 +1,5 @@
 .card{
-    border: 1px solid red;
+    border: solid 1px #e0e0e0;
     height:55vh;
     width:23vw;
     margin-left: 20%;
@@ -25,4 +25,20 @@
 .card-content{
     padding-top: 2%;
     padding-left: 2%;
+}
+.card-description{
+    font-size: small;
+    font-family: 'Roboto', sans-serif;
+    color: #808080;
+}
+.card-title{
+    font-size: 13px;
+    padding: auto;
+    font-family: 'Roboto', sans-serif;
+}
+.preparation-time{
+    margin-top: 10px;
+    font-size: 10px;
+    font-style: italic;
+    color: #808080;
 }

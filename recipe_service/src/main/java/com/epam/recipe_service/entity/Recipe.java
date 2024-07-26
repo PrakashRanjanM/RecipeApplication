@@ -42,7 +42,7 @@ public class Recipe {
     @ElementCollection
     @CollectionTable(name = "ingredient", joinColumns = @JoinColumn(name = "recipe_id"))
     @Column(name = "ingredient")
-    private List<String> ingredientsList;
+    private List<String> ingredients;
 
     @Column(name = "preparation_time")
     private Integer preparationTime;

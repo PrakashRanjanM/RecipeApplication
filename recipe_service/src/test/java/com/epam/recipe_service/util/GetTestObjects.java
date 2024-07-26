@@ -12,10 +12,8 @@ public class GetTestObjects {
                 .name("title")
                 .description("description")
                 .category("category")
-                .ingredientsList(List.of("some", "Ingredients"))
+                .ingredients(List.of("some", "Ingredients"))
                 .preparationTime(10)
-                .ingredientsList(null)
-                .preparationTime(30)
                 .build();
     }
 
