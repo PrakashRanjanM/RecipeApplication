@@ -5,6 +5,7 @@ import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.service.CustomUserDetailsService;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -48,6 +49,9 @@ class RecipeControllerTest {
 
     @MockBean
     private RecipeService recipeService;
+
+    @MockBean
+    private CustomUserDetailsService customUserDetailsService;
 
 
     @Autowired
@@ -258,6 +262,7 @@ class RecipeControllerTest {
 
 
     @Test
+    @WithMockUser
     void shouldReturnRecipe_whenGetRecipeByIdIsCalled() throws Exception {
 
         int id = 1;
@@ -273,6 +278,7 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$.preparationTime").value(recipeDto.getPreparationTime()));
     }
     @Test
+    @WithMockUser
     void shouldReturnRecipesByTag_whenGetRecipesByTagIsCalled() throws Exception {
 
         String tag = "Test";
@@ -292,6 +298,7 @@ class RecipeControllerTest {
 
 
     @Test
+    @WithMockUser
     void shouldReturnEmptyList_whenNoRecipesFoundByTag() throws Exception {
 
         String tag = "Test";
