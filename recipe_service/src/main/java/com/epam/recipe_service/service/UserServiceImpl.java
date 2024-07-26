@@ -8,14 +8,12 @@ import com.epam.recipe_service.repository.UserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
-public class UserRegistrationServiceImpl implements UserRegistrationService {
+public class UserServiceImpl implements UserService {
 
     UserRepository userRepository;
 
@@ -24,16 +22,16 @@ public class UserRegistrationServiceImpl implements UserRegistrationService {
     PasswordEncoder passwordEncoder;
 
     @Autowired
-    UserRegistrationServiceImpl(UserRepository userRepository
+    UserServiceImpl(UserRepository userRepository
             , ObjectMapper objectMapper
-            ,PasswordEncoder passwordEncoder){
+            , PasswordEncoder passwordEncoder){
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
         this.passwordEncoder = passwordEncoder;
     }
 
     @Override
-    public ResponseEntity<UserDto> registerUser(UserDto userDto) throws PasswordDoesNotMatchException {
+    public UserDto registerUser(UserDto userDto) throws PasswordDoesNotMatchException {
         if(!userDto.getPassword().equals(userDto.getConfirmPassword())){
             throw new PasswordDoesNotMatchException("Your Password and Confirm Password does not matched.");
         }
@@ -41,6 +39,6 @@ public class UserRegistrationServiceImpl implements UserRegistrationService {
         UserEntity userEntity = objectMapper.convertValue(userDto,UserEntity.class);
         userEntity.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
-        return new ResponseEntity<>(objectMapper.convertValue(userRepository.save(userEntity),UserDto.class),HttpStatus.CREATED);
+        return objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
     }
 }
