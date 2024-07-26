@@ -5,6 +5,7 @@ import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.entity.UserEntity;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
 import com.epam.recipe_service.repository.UserRepository;
+import com.epam.recipe_service.service.EmailNotification;
 import com.epam.recipe_service.service.EmailService;
 import com.epam.recipe_service.service.UserServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -45,6 +46,9 @@ class UserServiceImplTest {
 
     @Mock
     private EmailService emailService;
+
+    @Mock
+    private EmailNotification emailNotification;
 
     @InjectMocks
     private UserServiceImpl userService;
@@ -90,6 +94,7 @@ class UserServiceImplTest {
         when(objectMapper.convertValue(any(UserDto.class), eq(UserEntity.class))).thenReturn(userEntity);
         when(userRepository.save(any(UserEntity.class))).thenReturn(userEntity);
         when(passwordEncoder.encode(userDto.getPassword())).thenReturn("encodedPassword");
+        when(objectMapper.convertValue(any(UserEntity.class),eq(UserDto.class))).thenReturn(userDto);
 
         userService.registerUser(userDto);
 
@@ -123,6 +128,7 @@ class UserServiceImplTest {
     void shouldAssignRolesCorrectly_whenRegisteringUser() throws PasswordDoesNotMatchException {
         when(objectMapper.convertValue(any(UserDto.class), eq(UserEntity.class))).thenReturn(userEntity);
         when(userRepository.save(any(UserEntity.class))).thenReturn(userEntity);
+        when(objectMapper.convertValue(any(UserEntity.class),eq(UserDto.class))).thenReturn(userDto);
 
         userService.registerUser(userDto);
 
