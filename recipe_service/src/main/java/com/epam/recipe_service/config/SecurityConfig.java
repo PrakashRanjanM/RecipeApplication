@@ -53,7 +53,6 @@ public class SecurityConfig {
                     auth.requestMatchers("/users/**").permitAll();
                     auth.anyRequest().authenticated();
                 })
-                .formLogin(Customizer.withDefaults())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwtDecoder()))
                 .build();

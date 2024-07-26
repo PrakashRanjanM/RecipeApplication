@@ -20,18 +20,25 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService {
 
     UserRepository userRepository;
+
     ObjectMapper objectMapper;
+
+    EmailNotification emailNotification;
+
     PasswordEncoder passwordEncoder;
+
     AuthenticationManager authenticationManager;
 
-    @Autowired
-    UserServiceImpl(UserRepository userRepository
-            , ObjectMapper objectMapper
-            , PasswordEncoder passwordEncoder,
+
+    UserServiceImpl(UserRepository userRepository,
+            ObjectMapper objectMapper,
+            EmailNotification emailNotification,
+            PasswordEncoder passwordEncoder,
                     AuthenticationManager authenticationManager){
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
         this.passwordEncoder = passwordEncoder;
+        this.emailNotification = emailNotification;
         this.authenticationManager = authenticationManager;
     }
 
@@ -44,7 +51,10 @@ public class UserServiceImpl implements UserService {
         UserEntity userEntity = objectMapper.convertValue(userDto,UserEntity.class);
         userEntity.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
-        return objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
+        userDto = objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
+
+        emailNotification.sendNotification(userDto.getEmail());
+        return userDto;
     }
 
     @Override
