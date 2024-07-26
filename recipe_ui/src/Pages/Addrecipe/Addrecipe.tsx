@@ -8,6 +8,7 @@ export const AddRecipe = () => {
   const [ingredients, setIngredients] = useState('');
   const [prepTime, setPrepTime] = useState('');
   const [servingSize, setServingSize] = useState('');
+  const [servingSizeError, setServingSizeError] = useState('');
 
   const categories = [
     "American",
@@ -58,7 +59,6 @@ export const AddRecipe = () => {
 
       alert('Recipe submitted successfully!');
     } catch (error) {
-      console.error('Error submitting recipe:', error);
       alert('Error submitting recipe. Please try again.');
     }
     
@@ -67,20 +67,29 @@ export const AddRecipe = () => {
     <section className="form-container">
       <form className="form" onSubmit={handleSubmit}>
         <h1 className="recipe-name">Add your Recipe</h1>
+       
         <input className='input-box'
           value={name}
-          onChange={e => setName(e.target.value)}
-          type="text" placeholder="Recipe Name"
-          required minLength={3}
+          onChange={e => {
+          const regex = /^[A-Za-z0-9 ]+$/
+          const value = e.target.value;
+          if (value === '' || regex.test(value)) {
+            setName(value);
+          }
+        }}
+          type="text" placeholder={"Recipe Name*"}
+          required
+          minLength={3}
           maxLength={50}
         />
 
         <textarea 
           value={description}
           onChange={e => setDescription(e.target.value)}
-          placeholder="Description"
+          placeholder="Description*"
           required minLength={10}
           maxLength={5000}
+          style={{resize: 'none'}}
         />
 
         <select 
@@ -96,14 +105,20 @@ export const AddRecipe = () => {
         <textarea 
           value={ingredients}
           onChange={e => setIngredients(e.target.value)}
-          placeholder="Ingredients seperated by comma"
+          placeholder="Ingredients seperated by comma*"
           required minLength={5}
+          style={{resize: 'none'}}
         />
 
           <input 
           value={prepTime}
-          onChange={e => setPrepTime(e.target.value)}
-          type="number" placeholder="Enter the preparation time in minutes"
+          onChange={e => {
+            const value = e.target.value;
+            if (value === '' || (/^[1-9]\d*$/).test(value)) {
+              setPrepTime(value);
+            }
+           }}
+          type="number" placeholder="Enter the preparation time in minutes*"
           required 
         />
 
@@ -111,16 +126,18 @@ export const AddRecipe = () => {
           value={servingSize}
           onChange={e => {
             const value = e.target.value;
-            if (value === '' || parseInt(value) >= 0) {
+            if (value === '' || (/^\d+$/).test(value)) {
               setServingSize(value);
+              setServingSizeError('');
             } else {
-              throw new Error('Invalid serving size');
+              setServingSizeError("Invalid serving size");
             }
           }}
           type="text" 
-          placeholder="Serving Size"
+          placeholder="Serving Size*"
           required
         />
+         {servingSizeError && <div style={{ color: 'red'}}>{servingSizeError}</div>} 
         <button type="submit">Submit</button>
       </form>
     </section>

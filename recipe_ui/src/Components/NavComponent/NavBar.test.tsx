@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { NavBar } from './NavBar'; 
+import  {NavBar} from './NavBar'; 
 
 describe('NavBar Component', () => {
   test('renders navigation links correctly', () => {
