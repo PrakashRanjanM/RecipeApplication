@@ -7,7 +7,10 @@ import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.proc.SecurityContext;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5f18ab3 (minor changes in test methods)
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -31,7 +34,12 @@ public class SecurityConfig {
     private final CustomUserDetailsService customUserDetailsService;
     private final RsaConfigurationProperties rsaConfigurationProperties;
 
+<<<<<<< HEAD
     SecurityConfig(CustomUserDetailsService customUserDetailsService, RsaConfigurationProperties rsaConfigurationProperties) {
+=======
+    SecurityConfig(CustomUserDetailsService customUserDetailsService,
+                   RsaConfigurationProperties rsaConfigurationProperties) {
+>>>>>>> 5f18ab3 (minor changes in test methods)
         this.customUserDetailsService = customUserDetailsService;
         this.rsaConfigurationProperties = rsaConfigurationProperties;
     }
