@@ -2,6 +2,7 @@ package com.epam.recipe_service.service;
 
 
 import com.epam.recipe_service.dto.LoginDto;
+import com.epam.recipe_service.dto.TokenResponseDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.entity.PasswordResetToken;
 import com.epam.recipe_service.entity.UserEntity;
@@ -39,18 +40,23 @@ public class UserServiceImpl implements UserService {
 
    private final ResetPasswordTokenRepository resetPasswordTokenRepository;
 
+    TokenService tokenService;
+
 
     UserServiceImpl(UserRepository userRepository,
             ObjectMapper objectMapper,
             EmailNotification emailNotification,
             PasswordEncoder passwordEncoder,
                     AuthenticationManager authenticationManager,
+                    TokenService tokenService,
                     ResetPasswordTokenRepository resetPasswordTokenRepository){
+
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
         this.passwordEncoder = passwordEncoder;
         this.emailNotification = emailNotification;
         this.authenticationManager = authenticationManager;
+        this.tokenService= tokenService;
         this.resetPasswordTokenRepository=resetPasswordTokenRepository;
     }
 
@@ -75,17 +81,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public String loginUser(LoginDto loginDto) {
+    public TokenResponseDto loginUser(LoginDto loginDto) {
 
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 loginDto.getUserName(), loginDto.getPassword());
 
+        String token =  tokenService.generateToken(authenticationManager.authenticate(authentication));
 
-        if(authenticationManager.authenticate(authentication).isAuthenticated()){
-            return "User login successfully";
-        }
-
-        return "User login failed";
+        return new TokenResponseDto(token,"Bearer");
     }
 
     @Transactional
@@ -137,3 +140,4 @@ public class UserServiceImpl implements UserService {
 
 
 }
+

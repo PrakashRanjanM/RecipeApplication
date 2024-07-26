@@ -1,6 +1,7 @@
 package com.epam.recipe_service.controller;
 
 import com.epam.recipe_service.dto.LoginDto;
+import com.epam.recipe_service.dto.TokenResponseDto;
 import com.epam.recipe_service.dto.OtpVerificationRequestDto;
 import com.epam.recipe_service.dto.PasswordResetRequestDto;
 import com.epam.recipe_service.dto.UserDto;
@@ -34,7 +35,7 @@ public class UserController {
     }
 
     @PostMapping("login")
-    public ResponseEntity<String> login(@RequestBody LoginDto loginDto){
+    public ResponseEntity<TokenResponseDto> login(@RequestBody LoginDto loginDto) {
         return new ResponseEntity<>(userService.loginUser(loginDto), HttpStatus.OK);
     }
 
