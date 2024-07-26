@@ -8,7 +8,6 @@ export const AddRecipe = () => {
   const [ingredients, setIngredients] = useState('');
   const [prepTime, setPrepTime] = useState('');
   const [servingSize, setServingSize] = useState('');
-  const [servingSizeError, setServingSizeError] = useState('');
 
   const categories = [
     "American",
@@ -109,35 +108,19 @@ export const AddRecipe = () => {
           required minLength={5}
           style={{resize: 'none'}}
         />
-
           <input 
           value={prepTime}
           onChange={e => {
             const value = e.target.value;
-            if (value === '' || (/^[1-9]\d*$/).test(value)) {
+            if (value === '') {
+              setPrepTime(value);
+            } else if ((/^[0-9]\d*$/).test(value) && Number(value) >= 5 && Number(value) <= 2160) {
               setPrepTime(value);
             }
            }}
           type="number" placeholder="Enter the preparation time in minutes*"
           required 
         />
-
-        <input 
-          value={servingSize}
-          onChange={e => {
-            const value = e.target.value;
-            if (value === '' || (/^\d+$/).test(value)) {
-              setServingSize(value);
-              setServingSizeError('');
-            } else {
-              setServingSizeError("Invalid serving size");
-            }
-          }}
-          type="text" 
-          placeholder="Serving Size*"
-          required
-        />
-         {servingSizeError && <div style={{ color: 'red'}}>{servingSizeError}</div>} 
         <button type="submit">Submit</button>
       </form>
     </section>

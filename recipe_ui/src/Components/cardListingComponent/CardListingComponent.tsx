@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks'; 
-import { getRecipes } from '../../store/recipes/recipesSlice';
+import { getRecipes } from '../../store/recipes/RecipesSlice';
 import { CardComponent } from '../cardComponent/CardComponent';
 import './CardListingStyle.css';
 

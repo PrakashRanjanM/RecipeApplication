@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { fetchRecipes } from './recipesAPI';
+import { fetchRecipes } from './RecipesAPI';
 
 type Recipe = {
     id: number;
