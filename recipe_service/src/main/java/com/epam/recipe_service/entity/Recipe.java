@@ -40,8 +40,8 @@ public class Recipe {
     private String category;
 
     @ElementCollection
-    @CollectionTable(name = "ingredient", joinColumns = @JoinColumn(name = "recipe_id"))
-    @Column(name = "ingredient")
+    @CollectionTable(name = "ingredients", joinColumns = @JoinColumn(name = "recipe_id"))
+    @Column(name = "ingredients")
     private List<String> ingredients;
 
     @Column(name = "preparation_time")
