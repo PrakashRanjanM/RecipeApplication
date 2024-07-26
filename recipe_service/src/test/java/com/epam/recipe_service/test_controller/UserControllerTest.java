@@ -2,6 +2,7 @@ package com.epam.recipe_service.test_controller;
 
 import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.controller.UserController;
+import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
 import com.epam.recipe_service.service.CustomUserDetailsService;
@@ -10,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -19,8 +21,11 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -82,5 +87,20 @@ class UserControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isUnprocessableEntity());
+    }
+
+    @Test
+    void shouldReturnSuccessMessage_whenLoginIsSuccessful() throws Exception {
+
+        LoginDto loginDto = new LoginDto("srv@eamil.com","password");
+
+        when(userRegistrationService.loginUser(any())).thenReturn(anyString());
+        mockMvc.perform(MockMvcRequestBuilders
+                .post("/users/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginDto))
+        ).andExpect(MockMvcResultMatchers.status().isOk());
+
+        Mockito.verify(userRegistrationService, Mockito.times(1)).loginUser(any());
     }
 }
