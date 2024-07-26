@@ -1,5 +1,6 @@
 package com.epam.recipe_service.test_service;
 
+import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.entity.UserEntity;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
@@ -15,8 +16,13 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -26,6 +32,9 @@ class UserServiceImplTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private AuthenticationManager authenticationManager;
 
     @Mock
     private ObjectMapper objectMapper;
@@ -116,4 +125,5 @@ class UserServiceImplTest {
         verify(userRepository).save(userEntityCaptor.capture());
         assertThat(userEntityCaptor.getValue().getRoles()).isEqualTo(userDto.getRoles());
     }
+    
 }

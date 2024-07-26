@@ -1,6 +1,6 @@
 package com.epam.recipe_service.controller;
 
-
+import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
 import com.epam.recipe_service.service.UserServiceImpl;
@@ -24,4 +24,10 @@ public class UserController {
     public ResponseEntity<UserDto> registerUser(@Valid @RequestBody UserDto userDto) throws PasswordDoesNotMatchException {
         return new ResponseEntity<>(userService.registerUser(userDto), HttpStatus.CREATED);
     }
+
+    @PostMapping("login")
+    public ResponseEntity<String> login(@RequestBody LoginDto loginDto){
+        return new ResponseEntity<>(userService.loginUser(loginDto), HttpStatus.OK);
+    }
+
 }

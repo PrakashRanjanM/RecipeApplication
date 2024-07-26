@@ -14,4 +14,5 @@ public interface RecipeRepository extends JpaRepository<Recipe, Integer> {
     List<Recipe> findWithPreparationTimeLessThanEqual(@Param("preparationTime") int preparationTime);
     List<Recipe> findByNameContainingIgnoreCase(String name);
     List<Recipe> findByCategory(String category);
+
 }
