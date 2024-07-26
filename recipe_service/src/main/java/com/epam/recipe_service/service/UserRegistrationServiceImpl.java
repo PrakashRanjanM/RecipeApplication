@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -20,10 +21,15 @@ public class UserRegistrationServiceImpl implements UserRegistrationService {
 
     ObjectMapper objectMapper;
 
+    PasswordEncoder passwordEncoder;
+
     @Autowired
-    UserRegistrationServiceImpl(UserRepository userRepository, ObjectMapper objectMapper){
+    UserRegistrationServiceImpl(UserRepository userRepository
+            , ObjectMapper objectMapper
+            ,PasswordEncoder passwordEncoder){
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -33,7 +39,7 @@ public class UserRegistrationServiceImpl implements UserRegistrationService {
         }
 
         UserEntity userEntity = objectMapper.convertValue(userDto,UserEntity.class);
-        userEntity.setPassword(userDto.getPassword());
+        userEntity.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
         return new ResponseEntity<>(objectMapper.convertValue(userRepository.save(userEntity),UserDto.class),HttpStatus.CREATED);
     }
