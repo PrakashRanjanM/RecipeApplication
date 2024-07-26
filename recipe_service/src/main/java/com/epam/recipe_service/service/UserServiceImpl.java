@@ -20,19 +20,27 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService {
 
     UserRepository userRepository;
+
     ObjectMapper objectMapper;
+
+    EmailService emailService;
+
     PasswordEncoder passwordEncoder;
+
     AuthenticationManager authenticationManager;
 
-    @Autowired
-    UserServiceImpl(UserRepository userRepository
-            , ObjectMapper objectMapper
-            , PasswordEncoder passwordEncoder,
+
+    UserServiceImpl(UserRepository userRepository,
+                    ObjectMapper objectMapper,
+                    EmailService emailService,
+                    PasswordEncoder passwordEncoder,
                     AuthenticationManager authenticationManager){
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
         this.passwordEncoder = passwordEncoder;
+        this.emailService = emailService;
         this.authenticationManager = authenticationManager;
+
     }
 
     @Override
@@ -44,7 +52,12 @@ public class UserServiceImpl implements UserService {
         UserEntity userEntity = objectMapper.convertValue(userDto,UserEntity.class);
         userEntity.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
-        return objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
+        userDto = objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
+
+        emailService.sendEmail(userEntity.getEmail(),
+                "Welcome to Recipe services",
+                "Thank you to registering with Recipe Platform");
+        return userDto;
     }
 
     @Override

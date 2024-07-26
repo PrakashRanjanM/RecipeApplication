@@ -5,6 +5,7 @@ import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.entity.UserEntity;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
 import com.epam.recipe_service.repository.UserRepository;
+import com.epam.recipe_service.service.EmailService;
 import com.epam.recipe_service.service.UserServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +42,9 @@ class UserServiceImplTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private EmailService emailService;
 
     @InjectMocks
     private UserServiceImpl userService;
