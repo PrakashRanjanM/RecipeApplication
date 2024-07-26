@@ -1,8 +1,10 @@
 package com.epam.recipe_service.test_controller;
 
+import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.controller.UserController;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
+import com.epam.recipe_service.service.CustomUserDetailsService;
 import com.epam.recipe_service.service.UserServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,6 +13,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -22,7 +26,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @ExtendWith(SpringExtension.class)
-@WebMvcTest(UserController.class)
+@WebMvcTest(value = UserController.class,
+        includeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
+                classes = SecurityConfig.class))
 class UserControllerTest {
 
     @Autowired
@@ -36,18 +42,28 @@ class UserControllerTest {
 
     private UserDto userDto;
 
+    @MockBean
+    private CustomUserDetailsService customUserDetailsService;
+
     @BeforeEach
     void setUp() {
-        userDto = new UserDto(null, "John", "Doe", "johny@example.com", "1234557890", "Passwoord@123", "Passwoord@123","USER");
+        userDto = new UserDto(null, "John",
+                "Doe", "johny@example.com",
+                "1234557890", "Passwoord@123",
+                "Passwoord@123","USER");
     }
 
     @Test
     @WithMockUser
     void shouldReturnUserDto_whenProvidedValidData() throws Exception {
+
         when(userRegistrationService.registerUser(any(UserDto.class)))
                 .thenReturn(userDto);
 
-        String json = "{\"id\":null,\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"johny@example.com\",\"phoneNumber\":\"1234557890\",\"password\":\"Passwoord@123\",\"confirmPassword\":\"Passwoord@123\",\"roles\":\"USER\"}";
+        String json = "{\"id\":null,\"firstName\":\"John\",\"lastName\"" +
+                ":\"Doe\",\"email\":\"johny@example.com\",\"phoneNumber\"" +
+                ":\"1234557890\",\"password\":\"Passwoord@123\"," +
+                "\"confirmPassword\":\"Passwoord@123\",\"roles\":\"USER\"}";
         mockMvc.perform(post("/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
