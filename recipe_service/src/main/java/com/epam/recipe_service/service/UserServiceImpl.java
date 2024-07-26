@@ -23,7 +23,7 @@ public class UserServiceImpl implements UserService {
 
     ObjectMapper objectMapper;
 
-    EmailService emailService;
+    EmailNotification emailNotification;
 
     PasswordEncoder passwordEncoder;
 
@@ -31,16 +31,15 @@ public class UserServiceImpl implements UserService {
 
 
     UserServiceImpl(UserRepository userRepository,
-                    ObjectMapper objectMapper,
-                    EmailService emailService,
-                    PasswordEncoder passwordEncoder,
+            ObjectMapper objectMapper,
+            EmailNotification emailNotification,
+            PasswordEncoder passwordEncoder,
                     AuthenticationManager authenticationManager){
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
         this.passwordEncoder = passwordEncoder;
-        this.emailService = emailService;
+        this.emailNotification = emailNotification;
         this.authenticationManager = authenticationManager;
-
     }
 
     @Override
@@ -54,9 +53,7 @@ public class UserServiceImpl implements UserService {
 
         userDto = objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
 
-        emailService.sendEmail(userEntity.getEmail(),
-                "Welcome to Recipe services",
-                "Thank you to registering with Recipe Platform");
+        emailNotification.sendNotification(userDto.getEmail());
         return userDto;
     }
 
