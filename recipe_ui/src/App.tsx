@@ -1,7 +1,7 @@
 import {Route, createBrowserRouter, RouterProvider} from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { createRoutesFromElements } from 'react-router-dom';
-import { AddRecipe } from './pages/addRecipe/AddRecipe';
+import { AddRecipe } from './pages/addRecipe/Addrecipe';
 import { DashBoard } from './layouts/DashBoard';
 
 const router = createBrowserRouter(
