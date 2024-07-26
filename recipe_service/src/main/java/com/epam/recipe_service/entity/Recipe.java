@@ -47,4 +47,7 @@ public class Recipe {
     @Column(name = "preparation_time")
     private Integer preparationTime;
 
+    @Column(name = "tag")
+    private String tag;
+
 }

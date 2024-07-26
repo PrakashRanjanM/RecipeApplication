@@ -52,5 +52,15 @@ public class RecipeController {
     public ResponseEntity<List<RecipeDto>> getRecipesByCategory(@RequestParam String category) throws ResourceNotFoundException {
         return ResponseEntity.ok(recipeService.getRecipesByCategory(category));
     }
+
+    @GetMapping("id")
+    public ResponseEntity<RecipeDto> getRecipeById(@RequestParam int id) throws ResourceNotFoundException {
+        return ResponseEntity.ok(recipeService.getRecipeById(id));
+    }
+
+    @GetMapping("tag")
+    public ResponseEntity<List<RecipeDto>> getRecipesByTag(@RequestParam String tag) throws ResourceNotFoundException {
+        return ResponseEntity.ok(recipeService.getRecipesByTag(tag));
+    }
 }
 
