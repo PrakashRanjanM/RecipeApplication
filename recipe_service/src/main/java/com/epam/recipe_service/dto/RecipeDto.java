@@ -40,5 +40,7 @@ public class RecipeDto {
     @Min(value = 5, message = "The preparation time must me more than 5 minutes.")
     private Integer preparationTime;
 
+    @NotEmpty(message = "Please provide a tag for the recipe.")
+    private String tag;
 }
 

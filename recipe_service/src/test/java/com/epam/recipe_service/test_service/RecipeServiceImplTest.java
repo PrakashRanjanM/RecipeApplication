@@ -279,5 +279,66 @@ class RecipeServiceImplTest {
 
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByCategory(category));
     }
+    @Test
+    void shouldThrowException_WhenNoRecipesFound() {
+        when(recipeRepository.findAll()).thenReturn(Collections.emptyList());
+
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.getAllRecipes());
+    }
+
+
+    @Test
+    void shouldReturnRecipe_whenGetRecipeByIdIsCalled() throws ResourceNotFoundException {
+
+        int id = 1;
+        Recipe recipe= GetTestObjects.getRecipe();
+        RecipeDto expectedRecipeDto = GetTestObjects.getRecipeDto();
+
+        when(recipeRepository.findById(id)).thenReturn(Optional.of(recipe));
+        when(objectMapper.convertValue(recipe, RecipeDto.class)).thenReturn(expectedRecipeDto);
+
+        RecipeDto actualRecipeDto = recipeService.getRecipeById(id);
+
+        assertEquals(expectedRecipeDto, actualRecipeDto);
+    }
+
+    @Test
+    void shouldThrowException_whenNoRecipeFoundById() {
+
+        int id = 1;
+        when(recipeRepository.findById(id)).thenReturn(Optional.empty());
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipeById(id));
+    }
+
+    @Test
+    void shouldThrowException_WhenIdIsNegative() {
+        int id = -1;
+
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.getRecipeById(id));
+
+        assertEquals("Id must be a positive number", exception.getMessage());
+    }
+
+    @Test
+    void shouldReturnRecipesByTag_whenGetRecipeByTagIsCalled() throws ResourceNotFoundException {
+        String tag = "Test";
+        Recipe recipe = GetTestObjects.getRecipe();
+        List<Recipe> expectedRecipes = Arrays.asList(recipe, recipe);
+        when(recipeRepository.findByTag(tag)).thenReturn(expectedRecipes);
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        when(objectMapper.convertValue(recipe, RecipeDto.class)).thenReturn(recipeDto);
+
+        List<RecipeDto> actualRecipes = recipeService.getRecipesByTag(tag);
+
+        assertEquals(2, actualRecipes.size());
+    }
+
+    @Test
+    void shouldThrowException_WhenNoRecipesFoundByTag() {
+        String tag = "Test";
+        when(recipeRepository.findByTag(tag)).thenReturn(Collections.emptyList());
+
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByTag(tag));
+    }
 
 }

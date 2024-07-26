@@ -97,6 +97,27 @@ public class RecipeServiceImpl implements RecipeService{
                 .map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class))
                 .collect(Collectors.toList());
     }
+    @Override
+    public RecipeDto getRecipeById(int id) throws ResourceNotFoundException {
+        if (id < 0) {
+            throw new IllegalArgumentException("Id must be a positive number");
+        }
+        Recipe recipe = recipeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("No recipe found with id: " + id));
+        return objectMapper.convertValue(recipe, RecipeDto.class);
+    }
+
+    @Override
+    public List<RecipeDto> getRecipesByTag(String tag) throws ResourceNotFoundException {
+        List<Recipe> recipes = recipeRepository.findByTag(tag);
+        if (recipes.isEmpty()) {
+            throw new ResourceNotFoundException("No recipes found under tag: " + tag);
+        }
+        return recipes.stream()
+                .map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class))
+                .collect(Collectors.toList());
+    }
+
 }
 
 

@@ -237,4 +237,52 @@ class RecipeControllerTest {
     }
 
 
+    @Test
+    void shouldReturnRecipe_whenGetRecipeByIdIsCalled() throws Exception {
+
+        int id = 1;
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+        when(recipeService.getRecipeById(id)).thenReturn(recipeDto);
+
+        mockMvc.perform(get("/recipes/id?id={id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value(recipeDto.getName()))
+                .andExpect(jsonPath("$.description").value(recipeDto.getDescription()))
+                .andExpect(jsonPath("$.category").value(recipeDto.getCategory()))
+                .andExpect(jsonPath("$.preparationTime").value(recipeDto.getPreparationTime()));
+    }
+    @Test
+    void shouldReturnRecipesByTag_whenGetRecipesByTagIsCalled() throws Exception {
+
+        String tag = "Test";
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+        List<RecipeDto> recipeDtos = Arrays.asList(recipeDto, recipeDto);
+
+        when(recipeService.getRecipesByTag(tag)).thenReturn(recipeDtos);
+
+        mockMvc.perform(get("/recipes/tag?tag={tag}", tag))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
+                .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
+                .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
+                .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
+    }
+
+
+    @Test
+    void shouldReturnEmptyList_whenNoRecipesFoundByTag() throws Exception {
+
+        String tag = "Test";
+        List<RecipeDto> recipeDtos = Collections.emptyList();
+
+        when(recipeService.getRecipesByTag(tag)).thenReturn(recipeDtos);
+
+        mockMvc.perform(get("/recipes/tag?tag={tag}", tag))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+
 }
