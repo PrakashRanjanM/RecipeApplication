@@ -43,4 +43,7 @@ public class UserDto {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String confirmPassword;
 
+    @NotBlank(message = "Roles should not be blank.")
+    private String roles;
+
 }
