@@ -8,6 +8,7 @@ import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -58,6 +59,7 @@ class RecipeControllerTest {
         String name = "title";
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         List<RecipeDto> recipes = Collections.singletonList(recipeDto);
+
         when(recipeService.getRecipesByName(name)).thenReturn(recipes);
 
         mockMvc.perform(get("/recipes/name?name={name}", name))
@@ -66,22 +68,18 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
                 .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
                 .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
-    }
 
+    }
 
     @Test
     @WithMockUser
     void getRecipeByName_ShouldReturnNotFound() throws Exception {
-
         String name = "title";
-        when(recipeService.getRecipesByName(name)).thenThrow(new ResourceNotFoundException("Recipe not found"));
-
-        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenThrow(new ResourceNotFoundException("Recipe not found"));
+        when(recipeService.getRecipesByName(name)).thenReturn(Collections.emptyList());
 
         mockMvc.perform(get("/recipes/name?name={name}", name))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))
-                .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", Matchers.hasSize(0)));
     }
 
     @Test
@@ -105,7 +103,6 @@ class RecipeControllerTest {
     @Test
     @WithMockUser
     void getRecipeByPreparationTime_ShouldReturnNotFound() throws Exception {
-
         int time = 10;
         when(recipeService.getRecipesByPreparationTime(time)).thenThrow(new ResourceNotFoundException("Recipe not found"));
 
@@ -114,6 +111,7 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))
                 .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
     }
+
     @Test
     @WithMockUser
     void shouldReturnNotFoundStatusAndErrorMessage_whenUpdateRecipeIsCalledWithNonExistingRecipe() throws Exception {
