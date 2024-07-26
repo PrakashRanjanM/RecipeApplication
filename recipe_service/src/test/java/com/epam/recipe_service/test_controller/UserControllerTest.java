@@ -1,6 +1,5 @@
 package com.epam.recipe_service.test_controller;
 
-import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.controller.UserController;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
@@ -12,8 +11,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.FilterType;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -25,9 +22,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @ExtendWith(SpringExtension.class)
-@WebMvcTest(value = UserController.class,
-        includeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
-                classes = SecurityConfig.class))
+@WebMvcTest(UserController.class)
 class UserControllerTest {
 
     @Autowired

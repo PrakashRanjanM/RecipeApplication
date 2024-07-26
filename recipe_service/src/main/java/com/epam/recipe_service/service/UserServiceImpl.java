@@ -1,6 +1,7 @@
 package com.epam.recipe_service.service;
 
 
+import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.entity.UserEntity;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
@@ -8,6 +9,9 @@ import com.epam.recipe_service.repository.UserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,18 +20,19 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService {
 
     UserRepository userRepository;
-
     ObjectMapper objectMapper;
-
     PasswordEncoder passwordEncoder;
+    AuthenticationManager authenticationManager;
 
     @Autowired
     UserServiceImpl(UserRepository userRepository
             , ObjectMapper objectMapper
-            , PasswordEncoder passwordEncoder){
+            , PasswordEncoder passwordEncoder,
+                    AuthenticationManager authenticationManager){
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
         this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
     }
 
     @Override
@@ -40,5 +45,19 @@ public class UserServiceImpl implements UserService {
         userEntity.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
         return objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
+    }
+
+    @Override
+    public String loginUser(LoginDto loginDto) {
+
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                loginDto.getUserName(), loginDto.getPassword());
+
+
+        if(authenticationManager.authenticate(authentication).isAuthenticated()){
+            return "User login successfully";
+        }
+
+        return "User login failed";
     }
 }
