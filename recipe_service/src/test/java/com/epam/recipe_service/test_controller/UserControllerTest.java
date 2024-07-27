@@ -5,7 +5,9 @@ import com.epam.recipe_service.controller.UserController;
 import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
+import com.epam.recipe_service.repository.ResetPasswordTokenRepository;
 import com.epam.recipe_service.service.CustomUserDetailsService;
+import com.epam.recipe_service.service.EmailNotification;
 import com.epam.recipe_service.service.UserServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,8 +26,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -41,6 +43,13 @@ class UserControllerTest {
 
     @MockBean
     private UserServiceImpl userRegistrationService;
+
+    @MockBean
+    private ResetPasswordTokenRepository resetPasswordTokenRepository;
+
+    @MockBean
+    private EmailNotification emailNotification;
+
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -102,5 +111,62 @@ class UserControllerTest {
         ).andExpect(MockMvcResultMatchers.status().isOk());
 
         Mockito.verify(userRegistrationService, Mockito.times(1)).loginUser(any());
+    }
+
+    @Test
+    @WithMockUser
+    void shouldCreateOtp_whenEmailExists() throws Exception {
+        when(userRegistrationService.createOtp(anyString())).thenReturn(123456);
+
+        mockMvc.perform(post("/users/create-otp")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("\"john@example.com\""))
+                .andExpect(status().isOk())
+                .andExpect(content().string("OTP created and sent successfully to your mail account"));
+    }
+    @Test
+    @WithMockUser
+    void shouldResendOtp_whenEmailExists() throws Exception {
+        when(userRegistrationService.createOtp(anyString())).thenReturn(123456);
+
+        mockMvc.perform(post("/users/resend-otp")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("\"john@example.com\""))
+                .andExpect(status().isOk())
+                .andExpect(content().string("OTP resent successfully to your mail account"));
+    }
+
+    @Test
+    @WithMockUser
+    void shouldVerifyOtp_whenOtpIsValid() throws Exception {
+        doNothing().when(userRegistrationService).verifyOtp(anyString(), anyInt());
+
+        mockMvc.perform(post("/users/verify-otp")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"john@example.com\",\"otp\":\"123456\"}"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("OTP verified"));
+    }
+
+    @Test
+    @WithMockUser
+    void shouldResetPassword_whenEmailExistsAndPasswordsMatch() throws Exception {
+        doNothing().when(userRegistrationService).resetPassword(anyString(), anyString());
+
+        mockMvc.perform(post("/users/reset-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"john@example.com\",\"newPassword\":\"Password@123\",\"confirmPassword\":\"Password@123\"}"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Password reset successfully"));
+    }
+
+    @Test
+    @WithMockUser
+    void shouldReturnBadRequest_whenEmailExistsAndPasswordsDoNotMatch() throws Exception {
+        mockMvc.perform(post("/users/reset-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"john@example.com\",\"newPassword\":\"Password@123\",\"confirmPassword\":\"Password@124\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("New password and confirm password do not match"));
     }
 }
