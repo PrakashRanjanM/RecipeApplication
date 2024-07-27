@@ -16,5 +16,5 @@ public class OtpVerificationRequestDto {
 
     @NotBlank(message = "OTP should not be blank.")
     @Pattern(regexp = "^\\d{6}$", message = "OTP must be a 6-digit number.")
-    private String otp;
+    private Integer otp;
 }

@@ -54,7 +54,7 @@ public class UserController {
 
     @PostMapping("/verify-otp")
     public ResponseEntity<String> verifyOtp(@RequestBody OtpVerificationRequestDto request) throws InvalidOtpException {
-        userService.verifyOtp(request.getEmail(), Integer.valueOf(request.getOtp()));
+        userService.verifyOtp(request.getEmail(), request.getOtp());
         return ResponseEntity.ok("OTP verified");
     }
 
