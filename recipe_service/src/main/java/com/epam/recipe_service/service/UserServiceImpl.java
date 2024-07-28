@@ -129,7 +129,6 @@ public class UserServiceImpl implements UserService {
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
 
-
         PasswordResetToken passwordResetToken = resetPasswordTokenRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("Password reset token not found"));
        resetPasswordTokenRepository.delete(passwordResetToken);
