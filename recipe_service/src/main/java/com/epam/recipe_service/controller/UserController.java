@@ -38,27 +38,27 @@ public class UserController {
         return new ResponseEntity<>(userService.loginUser(loginDto), HttpStatus.OK);
     }
 
-    @PostMapping("create-otp")
+    @PostMapping("otp")
     public ResponseEntity<String> createOtp(@RequestBody String email) throws ResourceNotFoundException {
         Integer otp = userService.createOtp(email);
         emailNotification.sendOtp(email, otp.toString());
         return ResponseEntity.ok("OTP created and sent successfully to your mail account");
     }
 
-    @PostMapping("resend-otp")
+    @PostMapping("otp/resend")
     public ResponseEntity<String> resendOtp(@RequestBody String email) throws ResourceNotFoundException {
         Integer otp = userService.createOtp(email);
         emailNotification.sendOtp(email, otp.toString());
         return ResponseEntity.ok("OTP resent successfully to your mail account");
     }
 
-    @PostMapping("verify-otp")
+    @PostMapping("otp/verification")
     public ResponseEntity<String> verifyOtp(@RequestBody OtpVerificationRequestDto request) throws InvalidOtpException {
         userService.verifyOtp(request.getEmail(), request.getOtp());
         return ResponseEntity.ok("OTP verified");
     }
 
-    @PostMapping("reset-password")
+    @PostMapping("password")
     public ResponseEntity<String> resetPassword(@RequestBody PasswordResetRequestDto request) throws ResourceNotFoundException {
         if (!request.getNewPassword().equals(request.getConfirmPassword())) {
             return ResponseEntity.badRequest().body("New password and confirm password do not match");

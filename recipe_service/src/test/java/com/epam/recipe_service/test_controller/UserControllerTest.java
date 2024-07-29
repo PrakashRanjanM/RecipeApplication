@@ -118,7 +118,7 @@ class UserControllerTest {
     void shouldCreateOtp_whenEmailExists() throws Exception {
         when(userRegistrationService.createOtp(anyString())).thenReturn(123456);
 
-        mockMvc.perform(post("/users/create-otp")
+        mockMvc.perform(post("/users/otp")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("\"john@example.com\""))
                 .andExpect(status().isOk())
@@ -129,7 +129,7 @@ class UserControllerTest {
     void shouldResendOtp_whenEmailExists() throws Exception {
         when(userRegistrationService.createOtp(anyString())).thenReturn(123456);
 
-        mockMvc.perform(post("/users/resend-otp")
+        mockMvc.perform(post("/users/otp/resend")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("\"john@example.com\""))
                 .andExpect(status().isOk())
@@ -141,7 +141,7 @@ class UserControllerTest {
     void shouldVerifyOtp_whenOtpIsValid() throws Exception {
         doNothing().when(userRegistrationService).verifyOtp(anyString(), anyInt());
 
-        mockMvc.perform(post("/users/verify-otp")
+        mockMvc.perform(post("/users/otp/verification")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"john@example.com\",\"otp\":\"123456\"}"))
                 .andExpect(status().isOk())
@@ -153,7 +153,7 @@ class UserControllerTest {
     void shouldResetPassword_whenEmailExistsAndPasswordsMatch() throws Exception {
         doNothing().when(userRegistrationService).resetPassword(anyString(), anyString());
 
-        mockMvc.perform(post("/users/reset-password")
+        mockMvc.perform(post("/users/password")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"john@example.com\",\"newPassword\":\"Password@123\",\"confirmPassword\":\"Password@123\"}"))
                 .andExpect(status().isOk())
@@ -163,7 +163,7 @@ class UserControllerTest {
     @Test
     @WithMockUser
     void shouldReturnBadRequest_whenEmailExistsAndPasswordsDoNotMatch() throws Exception {
-        mockMvc.perform(post("/users/reset-password")
+        mockMvc.perform(post("/users/password")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"john@example.com\",\"newPassword\":\"Password@123\",\"confirmPassword\":\"Password@124\"}"))
                 .andExpect(status().isBadRequest())
