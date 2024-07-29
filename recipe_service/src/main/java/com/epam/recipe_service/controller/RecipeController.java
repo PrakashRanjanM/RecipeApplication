@@ -1,6 +1,7 @@
 package com.epam.recipe_service.controller;
 
 import com.epam.recipe_service.dto.RecipeDto;
+import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.RecipeService;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -9,12 +10,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
 import java.util.List;
 
 
 
 @RestController
-@RequestMapping("/recipes")
+@RequestMapping("recipes")
 public class RecipeController {
 
     private final RecipeService recipeService;
@@ -32,7 +34,6 @@ public class RecipeController {
     public ResponseEntity<List<RecipeDto>> getRecipeByPreparationTime(@RequestParam Integer time) {
         return new ResponseEntity<>(recipeService.getRecipesByPreparationTime(time), HttpStatus.OK);
     }
-
     @PostMapping
     public ResponseEntity<RecipeDto> uploadRecipe(@Valid @RequestBody RecipeDto recipeDto) {
         return new ResponseEntity<>(recipeService.createRecipe(recipeDto), HttpStatus.CREATED);
@@ -61,6 +62,14 @@ public class RecipeController {
     @GetMapping("tag")
     public ResponseEntity<List<RecipeDto>> getRecipesByTag(@RequestParam String tag) throws ResourceNotFoundException {
         return ResponseEntity.ok(recipeService.getRecipesByTag(tag));
+    }
+
+    @DeleteMapping("{recipeId}")
+    public ResponseEntity<String> deleteRecipeById(@PathVariable Integer recipeId) throws RecipeClassExceptionHandle {
+        recipeService.deleteRecipeById(recipeId);
+
+        return new ResponseEntity<>("Recipe successfully deleted", HttpStatus.OK);
+
     }
 }
 

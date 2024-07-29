@@ -15,7 +15,6 @@ import jakarta.persistence.Table;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "recipe")
 public class RecipeDto {
     
     private Integer id;
@@ -26,7 +25,7 @@ public class RecipeDto {
     private String name;
 
     @NotBlank(message = "Please provide a description for the recipe")
-    @Size(min = 50, max = 6000, message = "Description should be between 500-6000 characters.")
+    @Size(min = 50, max = 6000, message = "Description should be between 50-6000 characters.")
     private String description;
 
     @NotBlank(message = "Please specify a category for the recipe.")

@@ -2,23 +2,28 @@ package com.epam.recipe_service.test_service;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
+import com.epam.recipe_service.service.RecipeServiceImpl;
+import com.epam.recipe_service.util.GetTestObjects;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.Recipe;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
-import com.epam.recipe_service.service.RecipeServiceImpl;
-import com.epam.recipe_service.util.GetTestObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+
 import java.util.concurrent.atomic.AtomicInteger;
+
 import com.fasterxml.jackson.databind.JsonMappingException;
 import org.mockito.Mockito;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -359,4 +364,29 @@ class RecipeServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByTag(tag));
     }
 
+
+    @Test
+    public void testDeleteRecipeById_InvalidId() {
+        when(recipeRepository.findById(1)).thenReturn(Optional.empty());
+        Exception exception = assertThrows(RecipeClassExceptionHandle.class, () -> recipeService.deleteRecipeById(1));
+        assertEquals("Recipe not found for RecipeId: 1", exception.getMessage());
+    }
+
+    @Test
+    public void testDeleteRecipeById_NullId() {
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(null));
+        assertEquals("Id must not be null", exception.getMessage());
+    }
+
+    @Test
+    public void testDeleteRecipeById_NegativeId() {
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(-1));
+        assertEquals("Id must not be zero or negative", exception.getMessage());
+    }
+
+    @Test
+    public void testDeleteRecipeById_ZeroId() {
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(0));
+        assertEquals("Id must not be zero or negative", exception.getMessage());
+    }
 }

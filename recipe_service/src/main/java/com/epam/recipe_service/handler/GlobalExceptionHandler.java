@@ -49,6 +49,15 @@ public class GlobalExceptionHandler {
                 .requestedURI(request.getDescription(false))
                 .build(), HttpStatus.NOT_FOUND);
     }
+    @ExceptionHandler(RecipeClassExceptionHandle.class)
+    public ResponseEntity<ExceptionResponseDto> handleRecipeClassExceptionHandle(RecipeClassExceptionHandle ex, WebRequest request) {
+        return new ResponseEntity<>(ExceptionResponseDto.builder()
+                .errorMessage(Collections.singletonList(ex.getMessage()))
+                .errorCode(HttpStatus.NOT_FOUND)
+                .timestamp(LocalDateTime.now())
+                .requestedURI(request.getDescription(false))
+                .build(), HttpStatus.NOT_FOUND);
+    }
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ExceptionResponseDto> handleRuntimeException(RuntimeException ex, WebRequest request) {
