@@ -19,4 +19,12 @@ public class EmailNotification implements UserNotification {
                 "Thank you for registering with the Recipe Platform.");
     }
 
+    public void sendOtp(String email, String otp) {
+        emailService.sendEmail(email,
+                "Your OTP for Password Reset",
+                "Your OTP for password reset is: " + otp);
+    }
+
+
+
 }

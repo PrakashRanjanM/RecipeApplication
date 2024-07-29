@@ -70,4 +70,16 @@ public class GlobalExceptionHandler {
                 .build(), HttpStatus.UNAUTHORIZED);
     }
 
+    @ExceptionHandler(InvalidOtpException.class)
+    public ResponseEntity<ExceptionResponseDto> handleInvalidOtpException(InvalidOtpException ex, WebRequest request) {
+        return new ResponseEntity<>(ExceptionResponseDto.builder()
+                .errorMessage(Collections.singletonList(ex.getMessage()))
+                .errorCode(HttpStatus.UNAUTHORIZED)
+                .timestamp(LocalDateTime.now())
+                .requestedURI(request.getDescription(false))
+                .build(), HttpStatus.UNAUTHORIZED);
+    }
+
+
+
 }

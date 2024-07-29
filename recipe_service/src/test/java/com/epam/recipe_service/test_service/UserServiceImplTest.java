@@ -1,9 +1,13 @@
 package com.epam.recipe_service.test_service;
 
-import com.epam.recipe_service.dto.LoginDto;
+
 import com.epam.recipe_service.dto.UserDto;
+import com.epam.recipe_service.entity.PasswordResetToken;
 import com.epam.recipe_service.entity.UserEntity;
+import com.epam.recipe_service.handler.InvalidOtpException;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
+import com.epam.recipe_service.handler.ResourceNotFoundException;
+import com.epam.recipe_service.repository.ResetPasswordTokenRepository;
 import com.epam.recipe_service.repository.UserRepository;
 import com.epam.recipe_service.service.EmailNotification;
 import com.epam.recipe_service.service.EmailService;
@@ -19,12 +23,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
+
 import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -49,6 +53,9 @@ class UserServiceImplTest {
 
     @Mock
     private EmailNotification emailNotification;
+
+    @Mock
+    private ResetPasswordTokenRepository resetPasswordTokenRepository;
 
     @InjectMocks
     private UserServiceImpl userService;
@@ -135,5 +142,67 @@ class UserServiceImplTest {
         verify(userRepository).save(userEntityCaptor.capture());
         assertThat(userEntityCaptor.getValue().getRoles()).isEqualTo(userDto.getRoles());
     }
-    
+
+    @Test
+    void shouldCreateOtp_whenEmailExists() throws ResourceNotFoundException {
+        when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(userEntity));
+        when(resetPasswordTokenRepository.save(any(PasswordResetToken.class))).thenReturn(new PasswordResetToken());
+
+        Integer otp = userService.createOtp(userEntity.getEmail());
+
+        assertThat(otp).isNotNull();
+        verify(resetPasswordTokenRepository).deleteByEmail(userEntity.getEmail());
+        verify(resetPasswordTokenRepository).save(any(PasswordResetToken.class));
+    }
+
+    @Test
+    void shouldThrowResourceNotFoundException_whenEmailDoesNotExistInCreateOtp() {
+        when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> userService.createOtp("invalidEmail@example.com"));
+    }
+
+    @Test
+    void shouldVerifyOtp_whenOtpIsValid() throws InvalidOtpException {
+        PasswordResetToken passwordResetToken = new PasswordResetToken();
+        passwordResetToken.setOtp(123456);
+        passwordResetToken.setOtpExpiryTime(LocalDateTime.now().plusMinutes(5));
+
+        when(resetPasswordTokenRepository.findByEmail(anyString())).thenReturn(Optional.of(passwordResetToken));
+
+        userService.verifyOtp(userEntity.getEmail(), 123456);
+
+        verify(resetPasswordTokenRepository).findByEmail(userEntity.getEmail());
+    }
+
+    @Test
+    void shouldThrowInvalidOtpException_whenOtpIsInvalid() {
+        PasswordResetToken passwordResetToken = new PasswordResetToken();
+        passwordResetToken.setOtp(123456);
+        passwordResetToken.setOtpExpiryTime(LocalDateTime.now().plusMinutes(5));
+
+        when(resetPasswordTokenRepository.findByEmail(anyString())).thenReturn(Optional.of(passwordResetToken));
+
+        assertThrows(InvalidOtpException.class, () -> userService.verifyOtp(userEntity.getEmail(), 654321));
+    }
+
+    @Test
+    void shouldResetPassword_whenEmailExists() throws ResourceNotFoundException {
+        when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(userEntity));
+        when(resetPasswordTokenRepository.findByEmail(anyString())).thenReturn(Optional.of(new PasswordResetToken()));
+        when(userRepository.save(any(UserEntity.class))).thenReturn(userEntity);
+
+        userService.resetPassword(userEntity.getEmail(), "newPassword");
+
+        verify(userRepository).save(userEntityCaptor.capture());
+        assertThat(userEntityCaptor.getValue().getPassword()).isEqualTo(passwordEncoder.encode("newPassword"));
+    }
+
+    @Test
+    void shouldThrowResourceNotFoundException_whenEmailDoesNotExistInResetPassword() {
+        when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> userService.resetPassword("invalidEmail@example.com", "newPassword"));
+    }
 }
+    
