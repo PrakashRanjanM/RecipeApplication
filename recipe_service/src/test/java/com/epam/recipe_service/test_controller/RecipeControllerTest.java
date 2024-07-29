@@ -4,6 +4,7 @@ package com.epam.recipe_service.test_controller;
 import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.dto.RecipeDto;
+import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.service.CustomUserDetailsService;
 import com.epam.recipe_service.service.RecipeService;
@@ -22,6 +23,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultMatcher;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import java.util.Arrays;
@@ -31,7 +33,8 @@ import java.util.List;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -312,4 +315,25 @@ class RecipeControllerTest {
     }
 
 
+
+    void shouldReturnNoContent_whenDeleteRecipeByIdIsCalledWithValidId() throws Exception {
+
+        doNothing().when(recipeService).deleteRecipeById(1);
+
+        mockMvc.perform(MockMvcRequestBuilders
+                        .delete("/recipes/1")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(MockMvcResultMatchers.content().string("Recipe successfully deleted"));
+    }
+
+    @Test
+    void shouldReturnNotFound_whenDeleteRecipeByIdIsCalledWithInvalidId() throws Exception {
+        doThrow(new RecipeClassExceptionHandle("Recipe not found for RecipeId: 1")).when(recipeService).deleteRecipeById(1);
+
+        mockMvc.perform(MockMvcRequestBuilders
+                        .delete("/recipes/1")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
 }

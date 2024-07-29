@@ -14,6 +14,8 @@ public class GetTestObjects {
                 .category("category")
                 .ingredients(List.of("some", "Ingredients"))
                 .preparationTime(10)
+                .ingredients(null)
+                .preparationTime(30)
                 .build();
     }
 

@@ -2,6 +2,7 @@ package com.epam.recipe_service.service;
 
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.entity.Recipe;
+import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
 import com.epam.recipe_service.repository.RecipeRepository;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 
@@ -77,6 +79,18 @@ public class RecipeServiceImpl implements RecipeService{
     public RecipeDto createRecipe(RecipeDto recipeDto) {
         Recipe recipeEntity = objectMapper.convertValue(recipeDto, Recipe.class);
         return objectMapper.convertValue(recipeRepository.save(recipeEntity), RecipeDto.class);
+    }
+
+
+    public void deleteRecipeById(Integer recipeId) throws RecipeClassExceptionHandle {
+        Optional.ofNullable(recipeId)
+                .orElseThrow(() -> new IllegalArgumentException("Id must not be null"));
+
+        Optional.of(recipeId)
+                .filter(id -> id > 0)
+                .orElseThrow(() -> new IllegalArgumentException("Id must not be zero or negative"));
+        recipeRepository.findById(recipeId).orElseThrow(() -> new RecipeClassExceptionHandle("Recipe not found for RecipeId: " + recipeId));
+        recipeRepository.deleteById(recipeId);
     }
 
     @Override
