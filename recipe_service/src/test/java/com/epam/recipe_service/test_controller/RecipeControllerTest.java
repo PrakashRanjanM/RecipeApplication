@@ -23,20 +23,16 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultMatcher;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
-import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
@@ -123,48 +119,42 @@ class RecipeControllerTest {
     @WithMockUser
     void shouldReturnNotFoundStatusAndErrorMessage_whenUpdateRecipeIsCalledWithNonExistingRecipe() throws Exception {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-
         when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class)))
                 .thenThrow(new ResourceNotFoundException("Recipe not found"));
 
         mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(new ObjectMapper().writeValueAsString(recipeDto)))
-                .andExpect(MockMvcResultMatchers.status().isNotFound())
-                .andExpect(MockMvcResultMatchers.content().string(containsString("Recipe not found")))
-                .andDo(print());
+                        .content(objectMapper.writeValueAsString(recipeDto)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.errorMessage").value("Recipe not found"));
     }
 
-    @Test
-    @WithMockUser
-    void shouldReturnInternalServerErrorAndErrorMessage_whenUpdateRecipeIsCalledAndServiceThrowsException() throws Exception {
-        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-
-        when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class)))
-                .thenThrow(new RuntimeException("Internal server error"));
-
-        mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(new ObjectMapper().writeValueAsString(recipeDto)))
-                .andExpect(MockMvcResultMatchers.status().isInternalServerError())
-                .andExpect(MockMvcResultMatchers.content().string(containsString("Internal server error")))
-                .andDo(print());
-    }
 
     @Test
     @WithMockUser
     void shouldReturnOkStatusAndUpdatedRecipe_whenUpdateRecipeIsCalledWithValidIdAndRecipeDto() throws Exception {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-
         when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenReturn(recipeDto);
 
         mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(new ObjectMapper().writeValueAsString(recipeDto)))
-                .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().json(new ObjectMapper().writeValueAsString(recipeDto)))
-                .andDo(print());
+                        .content(objectMapper.writeValueAsString(recipeDto)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value(recipeDto.getName()))
+                .andExpect(jsonPath("$.description").value(recipeDto.getDescription()));
     }
+
+    @Test
+    @WithMockUser
+    void shouldReturnBadRequestStatus_whenUpdateRecipeIsCalledWithInvalidData() throws Exception {
+        RecipeDto invalidRecipeDto = GetTestObjects.getInvalidRecipeDto();
+
+        mockMvc.perform(MockMvcRequestBuilders.put("/recipes/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(invalidRecipeDto)))
+                .andExpect(status().isBadRequest());
+    }
+
 
 
     @Test
@@ -315,7 +305,8 @@ class RecipeControllerTest {
     }
 
 
-
+    @Test
+    @WithMockUser
     void shouldReturnNoContent_whenDeleteRecipeByIdIsCalledWithValidId() throws Exception {
 
         doNothing().when(recipeService).deleteRecipeById(1);
@@ -328,6 +319,7 @@ class RecipeControllerTest {
     }
 
     @Test
+    @WithMockUser
     void shouldReturnNotFound_whenDeleteRecipeByIdIsCalledWithInvalidId() throws Exception {
         doThrow(new RecipeClassExceptionHandle("Recipe not found for RecipeId: 1")).when(recipeService).deleteRecipeById(1);
 

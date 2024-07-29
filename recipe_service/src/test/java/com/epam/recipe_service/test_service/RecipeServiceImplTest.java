@@ -26,6 +26,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
 import org.mockito.Mockito;
+import org.springframework.dao.DataIntegrityViolationException;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -76,6 +78,16 @@ class RecipeServiceImplTest {
     }
 
     @Test
+    void shouldThrowResourceNotFoundException_whenUpdateRecipeIsCalledWithNonExistingRecipe() {
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+
+        when(recipeRepository.findById(1)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> recipeService.updateRecipe(1, recipeDto));
+    }
+
+
+    @Test
     void shouldReturnUpdatedRecipe_whenUpdateRecipeIsCalled() throws Exception {
         Recipe recipe = GetTestObjects.getRecipe();
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
@@ -92,14 +104,6 @@ class RecipeServiceImplTest {
         verify(recipeRepository, times(1)).save(any(Recipe.class));
     }
 
-    @Test
-    void shouldThrowResourceNotFoundException_whenUpdateRecipeIsCalledWithNonExistingRecipe() {
-        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
-
-        when(recipeRepository.findById(1)).thenReturn(Optional.empty());
-
-        assertThrows(ResourceNotFoundException.class, () -> recipeService.updateRecipe(1, recipeDto));
-    }
 
     @Test
     void testGetRecipesByName_NotFound() {
@@ -158,15 +162,16 @@ class RecipeServiceImplTest {
 
 
      @Test
-    void shouldThrowJsonMappingException_whenUpdateRecipeIsCalledWithInvalidData() throws JsonMappingException {
-        Recipe recipe = GetTestObjects.getRecipe();
-        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+     void shouldHandleDataIntegrityIssues_whenUpdateRecipeIsCalled() throws JsonMappingException {
+         Recipe recipe = GetTestObjects.getRecipe();
+         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
-        when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
-        when(objectMapper.updateValue(recipe, recipeDto)).thenThrow(JsonMappingException.class);
+         when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
+         when(objectMapper.updateValue(recipe, recipeDto)).thenReturn(recipe);
+         when(recipeRepository.save(any(Recipe.class))).thenThrow(DataIntegrityViolationException.class);
 
-        assertThrows(JsonMappingException.class, () -> recipeService.updateRecipe(1, recipeDto));
-    }
+         assertThrows(DataIntegrityViolationException.class, () -> recipeService.updateRecipe(1, recipeDto));
+     }
 
     @Test
     void testGetRecipesByPreparationTime_NotFound() {
@@ -275,7 +280,6 @@ class RecipeServiceImplTest {
     void shouldReturnAllRecipes_whenGetAllRecipesIsCalled() throws ResourceNotFoundException {
         List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
         when(recipeRepository.findAll()).thenReturn(expectedRecipes);
-        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
         List<RecipeDto> actualRecipes = recipeService.getAllRecipes();
 
@@ -287,7 +291,6 @@ class RecipeServiceImplTest {
         String category = "Test";
         List<Recipe> expectedRecipes = Arrays.asList(GetTestObjects.getRecipe(), GetTestObjects.getRecipe());
         when(recipeRepository.findByCategory(anyString())).thenReturn(expectedRecipes);
-        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
 
         List<RecipeDto> actualRecipes = recipeService.getRecipesByCategory(category);
@@ -366,26 +369,26 @@ class RecipeServiceImplTest {
 
 
     @Test
-    public void testDeleteRecipeById_InvalidId() {
+    void testDeleteRecipeById_InvalidId() {
         when(recipeRepository.findById(1)).thenReturn(Optional.empty());
         Exception exception = assertThrows(RecipeClassExceptionHandle.class, () -> recipeService.deleteRecipeById(1));
         assertEquals("Recipe not found for RecipeId: 1", exception.getMessage());
     }
 
     @Test
-    public void testDeleteRecipeById_NullId() {
+    void testDeleteRecipeById_NullId() {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(null));
         assertEquals("Id must not be null", exception.getMessage());
     }
 
     @Test
-    public void testDeleteRecipeById_NegativeId() {
+    void testDeleteRecipeById_NegativeId() {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(-1));
         assertEquals("Id must not be zero or negative", exception.getMessage());
     }
 
     @Test
-    public void testDeleteRecipeById_ZeroId() {
+    void testDeleteRecipeById_ZeroId() {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(0));
         assertEquals("Id must not be zero or negative", exception.getMessage());
     }
