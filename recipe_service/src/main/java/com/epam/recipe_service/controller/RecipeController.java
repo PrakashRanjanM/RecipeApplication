@@ -40,8 +40,9 @@ public class RecipeController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<RecipeDto> updateRecipe(@PathVariable Integer id, @Valid @RequestBody RecipeDto recipeDto) throws JsonMappingException, ResourceNotFoundException {
-        return new ResponseEntity<>(recipeService.updateRecipe(id, recipeDto), HttpStatus.OK);
+    public ResponseEntity<RecipeDto> updateRecipe(@PathVariable Integer id, @Valid @RequestBody RecipeDto recipeDto) throws JsonMappingException {
+        recipeDto.setId(id);
+        return ResponseEntity.ok(recipeService.updateRecipe(id, recipeDto));
     }
 
     @GetMapping

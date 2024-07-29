@@ -14,8 +14,7 @@ public class GetTestObjects {
                 .category("category")
                 .ingredients(List.of("some", "Ingredients"))
                 .preparationTime(10)
-                .ingredients(null)
-                .preparationTime(30)
+                .tag("tag")
                 .build();
     }
 
@@ -39,6 +38,7 @@ public class GetTestObjects {
                 .ingredients(Arrays.asList("Flour", "Sugar", "Cocoa Powder", "Baking Powder", "Eggs", "Milk", "Vegetable Oil", "Vanilla Extract"))
                 .name("Chocolate Cake")
                 .preparationTime(90)
+                .tag("cake")
                 .build();
     }
 }
