@@ -1,6 +1,7 @@
 package com.epam.recipe_service.test_service;
 
-
+import com.epam.recipe_service.dto.LoginDto;
+import com.epam.recipe_service.dto.TokenResponseDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.entity.PasswordResetToken;
 import com.epam.recipe_service.entity.UserEntity;
@@ -11,6 +12,7 @@ import com.epam.recipe_service.repository.ResetPasswordTokenRepository;
 import com.epam.recipe_service.repository.UserRepository;
 import com.epam.recipe_service.service.EmailNotification;
 import com.epam.recipe_service.service.EmailService;
+import com.epam.recipe_service.service.TokenService;
 import com.epam.recipe_service.service.UserServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,12 +25,16 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -63,13 +69,18 @@ class UserServiceImplTest {
     @Captor
     private ArgumentCaptor<UserEntity> userEntityCaptor;
 
+    @Mock
+    private TokenService tokenService;
+
     private UserDto userDto;
     private UserEntity userEntity;
+    private LoginDto loginDto;
 
     @BeforeEach
     void setUp() {
         userDto = new UserDto(null, "John", "Doe", "john@example.com", "1234567890", "Password@123", "Password@123", "USER");
         userEntity = new UserEntity(1, "John", "Doe", "john@example.com", "1234567890", "encodedPassword", "USER");
+        loginDto  = new LoginDto("srv@eamil.com","password");
     }
 
     @Test
@@ -143,6 +154,34 @@ class UserServiceImplTest {
         assertThat(userEntityCaptor.getValue().getRoles()).isEqualTo(userDto.getRoles());
     }
 
+
+        @Test
+        void loginUser_ShouldReturnTokenResponseDto_WhenAuthenticationSucceeds() {
+
+
+            Authentication authentication = new UsernamePasswordAuthenticationToken(
+                    loginDto.getUserName(), loginDto.getPassword());
+
+            when(authenticationManager.authenticate(any(Authentication.class))).thenReturn(authentication);
+            when(tokenService.generateToken(authentication)).thenReturn("testToken");
+
+            TokenResponseDto result = userService.loginUser(loginDto);
+
+            assertEquals("testToken", result.getToken());
+            assertEquals("Bearer", result.getTokenType());
+        }
+
+        @Test
+        void loginUser_ShouldThrowException_WhenAuthenticationFails() {
+
+
+            when(authenticationManager.authenticate(any(Authentication.class)))
+                    .thenThrow(new AuthenticationException("Authentication failed") {});
+
+            assertThrows(AuthenticationException.class, () -> userService.loginUser(loginDto));
+        }
+
+
     @Test
     void shouldCreateOtp_whenEmailExists() throws ResourceNotFoundException {
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(userEntity));
@@ -205,4 +244,3 @@ class UserServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> userService.resetPassword("invalidEmail@example.com", "newPassword"));
     }
 }
-    

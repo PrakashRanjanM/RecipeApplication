@@ -3,6 +3,7 @@ package com.epam.recipe_service.test_controller;
 import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.controller.UserController;
 import com.epam.recipe_service.dto.LoginDto;
+import com.epam.recipe_service.dto.TokenResponseDto;
 import com.epam.recipe_service.dto.UserDto;
 import com.epam.recipe_service.handler.PasswordDoesNotMatchException;
 import com.epam.recipe_service.repository.ResetPasswordTokenRepository;
@@ -28,6 +29,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -102,8 +104,10 @@ class UserControllerTest {
     void shouldReturnSuccessMessage_whenLoginIsSuccessful() throws Exception {
 
         LoginDto loginDto = new LoginDto("srv@eamil.com","password");
+        TokenResponseDto tokenResponseDto = new TokenResponseDto("token","Bearer");
 
-        when(userRegistrationService.loginUser(any())).thenReturn(anyString());
+
+        when(userRegistrationService.loginUser(any())).thenReturn(tokenResponseDto);
         mockMvc.perform(MockMvcRequestBuilders
                 .post("/users/login")
                 .contentType(MediaType.APPLICATION_JSON)
