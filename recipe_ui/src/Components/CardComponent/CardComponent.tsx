@@ -1,5 +1,5 @@
 import "./CardComponentStyle.css";
-import pasta from "../../assets/pasta.jpg";
+import Recipe from "../../assets/Recipe.jpg";
 type RecipeProps = {
     recipe: {
       id: number;
@@ -15,7 +15,7 @@ export const CardComponent = ({ recipe }:RecipeProps) => {
   return (
     <div className="card">
         <div className="photo-container">
-            <img src={pasta || 'placeholder.jpg'} alt={recipe.name} className="recipe-image"/>
+            <img src={Recipe || 'placeholder.jpg'} alt={recipe.name} className="recipe-image"/>
         </div>
         <div className="card-content">
             <div className="card-title">

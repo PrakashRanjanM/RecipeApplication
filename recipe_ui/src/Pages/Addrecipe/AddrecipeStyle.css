@@ -95,3 +95,18 @@ textarea::placeholder {
     height: auto;
     margin-top: 10px;
 }
+.form .meal-type {
+    padding: 8px;
+    border: none;
+    outline: none; 
+    border: solid 1px lightgray;
+    width: 50%;
+}
+
+.form .meal-type:focus {
+    border: 1px solid #4CAF50;
+}
+
+.form .meal-type:hover {
+    background-color: #ddd;
+}
