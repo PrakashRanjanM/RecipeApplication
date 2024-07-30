@@ -51,7 +51,7 @@ class RecipeServiceImplTest {
     void testGetRecipesByName_EmptyName() {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
                 recipeService.getRecipesByName(""));
-        assertEquals("Invalid search. The input should not be empty and should contain only valid characters.",
+        assertEquals("Invalid search. The input should not be empty.",
                 exception.getMessage());
     }
 
@@ -109,8 +109,9 @@ class RecipeServiceImplTest {
     void testGetRecipesByName_NotFound() {
         String name = "NonExistentRecipe";
         when(recipeRepository.findByNameContainingIgnoreCase(name)).thenReturn(Collections.emptyList());
-        List<RecipeDto> result = recipeService.getRecipesByName(name);
-        assertTrue(result.isEmpty());
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class, () ->
+                recipeService.getRecipesByName(name));
+        assertEquals("No recipes found with name: " + name, exception.getMessage());
     }
 
     @Test
@@ -132,7 +133,7 @@ class RecipeServiceImplTest {
     void testGetRecipesByName_NullName() {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
                 recipeService.getRecipesByName(null));
-        assertEquals("Invalid search. The input should not be empty and should contain only valid characters.",
+        assertEquals("Invalid search. The input should not be null.",
                 exception.getMessage());
     }
 
