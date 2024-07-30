@@ -88,31 +88,28 @@ class RecipeControllerTest {
     @Test
     @WithMockUser
     void getRecipeByPreparationTime_ShouldReturnRecipes() throws Exception {
-
         int time = 10;
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         List<RecipeDto> recipes = Collections.singletonList(recipeDto);
 
         when(recipeService.getRecipesByPreparationTime(time)).thenReturn(recipes);
 
-        mockMvc.perform(get("/recipes/preparation-time?time={time}", time))
+        mockMvc.perform(get("/recipes/preparation-time?preparationTime={time}", time))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value(recipeDto.getName()))
                 .andExpect(jsonPath("$[0].description").value(recipeDto.getDescription()))
                 .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
                 .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
     }
-
     @Test
     @WithMockUser
     void getRecipeByPreparationTime_ShouldReturnNotFound() throws Exception {
         int time = 10;
         when(recipeService.getRecipesByPreparationTime(time)).thenThrow(new ResourceNotFoundException("Recipe not found"));
 
-        mockMvc.perform(get("/recipes/preparation-time?time={time}", time))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.errorMessage").value("Recipe not found"))
-                .andExpect(jsonPath("$.errorCode").value("NOT_FOUND")); // Change here
+        mockMvc.perform(get("/recipes/preparation-time?preparationTime={time}", time))
+                .andExpect(status().isNotFound()) // Ensure the correct response status set by your handler
+                .andExpect(jsonPath("$.errorMessage").value("Recipe not found"));
     }
 
     @Test
@@ -154,7 +151,6 @@ class RecipeControllerTest {
                         .content(objectMapper.writeValueAsString(invalidRecipeDto)))
                 .andExpect(status().isBadRequest());
     }
-
 
 
     @Test

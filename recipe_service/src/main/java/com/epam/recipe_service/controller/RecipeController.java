@@ -31,9 +31,10 @@ public class RecipeController {
     }
 
     @GetMapping("preparation-time")
-    public ResponseEntity<List<RecipeDto>> getRecipeByPreparationTime(@RequestParam Integer time) {
-        return new ResponseEntity<>(recipeService.getRecipesByPreparationTime(time), HttpStatus.OK);
+    public ResponseEntity<List<RecipeDto>> getRecipeByPreparationTime(@RequestParam Integer preparationTime) {
+        return new ResponseEntity<>(recipeService.getRecipesByPreparationTime(preparationTime), HttpStatus.OK);
     }
+
     @PostMapping
     public ResponseEntity<RecipeDto> uploadRecipe(@Valid @RequestBody RecipeDto recipeDto) {
         return new ResponseEntity<>(recipeService.createRecipe(recipeDto), HttpStatus.CREATED);

@@ -28,17 +28,23 @@ public class RecipeServiceImpl implements RecipeService{
         this.objectMapper = objectMapper;
     }
 
+
     @Override
-    public List<RecipeDto> getRecipesByName(String partialName) {
-        if (partialName == null || partialName.isEmpty() || !partialName.matches("^[\\p{L} .'-]+$")) {
-            throw new IllegalArgumentException("Invalid search. The input should not be empty and should contain only valid characters.");
+    public List<RecipeDto> getRecipesByName(String name) {
+        if (name == null) {
+            throw new IllegalArgumentException("Invalid search. The input should not be null.");
         }
-
-        List<Recipe> recipeEntities = recipeRepository.findByNameContainingIgnoreCase(partialName);
+        String normalizedName = name.trim().replaceAll("\\s+", " ");
+        if (normalizedName.isEmpty()) {
+            throw new IllegalArgumentException("Invalid search. The input should not be empty.");
+        }
+        if (!normalizedName.matches("^[\\p{L}\\d .'-]+$")) {
+            throw new IllegalArgumentException("Invalid search. The input should contain only valid characters.");
+        }
+        List<Recipe> recipeEntities = recipeRepository.findByNameContainingIgnoreCase(normalizedName);
         if (recipeEntities.isEmpty()) {
-            return Collections.emptyList();
+            throw new ResourceNotFoundException("No recipes found with name: " + normalizedName);
         }
-
         try {
             return recipeEntities.stream()
                     .map(entity -> objectMapper.convertValue(entity, RecipeDto.class))
@@ -114,6 +120,7 @@ public class RecipeServiceImpl implements RecipeService{
                 .map(recipe -> objectMapper.convertValue(recipe, RecipeDto.class))
                 .collect(Collectors.toList());
     }
+
     @Override
     public RecipeDto getRecipeById(int id) throws ResourceNotFoundException {
         if (id < 0) {
