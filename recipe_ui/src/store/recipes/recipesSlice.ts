@@ -19,9 +19,10 @@ const initialState: RecipesState = {
   };
 
 export const getRecipes = createAsyncThunk('recipes/getRecipes', async () => {
-  const response = await fetchRecipes();
+  const response = await fetchRecipes(); 
   return response.recipes;
 });
+
 
 
 export const recipesSlice = createSlice({

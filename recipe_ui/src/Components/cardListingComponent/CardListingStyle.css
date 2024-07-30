@@ -23,3 +23,23 @@
     background-color: #007bff;
     color: white;
   }
+  .no-results {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh; 
+    text-align: center;
+    font-size: 24px;
+    color: #666;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .no-results-icon {
+    font-size: 48px;
+    color:yellow;
+    margin-right: 10px;
+  }

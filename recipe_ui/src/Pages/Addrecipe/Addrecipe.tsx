@@ -7,7 +7,7 @@ export const AddRecipe = () => {
   const [category, setCategory] = useState('');
   const [ingredients, setIngredients] = useState('');
   const [prepTime, setPrepTime] = useState('');
-  const [servingSize, setServingSize] = useState('');
+  const [mealType, setMealType] = useState('Vegetarian');
 
   const categories = [
     "American",
@@ -31,9 +31,8 @@ export const AddRecipe = () => {
       name,
       description,
       category,
-      ingredientsList: ingredientsArray,
+      ingredients: ingredientsArray,
       preparationTime: parseInt(prepTime),
-      servingSize: parseInt(servingSize),
     };
 
     try {
@@ -54,7 +53,6 @@ export const AddRecipe = () => {
       setCategory('');
       setIngredients('');
       setPrepTime('');
-      setServingSize('');
 
       alert('Recipe submitted successfully!');
     } catch (error) {
@@ -76,7 +74,7 @@ export const AddRecipe = () => {
             setName(value);
           }
         }}
-          type="text" placeholder={"Recipe Name*"}
+          type="text" placeholder="Recipe Name*"
           required
           minLength={3}
           maxLength={50}
@@ -109,18 +107,29 @@ export const AddRecipe = () => {
           style={{resize: 'none'}}
         />
           <input 
-          value={prepTime}
-          onChange={e => {
-            const value = e.target.value;
-            if (value === '') {
-              setPrepTime(value);
-            } else if ((/^[0-9]\d*$/).test(value) && Number(value) >= 5 && Number(value) <= 2160) {
-              setPrepTime(value);
-            }
-           }}
-          type="number" placeholder="Enter the preparation time in minutes*"
-          required 
+            type="number"
+            value={prepTime}
+            onChange={e => {
+              const value = e.target.value;
+              if (value === '' || (Number(value) <= 2160)) {
+                setPrepTime(value);
+              }
+            }}
+            placeholder="Enter the preparation time in minutes*"
+            required 
+            title="Preparation time must be between 5 and 2160 minutes"
         />
+
+          <select 
+              className='meal-type'
+              value={mealType}
+              onChange={e => setMealType(e.target.value)}
+              required
+          >
+              <option value="">Select Meal Type</option>
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Non-Vegetarian">Non-Vegetarian</option>
+          </select>
         <button type="submit">Submit</button>
       </form>
     </section>

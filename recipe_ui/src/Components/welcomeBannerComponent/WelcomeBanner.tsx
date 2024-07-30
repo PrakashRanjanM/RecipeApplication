@@ -8,7 +8,7 @@ interface WelcomeProps {
 
 export const WelcomeBanner: React.FC<WelcomeProps> = ({ title = "World of Recipes", subtitle = "Find the Perfect recipe you want to Taste" }) => {
   return (
-    <section className="bgWelcome">
+    <section className="bgWelcome" role="banner">
       <div className="container">
         <div className="textContent">
           <h1 className="title">
