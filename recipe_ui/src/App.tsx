@@ -1,5 +1,5 @@
 import {Route, createBrowserRouter, RouterProvider} from 'react-router-dom';
-import { HomePage } from './pages/HomePage';
+import { HomePage } from './pages/Homepage';
 import { createRoutesFromElements } from 'react-router-dom';
 import { AddRecipe } from './pages/addRecipe/Addrecipe';
 import { DashBoard } from './layouts/DashBoard';
