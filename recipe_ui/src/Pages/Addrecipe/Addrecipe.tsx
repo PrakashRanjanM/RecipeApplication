@@ -1,4 +1,4 @@
-import './AddRecipeStyle.css';
+import './AddrecipeStyle.css';
 import React, { useState } from 'react';
 
 export const AddRecipe = () => {

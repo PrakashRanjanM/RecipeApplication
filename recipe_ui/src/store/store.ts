@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import recipesReducer from './recipes/RecipesSlice';
+import recipesReducer from './recipes/recipesSlice';
 import searchReducer from './recipes/SearchSlice';
 
 export const store = configureStore({
