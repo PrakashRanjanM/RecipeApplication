@@ -1,12 +1,11 @@
 .bgWelcome {
-    background-color: #f9035e; 
+    background-color: #ff5858; 
     padding: 5rem 0; 
     margin-bottom: 1rem; 
     border: none;
   }
   
   .container {
-    max-width: 112rem; 
     margin: 0 auto; 
     padding: 0 1rem;
     display: flex;
@@ -19,13 +18,15 @@
   }
   
   .title {
-    font-size: 2.25rem; 
-    font-weight: 800; 
-    color: #ffffff;
+    font-size:1.8rem; 
+    font-weight: 700; 
+    color: #fff;
     margin-bottom: 1rem;
+    font-family:Arial;
   }
   
   .subtitle {
     font-size: 1.25rem;
-    color: #ffffff;
+    color:#fff;
+    font-family: 'Segoe UI';
   }

@@ -5,12 +5,6 @@ export const HomePage = () => {
   return (
       <> 
         <WelcomeBanner/>
-        {/* <div style={{ 
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            border: 'solid 2px red'
-        }}> */}
         <SearchBoxComponent/>
         <CardListingComponent/>
       </>
