@@ -7,7 +7,7 @@ export const AddRecipe = () => {
   const [category, setCategory] = useState('');
   const [ingredients, setIngredients] = useState('');
   const [prepTime, setPrepTime] = useState('');
-  const [mealType, setMealType] = useState('Vegetarian');
+  const [tag, setTag] = useState('');
 
   const categories = [
     "American",
@@ -33,6 +33,7 @@ export const AddRecipe = () => {
       category,
       ingredients: ingredientsArray,
       preparationTime: parseInt(prepTime),
+      tag,
     };
 
     try {
@@ -111,7 +112,7 @@ export const AddRecipe = () => {
             value={prepTime}
             onChange={e => {
               const value = e.target.value;
-              if (value === '' || (Number(value) <= 2160)) {
+              if (value === '' || (Number(value) > 0 && Number(value) <= 2160))  {
                 setPrepTime(value);
               }
             }}
@@ -119,11 +120,10 @@ export const AddRecipe = () => {
             required 
             title="Preparation time must be between 5 and 2160 minutes"
         />
-
           <select 
               className='meal-type'
-              value={mealType}
-              onChange={e => setMealType(e.target.value)}
+              value={tag}
+              onChange={e => setTag(e.target.value)}
               required
           >
               <option value="">Select Meal Type</option>
