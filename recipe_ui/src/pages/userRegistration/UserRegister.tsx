@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { registerStart, updateField, registerSuccess, registerFailure } from '../../store/recipes/userSlice';
 import './UserRegisterStyle.css';
@@ -7,14 +10,14 @@ import { RootState } from '../../store/store';
 const UserRegister = () => {
     const dispatch = useAppDispatch();
     const { status, firstName, lastName, email, phoneNumber, password, confirmPassword } = useAppSelector((state: RootState) => state.user);
-
+    const navigate = useNavigate();
     const [errors, setErrors] = useState({
         firstName: '',
         lastName: '',
         email: '',
         phoneNumber: '',
         password: '',
-        confirmPassword: ''
+        confirmPassword: '',
     });
 
     const validateName = (name: string) => {
@@ -42,7 +45,7 @@ const UserRegister = () => {
             return "Email should be between 6 and 100 characters long.";
         }
         return '';
-    }
+    };
 
     const validatePassword = (password: string) => {
         const hasUpperCase = /[A-Z]/.test(password);
@@ -76,7 +79,7 @@ const UserRegister = () => {
                 setErrors({ ...errors, password: validatePassword(value) });
                 break;
             case 'confirmPassword':
-                setErrors({ ...errors, confirmPassword: (value !== password ? "Password & Confirm Password do not match." : '') });
+                setErrors({ ...errors, confirmPassword: value !== password ? "Password and Confirm Password do not match." : '' });
                 break;
             default:
                 break;
@@ -94,7 +97,7 @@ const UserRegister = () => {
             password: validatePassword(password),
             confirmPassword: confirmPassword !== password ? "Password & Confirm Password do not match." : ''
         };
-        
+
         setErrors(validationResults);
 
         const formIsValid = Object.values(validationResults).every(x => x === '');
@@ -105,27 +108,36 @@ const UserRegister = () => {
 
         dispatch(registerStart());
         try {
-            const postData = { firstName, lastName, email, phoneNumber, password };
-            const response = await fetch('http://your.api/registration', {
+            const postData = { firstName, lastName, email, phoneNumber, password,confirmPassword, roles: 'USER' };
+            const response = await fetch('http://localhost:8080/users', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(postData)
             });
-
             if (response.ok) {
+                console.log("Registration succeeded");
                 dispatch(registerSuccess());
-                alert('Registration Successful!');
+                toast.success("Registration Successful!");
+                navigate('/login');
+                dispatch(updateField({ field: 'firstName', value: '' }));
+                dispatch(updateField({ field: 'lastName', value: '' }));
+                dispatch(updateField({ field: 'email', value: '' }));
+                dispatch(updateField({ field: 'phoneNumber', value: '' }));
+                dispatch(updateField({ field: 'password', value: '' }));
+                dispatch(updateField({ field: 'confirmPassword', value: '' }));
             } else {
                 throw new Error('Failed to register');
             }
         } catch (error) {
             console.error('Registration error:', error);
             dispatch(registerFailure());
+            toast.error("Registration failed, try again!");
         }
     };
 
     return (
         <div className="user-register-page">
+            <ToastContainer position="top-center" autoClose={5000} />
             <div className="user-register-card">
                 <h3 className="user-register-card-title">Registration Form</h3>
                 <form onSubmit={handleSubmit}>

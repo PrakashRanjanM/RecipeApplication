@@ -7,7 +7,7 @@ interface UserState {
     phoneNumber: string;
     password: string;
     confirmPassword: string;
-    role: string;
+    roles: string;
     status: 'idle' | 'loading' | 'succeeded' | 'failed';
 }
 
@@ -18,7 +18,7 @@ const initialState:UserState ={
     phoneNumber: '',
     password: '',
     confirmPassword: '',
-    role: '',
+    roles: 'USER',
     status: 'idle'
 }
 
@@ -30,7 +30,7 @@ export const userSlice = createSlice({
         state.status = 'loading';
       },
       registerSuccess: (state) => {
-        state.status = 'idle';
+        state.status = 'succeeded';
       },
       registerFailure: (state) => {
         state.status = 'failed';
