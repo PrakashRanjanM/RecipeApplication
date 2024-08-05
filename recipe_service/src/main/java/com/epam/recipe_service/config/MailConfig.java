@@ -1,4 +1,5 @@
 package com.epam.recipe_service.config;
+import com.epam.recipe_service.constants.UserConstants;
 import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,22 +16,22 @@ public class MailConfig {
     private final Properties emailProperties = new Properties();
 
     public MailConfig() {
-        try (InputStream input = MailConfig.class.getClassLoader().getResourceAsStream("mail.properties")) {
+        try (InputStream input = MailConfig.class.getClassLoader().getResourceAsStream(UserConstants.MAIL_PROPERTIES_FILE)) {
             if (input == null) {
-                log.warn("Sorry, unable to find mail.properties");
+                log.warn(UserConstants.MAIL_PROPERTIES_NOT_FOUND);
                 return;
             }
             emailProperties.load(input);
         } catch (Exception ex) {
-            log.warn(Arrays.toString(ex.getStackTrace()));
+            log.warn(Arrays.toString(ex.getStackTrace()));  // This could also use a constant if desired
         }
     }
 
     public String getUsername() {
-        return emailProperties.getProperty("mail.username");
+        return emailProperties.getProperty(UserConstants.MAIL_USERNAME_PROP);
     }
 
     public String getPassword() {
-        return emailProperties.getProperty("mail.password");
+        return emailProperties.getProperty(UserConstants.MAIL_PASSWORD_PROP);
     }
 }

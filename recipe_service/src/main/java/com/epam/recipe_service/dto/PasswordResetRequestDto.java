@@ -1,5 +1,6 @@
 package com.epam.recipe_service.dto;
 
+import com.epam.recipe_service.constants.UserConstants;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -14,14 +15,14 @@ import lombok.Setter;
 @AllArgsConstructor
 public class PasswordResetRequestDto {
 
-    @Email(message = "Email should be valid.")
-    @NotBlank(message = "Email should not be blank.")
+    @Email(message = UserConstants.EMAIL_VALID)
+    @NotBlank(message = UserConstants.EMAIL_BLANK)
     private String email;
 
-    @NotBlank(message = "Password should not be blank.")
-    @Pattern(regexp = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$", message = "Password must contain one digit, one lower case letter, one upper case letter, one special character '@#$%^&+=', and be at least 8 characters long.")
+    @NotBlank(message = UserConstants.PASSWORD_BLANK)
+    @Pattern(regexp = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$", message = UserConstants.PASSWORD_COMPLEXITY)
     private String newPassword;
 
-    @NotBlank(message = "Confirm password should not be blank.")
+    @NotBlank(message = UserConstants.CONFIRM_PASSWORD_BLANK)
     private String confirmPassword;
 }

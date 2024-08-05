@@ -1,5 +1,6 @@
 package com.epam.recipe_service.controller;
 
+import com.epam.recipe_service.constants.UserConstants;
 import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.TokenResponseDto;
 import com.epam.recipe_service.dto.OtpVerificationRequestDto;
@@ -23,10 +24,9 @@ public class UserController {
     private final UserServiceImpl userService;
     private final EmailNotification emailNotification;
 
-
-    UserController(UserServiceImpl userService, EmailNotification emailNotification){
+    UserController(UserServiceImpl userService, EmailNotification emailNotification) {
         this.userService = userService;
-        this.emailNotification=emailNotification;
+        this.emailNotification = emailNotification;
     }
 
     @PostMapping
@@ -43,31 +43,29 @@ public class UserController {
     public ResponseEntity<String> createOtp(@RequestBody String email) throws ResourceNotFoundException {
         Integer otp = userService.createOtp(email);
         emailNotification.sendOtp(email, otp.toString());
-        return ResponseEntity.ok("OTP created and sent successfully to your mail account");
+        return ResponseEntity.ok(UserConstants.OTP_CREATED_MESSAGE);
     }
 
     @PostMapping("otp/resend")
     public ResponseEntity<String> resendOtp(@RequestBody String email) throws ResourceNotFoundException {
         Integer otp = userService.createOtp(email);
         emailNotification.sendOtp(email, otp.toString());
-        return ResponseEntity.ok("OTP resent successfully to your mail account");
+        return ResponseEntity.ok(UserConstants.OTP_RESENT_MESSAGE);
     }
 
     @PostMapping("otp/verification")
     public ResponseEntity<String> verifyOtp(@RequestBody OtpVerificationRequestDto request) throws InvalidOtpException {
         userService.verifyOtp(request.getEmail(), request.getOtp());
-        return ResponseEntity.ok("OTP verified");
+        return ResponseEntity.ok(UserConstants.OTP_VERIFIED_MESSAGE);
     }
 
     @PostMapping("password")
     public ResponseEntity<String> resetPassword(@RequestBody PasswordResetRequestDto request) throws ResourceNotFoundException {
         if (!request.getNewPassword().equals(request.getConfirmPassword())) {
-            return ResponseEntity.badRequest().body("New password and confirm password do not match");
+            return ResponseEntity.badRequest().body(UserConstants.PASSWORD_MISMATCH_MESSAGE);
         }
 
         userService.resetPassword(request.getEmail(), request.getNewPassword());
-        return ResponseEntity.ok("Password reset successfully");
+        return ResponseEntity.ok(UserConstants.PASSWORD_RESET_SUCCESS_MESSAGE);
     }
-
-
 }
