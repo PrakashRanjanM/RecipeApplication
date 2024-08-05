@@ -34,7 +34,6 @@ export const SearchBoxComponent = () => {
             className='content-field'
             value={search}
             onChange={handleInputChange}
-            required
         />
         <button type="submit" className='search-button'>Submit</button>
         </form>
