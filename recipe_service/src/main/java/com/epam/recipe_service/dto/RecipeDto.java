@@ -1,6 +1,8 @@
 package com.epam.recipe_service.dto;
 
 
+import com.epam.recipe_service.constants.RecipeConstants;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -8,38 +10,37 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.Builder;
 import java.util.List;
-import jakarta.persistence.Table;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Table(name = "recipes")
 public class RecipeDto {
-    
+
     private Integer id;
-    
-    @NotBlank(message = "Please provide a name for the recipe")
-    @Size(min = 3, message = "The recipe name must be at least 3 characters long")
-    @Pattern(regexp = "^[a-zA-Z0-9 ]*$", message = "Name must not contain special characters")
+
+    @NotBlank(message = RecipeConstants.NAME_REQUIRED)
+    @Size(min = 3, message = RecipeConstants.NAME_MIN_LENGTH)
+    @Pattern(regexp = "^[a-zA-Z0-9 ]*$", message = RecipeConstants.NAME_PATTERN)
     private String name;
 
-    @NotBlank(message = "Please provide a description for the recipe")
-    @Size(min = 50, max = 6000, message = "Description should be between 50-6000 characters.")
+    @NotBlank(message = RecipeConstants.DESCRIPTION_REQUIRED)
+    @Size(min = 50, max = 6000, message = RecipeConstants.DESCRIPTION_SIZE)
     private String description;
 
-    @NotBlank(message = "Please specify a category for the recipe.")
+    @NotBlank(message = RecipeConstants.CATEGORY_REQUIRED)
     private String category;
 
-    @NotEmpty(message = "Please provide a list of ingredients for the recipe.")
+    @NotEmpty(message = RecipeConstants.INGREDIENTS_REQUIRED)
     private List<String> ingredients;
 
-    @NotNull(message = "Please specify the preparation time for the recipe.")
-    @Max(value = 2160, message = "The preparation time cannot exceed 2160 minutes.")
-    @Min(value = 5, message = "The preparation time must me more than 5 minutes.")
+    @NotNull(message = RecipeConstants.PREPARATION_TIME_REQUIRED)
+    @Max(value = 2160, message = RecipeConstants.PREPARATION_TIME_MAX)
+    @Min(value = 5, message = RecipeConstants.PREPARATION_TIME_MIN)
     private Integer preparationTime;
 
-    @NotEmpty(message = "Please provide a tag for the recipe.")
+    @NotEmpty(message = RecipeConstants.TAG_REQUIRED)
     private String tag;
 }
-

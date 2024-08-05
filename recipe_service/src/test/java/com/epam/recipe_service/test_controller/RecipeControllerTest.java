@@ -101,6 +101,7 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$[0].category").value(recipeDto.getCategory()))
                 .andExpect(jsonPath("$[0].preparationTime").value(recipeDto.getPreparationTime()));
     }
+
     @Test
     @WithMockUser
     void getRecipeByPreparationTime_ShouldReturnNotFound() throws Exception {
