@@ -115,10 +115,12 @@ const UserRegister = () => {
                 body: JSON.stringify(postData)
             });
             if (response.ok) {
-                console.log("Registration succeeded");
                 dispatch(registerSuccess());
-                toast.success("Registration Successful!");
-                navigate('/login');
+                toast.success("Registration Successful! Redirecting to login page.",{
+                    onClose: () => {
+                        navigate('/login');
+                    }
+                })
                 dispatch(updateField({ field: 'firstName', value: '' }));
                 dispatch(updateField({ field: 'lastName', value: '' }));
                 dispatch(updateField({ field: 'email', value: '' }));
@@ -143,32 +145,68 @@ const UserRegister = () => {
                 <form onSubmit={handleSubmit}>
                     <div className="user-register-form-group">
                         <label htmlFor="firstName">First Name<span className='user-register-required'>*</span></label>
-                        <input type="text" id="firstName" name="firstName" value={firstName} onChange={handleChange} required />
+                        <input
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        value={firstName} 
+                        onChange={handleChange} 
+                        required />
                         {errors.firstName && <div className="error-message">{errors.firstName}</div>}
                     </div>
                     <div className="user-register-form-group">
                         <label htmlFor="lastName">Last Name<span className='user-register-required'>*</span></label>
-                        <input type="text" id="lastName" name="lastName" value={lastName} onChange={handleChange} required />
+                        <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        value={lastName} 
+                        onChange={handleChange} 
+                        required />
                         {errors.lastName && <div className="error-message">{errors.lastName}</div>}
                     </div>
                     <div className="user-register-form-group">
                         <label htmlFor="email">Email<span className='user-register-required'>*</span></label>
-                        <input type="email" id="email" name="email" value={email} onChange={handleChange} required />
+                        <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        value={email} 
+                        onChange={handleChange} 
+                        required />
                         {errors.email && <div className="error-message">{errors.email}</div>}
                     </div>
                     <div className="user-register-form-group">
                         <label htmlFor="phoneNumber">Phone Number<span className='user-register-required'>*</span></label>
-                        <input type="tel" id="phoneNumber" name="phoneNumber" value={phoneNumber} onChange={handleChange} required />
+                        <input
+                         type="tel" 
+                        id="phoneNumber" 
+                        name="phoneNumber" 
+                        value={phoneNumber} 
+                        onChange={handleChange} 
+                        required />
                         {errors.phoneNumber && <div className="error-message">{errors.phoneNumber}</div>}
                     </div>
                     <div className="user-register-form-group">
                         <label htmlFor="password">Password<span className='user-register-required'>*</span></label>
-                        <input type="password" id="password" name="password" value={password} onChange={handleChange} required />
+                        <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        value={password} 
+                        onChange={handleChange} 
+                        required />
                         {errors.password && <div className="error-message">{errors.password}</div>}
                     </div>
                     <div className="user-register-form-group">
                         <label htmlFor="confirmPassword">Confirm Password<span className='user-register-required'>*</span></label>
-                        <input type="password" id="confirmPassword" name="confirmPassword" value={confirmPassword} onChange={handleChange} required />
+                        <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        value={confirmPassword} 
+                        onChange={handleChange} 
+                        required />
                         {errors.confirmPassword && <div className="error-message">{errors.confirmPassword}</div>}
                     </div>
                     <button className='register-button' type="submit" disabled={status === 'loading'}>Register Now</button>
