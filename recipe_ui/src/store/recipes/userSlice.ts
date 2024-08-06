@@ -35,6 +35,14 @@ export const userSlice = createSlice({
       registerFailure: (state) => {
         state.status = 'failed';
       },
+      resetUserFields(state) {
+        state.firstName = '';
+        state.lastName = '';
+        state.email = '';
+        state.phoneNumber = '';
+        state.password = '';
+        state.confirmPassword = '';
+      },
       updateField: (state, action: PayloadAction<{ field: string; value: string }>) => {
         const { field, value } = action.payload;
         (state as any)[field] = value;
@@ -42,6 +50,6 @@ export const userSlice = createSlice({
     },
   });
   
-export const { registerStart, registerSuccess, registerFailure, updateField } = userSlice.actions;
+export const { registerStart, registerSuccess, registerFailure, updateField, resetUserFields} = userSlice.actions;
   
 export default userSlice.reducer;
