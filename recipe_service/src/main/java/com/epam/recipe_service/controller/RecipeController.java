@@ -73,5 +73,10 @@ public class RecipeController {
         return new ResponseEntity<>(RecipeConstants.RECIPE_DELETED_SUCCESS, HttpStatus.OK);
 
     }
+    @DeleteMapping("category/{category}")
+    public ResponseEntity<String> deleteRecipesByCategory(@PathVariable String category) throws ResourceNotFoundException {
+        recipeService.deleteRecipesByCategory(category);
+        return new ResponseEntity<>("Recipes successfully deleted under category: " + category, HttpStatus.OK);
+    }
 }
 

@@ -30,11 +30,13 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.hamcrest.Matchers.hasSize;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
 @ExtendWith(SpringExtension.class)
@@ -167,7 +169,7 @@ class RecipeControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(recipeDto)))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
-                .andExpect(MockMvcResultMatchers.content().json(objectMapper.writeValueAsString(recipeDto)));
+                .andExpect(content().json(objectMapper.writeValueAsString(recipeDto)));
 
         Mockito.verify(recipeService, Mockito.times(1)).createRecipe(Mockito.any());
     }
@@ -308,11 +310,10 @@ class RecipeControllerTest {
 
         doNothing().when(recipeService).deleteRecipeById(1);
 
-        mockMvc.perform(MockMvcRequestBuilders
-                        .delete("/recipes/1")
+        mockMvc.perform(delete("/recipes/1")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(MockMvcResultMatchers.content().string("Recipe successfully deleted"));
+                .andExpect(content().string("Recipe successfully deleted"));
     }
 
     @Test
@@ -320,9 +321,36 @@ class RecipeControllerTest {
     void shouldReturnNotFound_whenDeleteRecipeByIdIsCalledWithInvalidId() throws Exception {
         doThrow(new RecipeClassExceptionHandle("Recipe not found for RecipeId: 1")).when(recipeService).deleteRecipeById(1);
 
-        mockMvc.perform(MockMvcRequestBuilders
-                        .delete("/recipes/1")
+        mockMvc.perform(delete("/recipes/1")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
+    }
+    @Test
+    @WithMockUser
+    void testDeleteRecipesByCategory_Success() throws Exception {
+        String category = "Dessert";
+        doNothing().when(recipeService).deleteRecipesByCategory(category);
+
+        mockMvc.perform(delete("/recipes/category/{category}", category)
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Recipes successfully deleted under category: " + category));
+
+        verify(recipeService).deleteRecipesByCategory(category);
+    }
+    @Test
+    @WithMockUser
+    void testDeleteRecipesByCategory_NotFound() throws Exception {
+        String category = "Dessert";
+        doThrow(new ResourceNotFoundException("No recipes found under category: " + category))
+                .when(recipeService).deleteRecipesByCategory(category);
+
+        mockMvc.perform(delete("/recipes/category/{category}", category)
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound())
+                .andExpect(result -> assertTrue(result.getResolvedException() instanceof ResourceNotFoundException))
+                .andExpect(result -> assertEquals("No recipes found under category: " + category, result.getResolvedException().getMessage()));
+
+        verify(recipeService).deleteRecipesByCategory(category);
     }
 }

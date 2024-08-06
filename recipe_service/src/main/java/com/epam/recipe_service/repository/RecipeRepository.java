@@ -16,4 +16,5 @@ public interface RecipeRepository extends JpaRepository<Recipe, Integer> {
     List<Recipe> findByCategory(String category);
     List<Recipe> findByTag(String tag);
 
+
 }
