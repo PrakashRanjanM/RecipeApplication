@@ -85,8 +85,9 @@ public class RecipeServiceImpl implements RecipeService{
         return objectMapper.convertValue(recipeRepository.save(recipeEntity), RecipeDto.class);
     }
 
-
+    @Override
     public void deleteRecipeById(Integer recipeId) throws RecipeClassExceptionHandle {
+
         Optional.ofNullable(recipeId)
                 .orElseThrow(() -> new IllegalArgumentException(RecipeConstants.ID_MUST_NOT_BE_NULL));
 
@@ -98,7 +99,34 @@ public class RecipeServiceImpl implements RecipeService{
         recipeRepository.deleteById(recipeId);
     }
 
+        Recipe recipe = recipeRepository.findById(recipeId)
+                .orElseThrow(() -> new RecipeClassExceptionHandle("Recipe not found for RecipeId: " + recipeId));
+
+        recipeRepository.delete(recipe);
+    }
     @Override
+    public void deleteRecipesByCategory(String category) throws ResourceNotFoundException {
+        String normalizedCategory = Optional.ofNullable(category)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid category. The input should not be null."))
+                .trim()
+                .replaceAll("\\s+", " ");
+
+        Optional.of(normalizedCategory)
+                .filter(c -> !c.isEmpty())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid category. The input should not be empty."));
+
+        Optional.of(normalizedCategory)
+                .filter(c -> c.matches("^[\\p{L}\\d .'-]+$"))
+                .orElseThrow(() -> new IllegalArgumentException("Invalid category. The input should contain only valid characters."));
+
+        List<Recipe> recipes = recipeRepository.findByCategory(normalizedCategory);
+        Optional.ofNullable(recipes)
+                .filter(r -> !r.isEmpty())
+                .orElseThrow(() -> new ResourceNotFoundException("No recipes found under category: " + normalizedCategory));
+
+        recipeRepository.deleteAll(recipes);
+    }
+        @Override
     public List<RecipeDto> getAllRecipes() throws ResourceNotFoundException {
         List<Recipe> recipes = recipeRepository.findAll();
         if (recipes.isEmpty()) {

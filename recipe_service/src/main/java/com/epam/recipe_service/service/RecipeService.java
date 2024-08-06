@@ -17,6 +17,8 @@ public interface RecipeService  {
     RecipeDto getRecipeById(int id) throws ResourceNotFoundException;
     List<RecipeDto> getRecipesByTag(String tag) throws ResourceNotFoundException;
     void deleteRecipeById(Integer recipeId);
+    void deleteRecipesByCategory(String category) throws ResourceNotFoundException;
+
 
 }
 

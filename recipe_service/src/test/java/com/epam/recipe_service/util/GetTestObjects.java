@@ -11,7 +11,7 @@ public class GetTestObjects {
         return Recipe.builder()
                 .name("title")
                 .description("description")
-                .category("category")
+                .category("CHINESE")
                 .ingredients(List.of("some", "Ingredients"))
                 .preparationTime(10)
                 .tag("tag")
@@ -30,7 +30,7 @@ public class GetTestObjects {
                 .build();
     }
 
-    public static RecipeDto getInvalidRecipeDto(){
+    public static RecipeDto getInvalidRecipeDto() {
 
         return RecipeDto.builder()
                 .category("")
@@ -40,5 +40,61 @@ public class GetTestObjects {
                 .preparationTime(90)
                 .tag("cake")
                 .build();
+    }
+
+    public static Recipe getSampleRecipe() {
+        Recipe recipe = new Recipe();
+        recipe.setId(1);
+        recipe.setName("Sample Recipe");
+        recipe.setDescription("This is a sample recipe description.");
+        return recipe;
+    }
+
+    public static Integer getValidRecipeId() {
+        return 1;
+    }
+
+    public static Integer getInvalidRecipeId() {
+        return -1;
+    }
+
+    public static Integer getZeroRecipeId() {
+        return 0;
+    }
+
+    public static Integer getNullRecipeId() {
+        return null;
+    }
+
+    public static Recipe getSampleRecipeByCategory() {
+        Recipe recipe = new Recipe();
+        recipe.setId(1);
+        recipe.setName("Sample Recipe");
+        recipe.setDescription("This is a sample recipe description.");
+        return recipe;
+    }
+
+    public static List<Recipe> getSampleRecipesList() {
+        return Arrays.asList(getSampleRecipe(), getSampleRecipe());
+    }
+
+    public static String getValidCategory() {
+        return "Indian";
+    }
+
+    public static String getNullCategory() {
+        return null;
+    }
+
+    public static String getEmptyCategory() {
+        return "   ";
+    }
+
+    public static String getInvalidCharactersCategory() {
+        return "Indian@123";
+    }
+
+    public static String getNoRecipesFoundCategory() {
+        return "Indian";
     }
 }
