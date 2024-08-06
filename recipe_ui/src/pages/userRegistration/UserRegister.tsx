@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { registerStart, updateField, registerSuccess, registerFailure } from '../../store/recipes/userSlice';
+import { registerStart, updateField, registerSuccess, registerFailure, resetUserFields } from '../../store/recipes/userSlice';
 import './UserRegisterStyle.css';
 import { RootState } from '../../store/store';
 
@@ -23,6 +23,7 @@ const UserRegister = () => {
     const validateName = (name: string) => {
         if (name.startsWith(" ")) return "Name should not start with a space.";
         if (name.endsWith(" ")) return "Name should not end with a space.";
+        if (!/^[A-Za-z ]+$/.test(name.trim())) return "Name should only contain letters and spaces.";
         if (name.length < 3) return "Name should be at least 3 characters long.";
         return '';
     };
@@ -121,12 +122,7 @@ const UserRegister = () => {
                         navigate('/login');
                     }
                 })
-                dispatch(updateField({ field: 'firstName', value: '' }));
-                dispatch(updateField({ field: 'lastName', value: '' }));
-                dispatch(updateField({ field: 'email', value: '' }));
-                dispatch(updateField({ field: 'phoneNumber', value: '' }));
-                dispatch(updateField({ field: 'password', value: '' }));
-                dispatch(updateField({ field: 'confirmPassword', value: '' }));
+                dispatch(resetUserFields());
             } else {
                 throw new Error('Failed to register');
             }
