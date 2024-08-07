@@ -98,12 +98,6 @@ public class RecipeServiceImpl implements RecipeService{
                 .orElseThrow(() -> new RecipeClassExceptionHandle(RecipeConstants.RECIPE_NOT_FOUND_FOR_ID + recipeId));
         recipeRepository.deleteById(recipeId);
     }
-
-        Recipe recipe = recipeRepository.findById(recipeId)
-                .orElseThrow(() -> new RecipeClassExceptionHandle("Recipe not found for RecipeId: " + recipeId));
-
-        recipeRepository.delete(recipe);
-    }
     @Override
     public void deleteRecipesByCategory(String category) throws ResourceNotFoundException {
         String normalizedCategory = Optional.ofNullable(category)
