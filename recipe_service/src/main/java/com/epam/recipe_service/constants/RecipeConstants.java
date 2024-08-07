@@ -11,7 +11,7 @@ package com.epam.recipe_service.constants;
         public static final String NO_RECIPES_FOUND_UNDER_TAG = "No recipes found under tag: ";
         public static final String ID_POSITIVE_NUMBER = "Id must be a positive number";
         public static final String NO_RECIPE_FOUND_WITH_ID = "No recipe found with id: ";
-        public static final String NO_RECIPES_FOUND_WITH_NAME =  "No recipe found with name: ";
+        public static final String NO_RECIPES_FOUND_WITH_NAME =  "No recipes found with name: ";
         public static final String ERROR_CONVERSION_ENTITY_TO_DTO = "Error converting RecipeEntity to RecipeDto";
         public static final String RECIPE_NOT_EXIST = "Recipe: %s does not exist.";
         public static final String ID_MUST_NOT_BE_NULL = "Id must not be null";

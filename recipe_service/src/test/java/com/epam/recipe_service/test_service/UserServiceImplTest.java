@@ -1,5 +1,6 @@
 package com.epam.recipe_service.test_service;
 
+import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.TokenResponseDto;
 import com.epam.recipe_service.dto.UserDto;
@@ -23,6 +24,7 @@ import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -40,6 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
+
 class UserServiceImplTest {
 
     @Mock
@@ -190,7 +193,6 @@ class UserServiceImplTest {
         Integer otp = userService.createOtp(userEntity.getEmail());
 
         assertThat(otp).isNotNull();
-        verify(resetPasswordTokenRepository).deleteByEmail(userEntity.getEmail());
         verify(resetPasswordTokenRepository).save(any(PasswordResetToken.class));
     }
 

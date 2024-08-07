@@ -10,6 +10,7 @@ import com.epam.recipe_service.repository.ResetPasswordTokenRepository;
 import com.epam.recipe_service.service.CustomUserDetailsService;
 import com.epam.recipe_service.service.EmailNotification;
 import com.epam.recipe_service.service.UserServiceImpl;
+import com.epam.recipe_service.utils.JwtUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,6 +21,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -38,6 +40,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(value = UserController.class,
         includeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
                 classes = SecurityConfig.class))
+
+@Import(SecurityConfig.class)
 class UserControllerTest {
 
     @Autowired
@@ -51,6 +55,9 @@ class UserControllerTest {
 
     @MockBean
     private EmailNotification emailNotification;
+
+    @MockBean
+    private JwtUtil jwtUtil;
 
 
     @Autowired

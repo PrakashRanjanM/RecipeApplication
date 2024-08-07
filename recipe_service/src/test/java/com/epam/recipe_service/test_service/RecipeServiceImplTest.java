@@ -369,13 +369,15 @@ class RecipeServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByTag(tag));
     }
     @Test
-    void testDeleteRecipeById_Success() throws RecipeClassExceptionHandle {
+    void testDeleteRecipeById_Success() {
         Integer recipeId = GetTestObjects.getValidRecipeId();
         Recipe recipe = GetTestObjects.getSampleRecipe();
         when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipe));
 
-        assertDoesNotThrow(() -> recipeService.deleteRecipeById(recipeId));
-        verify(recipeRepository).delete(recipe);
+        recipeService.deleteRecipeById(recipeId);
+
+
+        verify(recipeRepository).deleteById(recipeId);
     }
 
     @Test
