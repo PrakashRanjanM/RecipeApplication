@@ -138,7 +138,7 @@ class RecipeServiceImplTest {
     }
 
     @Test
-    void testGetRecipesByPreparationTime() throws ResourceNotFoundException{
+    void testGetRecipesByPreparationTime() throws ResourceNotFoundException {
         int prepTime = 30;
         Recipe recipe = GetTestObjects.getRecipe();
         recipe.setPreparationTime(prepTime);
@@ -162,17 +162,17 @@ class RecipeServiceImplTest {
     }
 
 
-     @Test
-     void shouldHandleDataIntegrityIssues_whenUpdateRecipeIsCalled() throws JsonMappingException {
-         Recipe recipe = GetTestObjects.getRecipe();
-         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
+    @Test
+    void shouldHandleDataIntegrityIssues_whenUpdateRecipeIsCalled() throws JsonMappingException {
+        Recipe recipe = GetTestObjects.getRecipe();
+        RecipeDto recipeDto = GetTestObjects.getRecipeDto();
 
-         when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
-         when(objectMapper.updateValue(recipe, recipeDto)).thenReturn(recipe);
-         when(recipeRepository.save(any(Recipe.class))).thenThrow(DataIntegrityViolationException.class);
+        when(recipeRepository.findById(1)).thenReturn(Optional.of(recipe));
+        when(objectMapper.updateValue(recipe, recipeDto)).thenReturn(recipe);
+        when(recipeRepository.save(any(Recipe.class))).thenThrow(DataIntegrityViolationException.class);
 
-         assertThrows(DataIntegrityViolationException.class, () -> recipeService.updateRecipe(1, recipeDto));
-     }
+        assertThrows(DataIntegrityViolationException.class, () -> recipeService.updateRecipe(1, recipeDto));
+    }
 
     @Test
     void testGetRecipesByPreparationTime_NotFound() {
@@ -306,6 +306,7 @@ class RecipeServiceImplTest {
 
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByCategory(category));
     }
+
     @Test
     void shouldThrowException_WhenNoRecipesFound() {
         when(recipeRepository.findAll()).thenReturn(Collections.emptyList());
@@ -318,7 +319,7 @@ class RecipeServiceImplTest {
     void shouldReturnRecipe_whenGetRecipeByIdIsCalled() throws ResourceNotFoundException {
 
         int id = 1;
-        Recipe recipe= GetTestObjects.getRecipe();
+        Recipe recipe = GetTestObjects.getRecipe();
         RecipeDto expectedRecipeDto = GetTestObjects.getRecipeDto();
 
         when(recipeRepository.findById(id)).thenReturn(Optional.of(recipe));
@@ -367,30 +368,81 @@ class RecipeServiceImplTest {
 
         assertThrows(ResourceNotFoundException.class, () -> recipeService.getRecipesByTag(tag));
     }
+    @Test
+    void testDeleteRecipeById_Success() throws RecipeClassExceptionHandle {
+        Integer recipeId = GetTestObjects.getValidRecipeId();
+        Recipe recipe = GetTestObjects.getSampleRecipe();
+        when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipe));
 
+        assertDoesNotThrow(() -> recipeService.deleteRecipeById(recipeId));
+        verify(recipeRepository).delete(recipe);
+    }
 
     @Test
     void testDeleteRecipeById_InvalidId() {
-        when(recipeRepository.findById(1)).thenReturn(Optional.empty());
-        Exception exception = assertThrows(RecipeClassExceptionHandle.class, () -> recipeService.deleteRecipeById(1));
-        assertEquals("Recipe not found for RecipeId: 1", exception.getMessage());
+        Integer recipeId = GetTestObjects.getValidRecipeId();
+        when(recipeRepository.findById(recipeId)).thenReturn(Optional.empty());
+
+        RecipeClassExceptionHandle exception = assertThrows(RecipeClassExceptionHandle.class, () -> recipeService.deleteRecipeById(recipeId));
+        assertEquals("Recipe not found for RecipeId: " + recipeId, exception.getMessage());
     }
 
     @Test
     void testDeleteRecipeById_NullId() {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(null));
+        Integer recipeId = GetTestObjects.getNullRecipeId();
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(recipeId));
         assertEquals("Id must not be null", exception.getMessage());
     }
 
     @Test
     void testDeleteRecipeById_NegativeId() {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(-1));
+        Integer recipeId = GetTestObjects.getInvalidRecipeId();
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(recipeId));
         assertEquals("Id must not be zero or negative", exception.getMessage());
     }
 
     @Test
     void testDeleteRecipeById_ZeroId() {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(0));
+        Integer recipeId = GetTestObjects.getZeroRecipeId();
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(recipeId));
         assertEquals("Id must not be zero or negative", exception.getMessage());
+    }
+    @Test
+    void testDeleteRecipesByCategory_Success() {
+        String category = GetTestObjects.getValidCategory();
+        List<Recipe> recipes = GetTestObjects.getSampleRecipesList();
+        when(recipeRepository.findByCategory(category)).thenReturn(recipes);
+
+        assertDoesNotThrow(() -> recipeService.deleteRecipesByCategory(category));
+        verify(recipeRepository).deleteAll(recipes);
+    }
+
+    @Test
+    void testDeleteRecipesByCategory_NullCategory() {
+        String category = GetTestObjects.getNullCategory();
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipesByCategory(category));
+        assertEquals("Invalid category. The input should not be null.", exception.getMessage());
+    }
+
+    @Test
+    void testDeleteRecipesByCategory_EmptyCategory() {
+        String category = GetTestObjects.getEmptyCategory();
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipesByCategory(category));
+        assertEquals("Invalid category. The input should not be empty.", exception.getMessage());
+    }
+
+    @Test
+    void testDeleteRecipesByCategory_InvalidCharacters() {
+        String category = GetTestObjects.getInvalidCharactersCategory();
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipesByCategory(category));
+        assertEquals("Invalid category. The input should contain only valid characters.", exception.getMessage());
+    }
+
+    @Test
+    void testDeleteRecipesByCategory_NoRecipesFound() {
+        String category = GetTestObjects.getNoRecipesFoundCategory();
+        when(recipeRepository.findByCategory(category)).thenReturn(Collections.emptyList());
+        Exception exception = assertThrows(ResourceNotFoundException.class, () -> recipeService.deleteRecipesByCategory(category));
+        assertEquals("No recipes found under category: " + category, exception.getMessage());
     }
 }

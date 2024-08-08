@@ -1,7 +1,7 @@
 package com.epam.recipe_service.service;
 
-
 import com.epam.recipe_service.config.MailConfig;
+import com.epam.recipe_service.constants.UserConstants;
 import jakarta.mail.*;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
@@ -22,8 +22,6 @@ public class EmailService {
 
         final String username = mailConfig.getUsername();
         final String password = mailConfig.getPassword();
-        final String fromAlias = "RecipeService";
-        final String replyToAddress = "support@support.com";
 
         Session session = Session.getInstance(props,
                 new jakarta.mail.Authenticator() {
@@ -35,19 +33,14 @@ public class EmailService {
 
         try {
             Message message = new MimeMessage(session);
-
-            message.setFrom(new InternetAddress(username,fromAlias));//Using Alia
-
-            message.setReplyTo(InternetAddress.parse(replyToAddress));
-
-            message.setRecipients(Message.RecipientType.TO,
-                    InternetAddress.parse(toAddress));
+            message.setFrom(new InternetAddress(username, UserConstants.FROM_ALIAS));
+            message.setReplyTo(InternetAddress.parse(UserConstants.REPLY_TO_ADDRESS));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toAddress));
             message.setSubject(subject);
             message.setText(body);
 
             Transport.send(message);
             log.info("Email sent successfully");
-
 
         } catch (MessagingException e) {
             log.warn(Arrays.toString(e.getStackTrace()));

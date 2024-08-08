@@ -1,6 +1,6 @@
 package com.epam.recipe_service.service;
 
-
+import com.epam.recipe_service.constants.UserConstants;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -15,16 +15,13 @@ public class EmailNotification implements UserNotification {
     @Override
     public void sendNotification(String email) {
         emailService.sendEmail(email,
-                "Welcome to Recipe Services",
-                "Thank you for registering with the Recipe Platform.");
+                UserConstants.WELCOME_SUBJECT,
+                UserConstants.WELCOME_BODY);
     }
 
     public void sendOtp(String email, String otp) {
         emailService.sendEmail(email,
-                "Your OTP for Password Reset",
-                "Your OTP for password reset is: " + otp);
+                UserConstants.OTP_SUBJECT,
+                UserConstants.OTP_BODY_PREFIX + otp);
     }
-
-
-
 }

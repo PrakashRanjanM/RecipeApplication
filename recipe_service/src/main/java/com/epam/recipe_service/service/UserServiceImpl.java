@@ -1,6 +1,6 @@
 package com.epam.recipe_service.service;
 
-
+import com.epam.recipe_service.constants.UserConstants;
 import com.epam.recipe_service.dto.LoginDto;
 import com.epam.recipe_service.dto.TokenResponseDto;
 import com.epam.recipe_service.dto.UserDto;
@@ -28,36 +28,25 @@ import java.util.Random;
 @Service
 public class UserServiceImpl implements UserService {
 
-   private final UserRepository userRepository;
+    private final UserRepository userRepository;
+    private final ObjectMapper objectMapper;
+    private final EmailNotification emailNotification;
+    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final ResetPasswordTokenRepository resetPasswordTokenRepository;
+    private final TokenService tokenService;
 
-   private final ObjectMapper objectMapper;
-
-   private final EmailNotification emailNotification;
-
-   private final PasswordEncoder passwordEncoder;
-
-   private final AuthenticationManager authenticationManager;
-
-   private final ResetPasswordTokenRepository resetPasswordTokenRepository;
-
-    TokenService tokenService;
-
-
-    UserServiceImpl(UserRepository userRepository,
-            ObjectMapper objectMapper,
-            EmailNotification emailNotification,
-            PasswordEncoder passwordEncoder,
-                    AuthenticationManager authenticationManager,
-                    TokenService tokenService,
-                    ResetPasswordTokenRepository resetPasswordTokenRepository){
-
+    public UserServiceImpl(UserRepository userRepository, ObjectMapper objectMapper,
+                           EmailNotification emailNotification, PasswordEncoder passwordEncoder,
+                           AuthenticationManager authenticationManager, TokenService tokenService,
+                           ResetPasswordTokenRepository resetPasswordTokenRepository) {
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
-        this.passwordEncoder = passwordEncoder;
         this.emailNotification = emailNotification;
+        this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
-        this.tokenService= tokenService;
-        this.resetPasswordTokenRepository=resetPasswordTokenRepository;
+        this.tokenService = tokenService;
+        this.resetPasswordTokenRepository = resetPasswordTokenRepository;
     }
 
     private Integer generateRandomOtp() {
@@ -67,48 +56,36 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto registerUser(UserDto userDto) throws PasswordDoesNotMatchException {
-        if(!userDto.getPassword().equals(userDto.getConfirmPassword())){
-            throw new PasswordDoesNotMatchException("Your Password and Confirm Password does not matched.");
+        if (!userDto.getPassword().equals(userDto.getConfirmPassword())) {
+            throw new PasswordDoesNotMatchException(UserConstants.PASSWORD_MISMATCH_ERROR);
         }
-
-        UserEntity userEntity = objectMapper.convertValue(userDto,UserEntity.class);
+        UserEntity userEntity = objectMapper.convertValue(userDto, UserEntity.class);
         userEntity.setPassword(passwordEncoder.encode(userDto.getPassword()));
-
-        userDto = objectMapper.convertValue(userRepository.save(userEntity),UserDto.class);
-
+        userDto = objectMapper.convertValue(userRepository.save(userEntity), UserDto.class);
         emailNotification.sendNotification(userDto.getEmail());
         return userDto;
     }
 
     @Override
     public TokenResponseDto loginUser(LoginDto loginDto) {
-
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 loginDto.getUserName(), loginDto.getPassword());
-
-        String token =  tokenService.generateToken(authenticationManager.authenticate(authentication));
-
-        return new TokenResponseDto(token,"Bearer");
+        String token = tokenService.generateToken(authenticationManager.authenticate(authentication));
+        return new TokenResponseDto(token, UserConstants.TOKEN_TYPE);
     }
 
     @Transactional
     @Override
     public Integer createOtp(String email) throws ResourceNotFoundException {
         UserEntity user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("User Not Found"));
-
-        Integer otp = null;
-        if (user != null) {
-            resetPasswordTokenRepository.deleteByEmail(email);
-            otp = generateRandomOtp();
-
-            PasswordResetToken passwordResetToken = PasswordResetToken.builder()
-                    .email(email)
-                    .otp(otp)
-                    .otpExpiryTime(LocalDateTime.now().plusMinutes(5))
-                    .build();
-            resetPasswordTokenRepository.save(passwordResetToken);
-        }
+                .orElseThrow(() -> new ResourceNotFoundException(UserConstants.USER_NOT_FOUND_ERROR));
+        Integer otp = generateRandomOtp();
+        PasswordResetToken passwordResetToken = PasswordResetToken.builder()
+                .email(email)
+                .otp(otp)
+                .otpExpiryTime(LocalDateTime.now().plusMinutes(UserConstants.OTP_EXPIRY_MINUTES))
+                .build();
+        resetPasswordTokenRepository.save(passwordResetToken);
         return otp;
     }
 
@@ -116,28 +93,20 @@ public class UserServiceImpl implements UserService {
     public void verifyOtp(String email, Integer otp) throws InvalidOtpException {
         PasswordResetToken passwordResetToken = resetPasswordTokenRepository.findByEmail(email)
                 .filter(token -> Objects.equals(otp, token.getOtp()))
-                .orElseThrow(() -> new InvalidOtpException("Invalid OTP"));
-
+                .orElseThrow(() -> new InvalidOtpException(UserConstants.INVALID_OTP_ERROR));
         if (passwordResetToken.getOtpExpiryTime().isBefore(LocalDateTime.now())) {
-            throw new InvalidOtpException("OTP expired");
+            throw new InvalidOtpException(UserConstants.OTP_EXPIRED_ERROR);
         }
-
     }
 
     @Override
     public void resetPassword(String email, String newPassword) throws ResourceNotFoundException {
         UserEntity user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
-
+                .orElseThrow(() -> new ResourceNotFoundException(UserConstants.USER_NOT_FOUND_ERROR));
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
-
         PasswordResetToken passwordResetToken = resetPasswordTokenRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Password reset token not found"));
-       resetPasswordTokenRepository.delete(passwordResetToken);
-
+                .orElseThrow(() -> new ResourceNotFoundException(UserConstants.PASSWORD_RESET_TOKEN_NOT_FOUND_ERROR));
+        resetPasswordTokenRepository.delete(passwordResetToken);
     }
-
-
 }
-

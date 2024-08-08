@@ -7,6 +7,7 @@ import { registerStart, updateField, registerSuccess, registerFailure, resetUser
 import './UserRegisterStyle.css';
 import { RootState } from '../../store/store';
 
+
 const UserRegister = () => {
     const dispatch = useAppDispatch();
     const { status, firstName, lastName, email, phoneNumber, password, confirmPassword } = useAppSelector((state: RootState) => state.user);
@@ -213,3 +214,4 @@ const UserRegister = () => {
 };
 
 export default UserRegister;
+

@@ -1,5 +1,6 @@
 package com.epam.recipe_service.controller;
 
+import com.epam.recipe_service.constants.RecipeConstants;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
@@ -69,9 +70,13 @@ public class RecipeController {
     @DeleteMapping("{recipeId}")
     public ResponseEntity<String> deleteRecipeById(@PathVariable Integer recipeId) throws RecipeClassExceptionHandle {
         recipeService.deleteRecipeById(recipeId);
+        return new ResponseEntity<>(RecipeConstants.RECIPE_DELETED_SUCCESS, HttpStatus.OK);
 
-        return new ResponseEntity<>("Recipe successfully deleted", HttpStatus.OK);
-
+    }
+    @DeleteMapping("category/{category}")
+    public ResponseEntity<String> deleteRecipesByCategory(@PathVariable String category) throws ResourceNotFoundException {
+        recipeService.deleteRecipesByCategory(category);
+        return new ResponseEntity<>("Recipes successfully deleted under category: " + category, HttpStatus.OK);
     }
 }
 
