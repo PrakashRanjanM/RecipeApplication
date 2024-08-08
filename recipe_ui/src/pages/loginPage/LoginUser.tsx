@@ -6,16 +6,27 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { ClipLoader } from 'react-spinners';
 import './LoginStyle.css';
+import { LoginResponseError } from '../../interface/LoginResponseError'
 
 
-interface LoginResponseError {
-  response?: {
-    data?: {
-      errorCode?: string;
-      errorMessage?: string[];
-    }
+function getErrorMessage(error: { message: string, code?: string }): string {
+  const err = error as LoginResponseError;
+  const errorCode = err.response?.data?.errorCode;
+  const defaultErrorMessage = err.response?.data?.errorMessage?.[0] || 'Login failed. Please try again.';
+
+  switch (errorCode) {
+    case 'UNAUTHORIZED':
+      return 'No account found with the given email. Please register.';
+    case 'INVALID_PASSWORD':
+      return 'Incorrect password. Please try again.';
+    case 'TOO_MANY_ATTEMPTS_TRY_LATER':
+      return 'Too many failed attempts. Please try again later.';
+    default:
+      return error.message || defaultErrorMessage;
   }
 }
+
+
 
 const LoginPage: FC = () => {
     const [username, setUsername] = useState<string>('');
@@ -45,25 +56,8 @@ const LoginPage: FC = () => {
               navigate('/');
           }, 2500); 
            }).catch((error: { message: string, code?: string }) => {
-             console.log("Error:", error); 
-            const err = error as LoginResponseError;
-            const errorCode = err.response?.data?.errorCode;
-            let errorMessage = err.response?.data?.errorMessage?.[0] || 'Login failed. Please try again.';
-            switch (errorCode) {
-              case 'UNAUTHORIZED':
-                errorMessage = 'No account found with the given email. Please register.';
-                break;
-              case 'INVALID_PASSWORD':
-                errorMessage = 'Incorrect password. Please try again.';
-                break;
-              case 'TOO_MANY_ATTEMPTS_TRY_LATER':
-                errorMessage = 'Too many failed attempts. Please try again later.';
-                break;
-              default:
-                errorMessage = error.message || 'Login failed. Please try again.';
-                break;
-            }
-              toast.error(`Login failed: ${errorMessage}`, {
+            const errorMessage = getErrorMessage(error);
+          toast.error(`Login failed: ${errorMessage}`, {
                   position: "top-right",
                   autoClose: 5000,
                   hideProgressBar: false,
