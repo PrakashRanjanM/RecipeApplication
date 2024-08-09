@@ -24,7 +24,7 @@ const initialState: RecipeSearchState = {
 
 export const searchRecipes = createAsyncThunk('recipes/searchRecipes', async (query: string) => {
     const baseUrl = process.env.REACT_APP_API_URL;
-    const token = localStorage.getItem('jwtToken'); 
+    const token = sessionStorage.getItem('jwtToken'); 
 
     try {
         const response = await request

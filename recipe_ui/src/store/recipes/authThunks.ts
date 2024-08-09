@@ -23,7 +23,7 @@ export const loginUser = createAsyncThunk<
       }
       
       const token = response.body.token;
-      localStorage.setItem('jwtToken', token);
+      sessionStorage.setItem('jwtToken', token);
       return response.body as LoginResponse; 
     } catch (error: any) {
       const errorMessage = error.response?.body?.message || 'Failed to log in';

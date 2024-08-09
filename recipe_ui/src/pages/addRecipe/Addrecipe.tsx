@@ -37,7 +37,7 @@ export const AddRecipe = () => {
       preparationTime: parseInt(prepTime),
       tag,
     };
-    const token = localStorage.getItem('jwtToken');
+    const token = sessionStorage.getItem('jwtToken');
     const baseUrl = process.env.REACT_APP_API_URL;
     try {
       const response = await request
