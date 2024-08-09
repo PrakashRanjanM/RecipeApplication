@@ -1,5 +1,8 @@
 import './AddrecipeStyle.css';
 import React, { useState } from 'react';
+import request from 'superagent';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export const AddRecipe = () => {
   const [name, setName] = useState('');
@@ -8,7 +11,6 @@ export const AddRecipe = () => {
   const [ingredients, setIngredients] = useState('');
   const [prepTime, setPrepTime] = useState('');
   const [tag, setTag] = useState('');
-
   const categories = [
     "American",
     "Italian",
@@ -35,35 +37,31 @@ export const AddRecipe = () => {
       preparationTime: parseInt(prepTime),
       tag,
     };
-
+    const token = localStorage.getItem('jwtToken');
+    const baseUrl = process.env.REACT_APP_API_URL;
     try {
-      const res = await fetch('http://localhost:8080/recipes', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(recipeData),
-      });
-
-      if (!res.ok) {
-        throw new Error('Failed to submit recipe');
-      }
-
+      const response = await request
+      .post(`${baseUrl}/recipes`)
+      .send(recipeData)
+      .set('Accept', 'application/json')
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json');
       setName('');
       setDescription('');
       setCategory('');
       setIngredients('');
       setPrepTime('');
-
-      alert('Recipe submitted successfully!');
+      toast.success('Recipe submitted successfully!');
+      toast.success(response.body.message);
     } catch (error) {
-      alert('Error submitting recipe. Please try again.');
+      toast.error('Error submitting recipe. Please try again.');
     }
     
   };
   return (
     <section className="form-container">
       <form className="form" onSubmit={handleSubmit}>
+      <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
         <h1 className="recipe-name">Add your Recipe</h1>
        
         <input className='input-box'

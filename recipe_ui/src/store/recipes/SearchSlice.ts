@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import request from 'superagent'; 
 
 type Recipe = {
     id: number;
@@ -22,9 +23,22 @@ const initialState: RecipeSearchState = {
 };
 
 export const searchRecipes = createAsyncThunk('recipes/searchRecipes', async (query: string) => {
-    const response = await fetch(`http://localhost:8080/recipes/name?name=${query}`);
-    const data = await response.json();
-    return data;
+    const baseUrl = process.env.REACT_APP_API_URL;
+    const token = localStorage.getItem('jwtToken'); 
+
+    try {
+        const response = await request
+        .get(`${baseUrl}/recipes/name?name=${query}`)
+        .set('Authorization', `Bearer ${token}`)
+        .set('Content-Type', 'application/json');
+        return response.body;
+    }catch (error:unknown) {
+        if (error instanceof Error) {
+            throw new Error(error.message || 'Default error message');
+        } else {
+            throw new Error('An unexpected error occurred');
+        }
+    }
 });
 
 export const searchSlice = createSlice({

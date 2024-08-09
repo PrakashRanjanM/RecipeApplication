@@ -21,7 +21,9 @@ export const loginUser = createAsyncThunk<
       if (!response.ok) {
         throw new Error(response.body.message || 'Failed to log in');
       }
-
+      
+      const token = response.body.token;
+      localStorage.setItem('jwtToken', token);
       return response.body as LoginResponse; 
     } catch (error: any) {
       const errorMessage = error.response?.body?.message || 'Failed to log in';
