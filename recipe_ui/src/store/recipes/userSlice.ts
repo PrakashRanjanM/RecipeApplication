@@ -50,6 +50,6 @@ export const userSlice = createSlice({
     },
   });
   
-export const { registerStart, registerSuccess, registerFailure, updateField, resetUserFields} = userSlice.actions;
+export const { registerStart, registerSuccess, registerFailure, updateField,resetUserFields} = userSlice.actions;
   
 export default userSlice.reducer;

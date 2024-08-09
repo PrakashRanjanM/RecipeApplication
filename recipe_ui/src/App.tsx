@@ -4,7 +4,7 @@ import { createRoutesFromElements } from 'react-router-dom';
 import { AddRecipe } from './pages/addRecipe/Addrecipe';
 import { DashBoard } from './layouts/DashBoard';
 import UserRegister from './pages/userRegistration/UserRegister';
-import {LoginUser} from './pages/loginPage/LoginUser';
+import LoginUser from './pages/loginPage/LoginUser';
 
 const router = createBrowserRouter(
   createRoutesFromElements(

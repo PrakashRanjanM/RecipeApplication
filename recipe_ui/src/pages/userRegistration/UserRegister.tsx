@@ -25,7 +25,7 @@ const UserRegister = () => {
         if (name.startsWith(" ")) return "Name should not start with a space.";
         if (name.endsWith(" ")) return "Name should not end with a space.";
         if (!/^[A-Za-z ]+$/.test(name.trim())) return "Name should only contain letters and spaces.";
-        if (name.length < 5) return "Name should be at least 5 characters long.";
+        if (name.length < 3) return "Name should be at least 3 characters long.";
         return '';
     };
 
@@ -214,5 +214,4 @@ const UserRegister = () => {
 };
 
 export default UserRegister;
-
 
