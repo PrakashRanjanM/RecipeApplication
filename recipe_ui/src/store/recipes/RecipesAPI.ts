@@ -1,7 +1,14 @@
-export const fetchRecipes = async () => {
-    const response = await fetch('http://localhost:8080/recipes');
-    if (!response.ok) {
-      throw new Error('Failed to fetch recipes');
+import request from 'superagent'; 
+export const fetchRecipes = async (): Promise<any> => {
+    const baseUrl = process.env.REACT_APP_API_URL;
+    try {
+        const response = await request.get(`${baseUrl}/recipes`);
+        return response.body;
+    } catch (error) {
+        if (error instanceof Error) {
+            throw new Error(error.message || 'Failed to fetch recipes');
+        } else {
+            throw new Error('An unexpected error occurred');
+        }
     }
-    return response.json();
-  };
+};
