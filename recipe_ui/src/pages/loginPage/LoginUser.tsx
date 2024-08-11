@@ -7,6 +7,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { ClipLoader } from 'react-spinners';
 import './LoginStyle.css';
 import { LoginResponseError } from '../../interface/LoginResponseError'
+// import CryptoJS from 'crypto-js';
 
 
 function getErrorMessage(error: { message: string, code?: string }): string {
@@ -37,6 +38,9 @@ const LoginPage: FC = () => {
     const isLoading = useAppSelector(state => state.auth.isLoading); 
     const handleLoginSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        // const secretKey = 'your-secret-key';
+        // const encryptedPassword = CryptoJS.AES.encrypt(password, secretKey).toString();
 
         dispatch(loginUser({ userName: username, password: password }))
             .unwrap()

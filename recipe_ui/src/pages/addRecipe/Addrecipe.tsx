@@ -38,7 +38,7 @@ export const AddRecipe = () => {
       tag,
     };
     const token = sessionStorage.getItem('jwtToken');
-    const baseUrl = process.env.REACT_APP_API_URL;
+    const baseUrl = process.env.REACT_APP_API_URL|| 'http://localhost:8080';
     try {
       const response = await request
       .post(`${baseUrl}/recipes`)
@@ -118,6 +118,12 @@ export const AddRecipe = () => {
             required 
             title="Preparation time must be between 5 and 2160 minutes"
         />
+            <input
+              type="file"
+              accept="image/*"
+              id="recipe-image"
+              name="recipeImage"
+            />
           <select 
               className='meal-type'
               value={tag}
