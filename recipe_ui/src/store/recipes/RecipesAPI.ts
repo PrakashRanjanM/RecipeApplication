@@ -1,6 +1,6 @@
 import request from 'superagent'; 
 export const fetchRecipes = async (): Promise<any> => {
-    const baseUrl = process.env.REACT_APP_API_URL;
+    const baseUrl = process.env.REACT_APP_API_URL|| 'http://localhost:8080';
     try {
         const response = await request.get(`${baseUrl}/recipes`);
         return response.body;

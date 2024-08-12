@@ -43,4 +43,5 @@ export const recipesSlice = createSlice({
         });
     },
   });
+
 export default recipesSlice.reducer;

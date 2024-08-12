@@ -4,6 +4,8 @@ import './SearchBox.css'
 import { CiSearch } from "react-icons/ci";
 import { useAppDispatch } from '../../hooks';
 import { searchRecipes } from '../../store/recipes/SearchSlice';
+import { getRecipes} from '../../store/recipes/recipesSlice';
+import { clearSearchResults } from '../../store/recipes/SearchSlice';
 
 
 export const SearchBoxComponent = () => {
@@ -12,17 +14,20 @@ export const SearchBoxComponent = () => {
 
     const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        dispatch(searchRecipes(search));
-
-    }
-
+        if (search.trim() === '') {
+            dispatch(clearSearchResults());
+            dispatch(getRecipes());
+        } else {
+            dispatch(searchRecipes(search));
+        }
+    };
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newInput = e.target.value;
         if (/^[a-zA-Z0-9\s]*$/.test(newInput)) {
             setSearch(newInput);
         }
     }
-    
+      
   return (
      <div className='search'>
         <div className='search-content'>
