@@ -1,4 +1,4 @@
-import { configureStore,ThunkAction,Action } from '@reduxjs/toolkit';
+import { configureStore,ThunkAction,Action, EnhancedStore } from '@reduxjs/toolkit';
 import recipesReducer from './recipes/recipesSlice';
 import searchReducer from './recipes/SearchSlice';
 import userReducer from './recipes/userSlice';
