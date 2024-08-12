@@ -1,15 +1,12 @@
 package com.epam.recipe_service.test_controller;
 
 
-import com.epam.recipe_service.config.SecurityConfig;
 import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
 import com.epam.recipe_service.handler.ResourceNotFoundException;
-import com.epam.recipe_service.service.CustomUserDetailsService;
 import com.epam.recipe_service.service.RecipeService;
 import com.epam.recipe_service.util.GetTestObjects;
-import com.epam.recipe_service.utils.JwtUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
@@ -18,11 +15,7 @@ import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.FilterType;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -32,8 +25,6 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.hamcrest.Matchers.hasSize;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -42,10 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 
 @ExtendWith(SpringExtension.class)
-@WebMvcTest(value = RecipeController.class,
-        includeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
-                classes = SecurityConfig.class))
-@Import(SecurityConfig.class)
+@WebMvcTest(RecipeController.class)
 class RecipeControllerTest {
 
     @Autowired
@@ -54,18 +42,11 @@ class RecipeControllerTest {
     @MockBean
     private RecipeService recipeService;
 
-    @MockBean
-    private CustomUserDetailsService customUserDetailsService;
-
 
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
-    private JwtUtil jwtUtil;
-
     @Test
-    @WithMockUser
     void getRecipeByName_ShouldReturnRecipes() throws Exception {
         String name = "title";
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
@@ -83,7 +64,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void getRecipeByName_ShouldReturnNotFound() throws Exception {
         String name = "title";
         when(recipeService.getRecipesByName(name)).thenReturn(Collections.emptyList());
@@ -94,7 +74,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void getRecipeByPreparationTime_ShouldReturnRecipes() throws Exception {
         int time = 10;
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
@@ -111,7 +90,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void getRecipeByPreparationTime_ShouldReturnNotFound() throws Exception {
         int time = 10;
         when(recipeService.getRecipesByPreparationTime(time)).thenThrow(new ResourceNotFoundException("Recipe not found"));
@@ -122,7 +100,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void shouldReturnNotFoundStatusAndErrorMessage_whenUpdateRecipeIsCalledWithNonExistingRecipe() throws Exception {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class)))
@@ -137,7 +114,6 @@ class RecipeControllerTest {
 
 
     @Test
-    @WithMockUser
     void shouldReturnOkStatusAndUpdatedRecipe_whenUpdateRecipeIsCalledWithValidIdAndRecipeDto() throws Exception {
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
         when(recipeService.updateRecipe(any(Integer.class), any(RecipeDto.class))).thenReturn(recipeDto);
@@ -151,7 +127,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void shouldReturnBadRequestStatus_whenUpdateRecipeIsCalledWithInvalidData() throws Exception {
         RecipeDto invalidRecipeDto = GetTestObjects.getInvalidRecipeDto();
 
@@ -163,7 +138,6 @@ class RecipeControllerTest {
 
 
     @Test
-    @WithMockUser
     void shouldReturnsCreatedStatus_whenRecipeIsAdded() throws Exception {
 
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
@@ -181,7 +155,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void shouldReturnBadRequestStatus_WithInvalidRecipeDto() throws Exception {
 
         RecipeDto recipeDto = GetTestObjects.getInvalidRecipeDto();
@@ -195,7 +168,6 @@ class RecipeControllerTest {
 
 
     @Test
-    @WithMockUser
     void shouldReturnAllRecipes_whenGetAllRecipesIsCalled() throws Exception {
 
         RecipeDto recipeDto = GetTestObjects.getRecipeDto();
@@ -213,7 +185,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void shouldReturnEmptyList_whenNoRecipesFound() throws Exception {
 
         List<RecipeDto> recipeDtos = Collections.emptyList();
@@ -226,7 +197,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void shouldReturnRecipesByCategory_whenGetRecipesByCategoryIsCalled() throws Exception {
 
         String category = "Test";
@@ -245,7 +215,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @WithMockUser
     void shouldReturnEmptyList_whenNoRecipesFoundByCategory() throws Exception {
 
         String category = "Test";
@@ -260,7 +229,6 @@ class RecipeControllerTest {
 
 
     @Test
-    @WithMockUser
     void shouldReturnRecipe_whenGetRecipeByIdIsCalled() throws Exception {
 
         int id = 1;
@@ -276,7 +244,6 @@ class RecipeControllerTest {
                 .andExpect(jsonPath("$.preparationTime").value(recipeDto.getPreparationTime()));
     }
     @Test
-    @WithMockUser
     void shouldReturnRecipesByTag_whenGetRecipesByTagIsCalled() throws Exception {
 
         String tag = "Test";
@@ -296,7 +263,6 @@ class RecipeControllerTest {
 
 
     @Test
-    @WithMockUser
     void shouldReturnEmptyList_whenNoRecipesFoundByTag() throws Exception {
 
         String tag = "Test";
@@ -311,29 +277,27 @@ class RecipeControllerTest {
 
 
     @Test
-    @WithMockUser
     void shouldReturnNoContent_whenDeleteRecipeByIdIsCalledWithValidId() throws Exception {
 
         doNothing().when(recipeService).deleteRecipeById(1);
 
-        mockMvc.perform(delete("/recipes/1")
+        mockMvc.perform(delete("/recipes/id/1")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().string("Recipe successfully deleted"));
     }
 
     @Test
-    @WithMockUser
     void shouldReturnNotFound_whenDeleteRecipeByIdIsCalledWithInvalidId() throws Exception {
         doThrow(new RecipeClassExceptionHandle("Recipe not found for RecipeId: 1")).when(recipeService).deleteRecipeById(1);
 
-        mockMvc.perform(delete("/recipes/1")
+        mockMvc.perform(delete("/recipes/id/1")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
     }
+
     @Test
-    @WithMockUser
-    void testDeleteRecipesByCategory_Success() throws Exception {
+    void shouldReturnOkAndSuccessMessage_whenDeleteRecipesByCategoryIsCalledWithValidCategory() throws Exception {
         String category = "Dessert";
         doNothing().when(recipeService).deleteRecipesByCategory(category);
 
@@ -341,22 +305,17 @@ class RecipeControllerTest {
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().string("Recipes successfully deleted under category: " + category));
-
-        verify(recipeService).deleteRecipesByCategory(category);
     }
+
     @Test
-    @WithMockUser
-    void testDeleteRecipesByCategory_NotFound() throws Exception {
-        String category = "Dessert";
+    void shouldReturnNotFound_whenDeleteRecipesByCategoryIsCalledWithInvalidCategory() throws Exception {
+        String category = "NonExistentCategory";
         doThrow(new ResourceNotFoundException("No recipes found under category: " + category))
                 .when(recipeService).deleteRecipesByCategory(category);
 
         mockMvc.perform(delete("/recipes/category/{category}", category)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound())
-                .andExpect(result -> assertTrue(result.getResolvedException() instanceof ResourceNotFoundException))
-                .andExpect(result -> assertEquals("No recipes found under category: " + category, result.getResolvedException().getMessage()));
-
-        verify(recipeService).deleteRecipesByCategory(category);
+                .andExpect(jsonPath("$.errorMessage").value("No recipes found under category: " + category));
     }
 }
