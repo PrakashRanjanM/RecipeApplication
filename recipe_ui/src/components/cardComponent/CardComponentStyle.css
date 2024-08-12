@@ -42,3 +42,10 @@
     font-style: italic;
     color: #808080;
 }
+.card-description p {
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}

@@ -23,7 +23,7 @@ const initialState: RecipeSearchState = {
 };
 
 export const searchRecipes = createAsyncThunk('recipes/searchRecipes', async (query: string) => {
-    const baseUrl = process.env.REACT_APP_API_URL;
+    const baseUrl = process.env.REACT_APP_API_URL|| 'http://localhost:8080';
     const token = sessionStorage.getItem('jwtToken'); 
 
     try {
@@ -44,7 +44,13 @@ export const searchRecipes = createAsyncThunk('recipes/searchRecipes', async (qu
 export const searchSlice = createSlice({
   name: 'search',
   initialState,
-  reducers: {},
+  reducers: {
+    clearSearchResults: (state) => {
+      state.results = [];
+      state.status = 'idle';
+      state.noResultsFound = false;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(searchRecipes.pending, (state) => {
@@ -61,5 +67,5 @@ export const searchSlice = createSlice({
       });
     }
 });
-
+export const { clearSearchResults } = searchSlice.actions;
 export default searchSlice.reducer;

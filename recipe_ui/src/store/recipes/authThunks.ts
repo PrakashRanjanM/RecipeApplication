@@ -11,7 +11,7 @@ export const loginUser = createAsyncThunk<
 >(
   'auth/loginUser',
   async (credentials, { rejectWithValue }) => {
-    const apiUrl = process.env.REACT_APP_API_URL;
+    const apiUrl = process.env.REACT_APP_API_URL|| 'http://localhost:8080';
     try {
       const response = await request
         .post(`${apiUrl}/users/login`)
