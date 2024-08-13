@@ -37,6 +37,7 @@ public class GlobalExceptionHandler {
                 .requestedURI(request.getDescription(false))
                 .build(), HttpStatus.NOT_FOUND);
     }
+
     @ExceptionHandler(RecipeClassExceptionHandle.class)
     public ResponseEntity<ExceptionResponseDto> handleRecipeClassExceptionHandle(RecipeClassExceptionHandle ex, WebRequest request) {
         return new ResponseEntity<>(ExceptionResponseDto.builder()
