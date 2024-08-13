@@ -1,4 +1,4 @@
-package com.registry.ServiceRegistry;
+package com.registry.service_registry;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
