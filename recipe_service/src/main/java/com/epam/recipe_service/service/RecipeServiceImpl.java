@@ -101,26 +101,29 @@ public class RecipeServiceImpl implements RecipeService{
     @Override
     public void deleteRecipesByCategory(String category) throws ResourceNotFoundException {
         String normalizedCategory = Optional.ofNullable(category)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid category. The input should not be null."))
+                .orElseThrow(() -> new IllegalArgumentException(RecipeConstants.INVALID_CATEGORY_NULL))
                 .trim()
                 .replaceAll("\\s+", " ");
 
         Optional.of(normalizedCategory)
                 .filter(c -> !c.isEmpty())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid category. The input should not be empty."));
+                .orElseThrow(() -> new IllegalArgumentException(RecipeConstants.INVALID_CATEGORY_EMPTY));
 
         Optional.of(normalizedCategory)
                 .filter(c -> c.matches("^[\\p{L}\\d .'-]+$"))
-                .orElseThrow(() -> new IllegalArgumentException("Invalid category. The input should contain only valid characters."));
+                .orElseThrow(() -> new IllegalArgumentException(RecipeConstants.INVALID_CATEGORY_CHARACTERS));
 
         List<Recipe> recipes = recipeRepository.findByCategory(normalizedCategory);
         Optional.ofNullable(recipes)
                 .filter(r -> !r.isEmpty())
-                .orElseThrow(() -> new ResourceNotFoundException("No recipes found under category: " + normalizedCategory));
+                .orElseThrow(() -> new ResourceNotFoundException(String.format(RecipeConstants.NO_RECIPES_FOUND_UNDER_CATEGORY, normalizedCategory)));
 
         recipeRepository.deleteAll(recipes);
     }
-        @Override
+
+
+
+    @Override
     public List<RecipeDto> getAllRecipes() throws ResourceNotFoundException {
         List<Recipe> recipes = recipeRepository.findAll();
         if (recipes.isEmpty()) {
