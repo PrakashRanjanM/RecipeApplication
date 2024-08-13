@@ -1,6 +1,7 @@
 package com.epam.recipe_service.test_controller;
 
 
+import com.epam.recipe_service.constants.RecipeConstants;
 import com.epam.recipe_service.controller.RecipeController;
 import com.epam.recipe_service.dto.RecipeDto;
 import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
@@ -25,6 +26,8 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.hamcrest.Matchers.hasSize;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -277,45 +280,34 @@ class RecipeControllerTest {
 
 
     @Test
-    void shouldReturnNoContent_whenDeleteRecipeByIdIsCalledWithValidId() throws Exception {
-
-        doNothing().when(recipeService).deleteRecipeById(1);
-
-        mockMvc.perform(delete("/recipes/id/1")
+    public void shouldDeleteByRecipeId() throws Exception {
+        Integer recipeId = 1;
+        mockMvc.perform(delete("/recipes")
+                        .param("recipeId", recipeId.toString())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Recipe successfully deleted"));
+                .andExpect(content().string(RecipeConstants.RECIPE_DELETED_SUCCESS));
+
+        verify(recipeService).deleteRecipeById(recipeId);
     }
-
     @Test
-    void shouldReturnNotFound_whenDeleteRecipeByIdIsCalledWithInvalidId() throws Exception {
-        doThrow(new RecipeClassExceptionHandle("Recipe not found for RecipeId: 1")).when(recipeService).deleteRecipeById(1);
 
-        mockMvc.perform(delete("/recipes/id/1")
-                        .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().isNotFound());
-    }
-
-    @Test
-    void shouldReturnOkAndSuccessMessage_whenDeleteRecipesByCategoryIsCalledWithValidCategory() throws Exception {
+    public void shouldDeleteByCategory() throws Exception {
         String category = "Dessert";
-        doNothing().when(recipeService).deleteRecipesByCategory(category);
-
-        mockMvc.perform(delete("/recipes/category/{category}", category)
+        mockMvc.perform(delete("/recipes")
+                        .param("category", category)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Recipes successfully deleted under category: " + category));
+                .andExpect(content().string(String.format(RecipeConstants.RECIPES_DELETED_BY_CATEGORY, category)));
+
+        verify(recipeService).deleteRecipesByCategory(category);
     }
-
     @Test
-    void shouldReturnNotFound_whenDeleteRecipesByCategoryIsCalledWithInvalidCategory() throws Exception {
-        String category = "NonExistentCategory";
-        doThrow(new ResourceNotFoundException("No recipes found under category: " + category))
-                .when(recipeService).deleteRecipesByCategory(category);
 
-        mockMvc.perform(delete("/recipes/category/{category}", category)
+    public void shouldThrowExceptionWhenNoParameterProvided() throws Exception {
+        mockMvc.perform(delete("/recipes")
                         .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.errorMessage").value("No recipes found under category: " + category));
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string(RecipeConstants.RECIPE_OR_CATEGORY_REQUIRED));
     }
 }

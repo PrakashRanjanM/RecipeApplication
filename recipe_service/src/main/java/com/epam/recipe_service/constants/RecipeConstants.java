@@ -28,6 +28,13 @@ package com.epam.recipe_service.constants;
         public static final String PREPARATION_TIME_MAX = "The preparation time cannot exceed 2160 minutes.";
         public static final String PREPARATION_TIME_MIN = "The preparation time must me more than 5 minutes.";
         public static final String TAG_REQUIRED = "Please provide a tag for the recipe.";
+        public static final String INVALID_CATEGORY_NULL = "Invalid category. The input should not be null.";
+        public static final String INVALID_CATEGORY_EMPTY = "Invalid category. The input should not be empty.";
+        public static final String INVALID_CATEGORY_CHARACTERS = "Invalid category. The input should contain only valid characters.";
+        public static final String RECIPES_DELETED_BY_CATEGORY = "Recipes successfully deleted under category: %s";
+        public static final String RECIPE_OR_CATEGORY_REQUIRED = "Please provide either a recipe ID or a category to delete.";
+
+
     }
 
 
