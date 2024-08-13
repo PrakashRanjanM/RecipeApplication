@@ -82,4 +82,3 @@ public class RecipeController {
         }).orElse(ResponseEntity.badRequest().body(RecipeConstants.RECIPE_OR_CATEGORY_REQUIRED)));
     }
 }
-
