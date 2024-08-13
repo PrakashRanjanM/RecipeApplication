@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 
 import java.util.List;
-import java.util.Optional;
+
 
 
 @RestController
@@ -66,19 +66,16 @@ public class RecipeController {
     public ResponseEntity<List<RecipeDto>> getRecipesByTag(@RequestParam String tag) throws ResourceNotFoundException {
         return ResponseEntity.ok(recipeService.getRecipesByTag(tag));
     }
-    @DeleteMapping
-    public ResponseEntity<String> deleteRecipes(@RequestParam Optional<Integer> recipeId,
-                                                @RequestParam Optional<String> category) {
-        if (!recipeId.isPresent() && !category.isPresent()) {
-            return ResponseEntity.badRequest().body(RecipeConstants.RECIPE_OR_CATEGORY_REQUIRED);
-        }
 
-        return recipeId.map(id -> {
-            recipeService.deleteRecipeById(id);
-            return ResponseEntity.ok(RecipeConstants.RECIPE_DELETED_SUCCESS);
-        }).orElseGet(() -> category.map(cat -> {
-            recipeService.deleteRecipesByCategory(cat);
-            return ResponseEntity.ok(String.format(RecipeConstants.RECIPES_DELETED_BY_CATEGORY, cat));
-        }).orElse(ResponseEntity.badRequest().body(RecipeConstants.RECIPE_OR_CATEGORY_REQUIRED)));
+    @DeleteMapping("id/{recipeId}")
+    public ResponseEntity<String> deleteRecipeById(@PathVariable Integer recipeId) throws RecipeClassExceptionHandle {
+        recipeService.deleteRecipeById(recipeId);
+        return new ResponseEntity<>(RecipeConstants.RECIPE_DELETED_SUCCESS, HttpStatus.OK);
+
+    }
+    @DeleteMapping("category/{category}")
+    public ResponseEntity<String> deleteRecipesByCategory(@PathVariable("category") String category) throws ResourceNotFoundException {
+        recipeService.deleteRecipesByCategory(category);
+        return new ResponseEntity<>("Recipes successfully deleted under category: " + category, HttpStatus.OK);
     }
 }
