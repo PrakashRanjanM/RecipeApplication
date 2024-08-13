@@ -25,28 +25,6 @@ repositories {
     mavenCentral()
 }
 
-//tasks.named('test') {
-//    useJUnitPlatform()
-//    finalizedBy('jacocoTestReport')
-//    jacoco {
-//        enabled = true
-//        excludes = ['**/sun/*',
-//                    '**/*$HibernateInstantiator*.class',
-//                    '**/build/*',
-//                    '**/config/**',
-//                    '**/constants/**',
-//                    '**/dto/**',
-//                    '**/handler/**',
-//                    '**/service/EmailService']
-//    }
-//    jacocoTestReport {
-//        dependsOn test
-//        reports {
-//            xml.required = true
-//            html.required = true
-//        }
-//    }
-//}
 tasks.named('test') {
     useJUnitPlatform()
     finalizedBy('jacocoTestReport')
