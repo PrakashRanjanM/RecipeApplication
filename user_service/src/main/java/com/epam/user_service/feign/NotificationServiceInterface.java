@@ -6,14 +6,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
-@FeignClient("NOTIFICATION-SERVICE")
+@FeignClient("USER-NOTIFICATION")
 public interface NotificationServiceInterface {
 
 
-    @PostMapping("otp")
+    @PostMapping("notifications/otp")
     public ResponseEntity<String> sendOtp(@RequestParam String email, String otp) throws MessagingException;
 
-    @PostMapping
+    @PostMapping("notifications")
     public ResponseEntity<String> sendWelcomeNotification(@RequestParam String email) throws MessagingException;
 
 }
