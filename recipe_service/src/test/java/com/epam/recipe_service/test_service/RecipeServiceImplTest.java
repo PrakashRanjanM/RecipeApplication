@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import com.epam.recipe_service.constants.RecipeConstants;
 import com.epam.recipe_service.handler.RecipeClassExceptionHandle;
 import com.epam.recipe_service.service.RecipeServiceImpl;
 import com.epam.recipe_service.util.GetTestObjects;
@@ -377,6 +376,7 @@ class RecipeServiceImplTest {
 
         recipeService.deleteRecipeById(recipeId);
 
+
         verify(recipeRepository).deleteById(recipeId);
     }
 
@@ -386,30 +386,29 @@ class RecipeServiceImplTest {
         when(recipeRepository.findById(recipeId)).thenReturn(Optional.empty());
 
         RecipeClassExceptionHandle exception = assertThrows(RecipeClassExceptionHandle.class, () -> recipeService.deleteRecipeById(recipeId));
-        assertEquals(RecipeConstants.RECIPE_NOT_FOUND_FOR_ID + recipeId, exception.getMessage());
+        assertEquals("Recipe not found for RecipeId: " + recipeId, exception.getMessage());
     }
 
     @Test
     void testDeleteRecipeById_NullId() {
         Integer recipeId = GetTestObjects.getNullRecipeId();
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(recipeId));
-        assertEquals(RecipeConstants.ID_MUST_NOT_BE_NULL, exception.getMessage());
+        assertEquals("Id must not be null", exception.getMessage());
     }
 
     @Test
     void testDeleteRecipeById_NegativeId() {
         Integer recipeId = GetTestObjects.getInvalidRecipeId();
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(recipeId));
-        assertEquals(RecipeConstants.ID_MUST_NOT_BE_ZERO_OR_NEGATIVE, exception.getMessage());
+        assertEquals("Id must not be zero or negative", exception.getMessage());
     }
 
     @Test
     void testDeleteRecipeById_ZeroId() {
         Integer recipeId = GetTestObjects.getZeroRecipeId();
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipeById(recipeId));
-        assertEquals(RecipeConstants.ID_MUST_NOT_BE_ZERO_OR_NEGATIVE, exception.getMessage());
+        assertEquals("Id must not be zero or negative", exception.getMessage());
     }
-
     @Test
     void testDeleteRecipesByCategory_Success() {
         String category = GetTestObjects.getValidCategory();
@@ -424,21 +423,21 @@ class RecipeServiceImplTest {
     void testDeleteRecipesByCategory_NullCategory() {
         String category = GetTestObjects.getNullCategory();
         Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipesByCategory(category));
-        assertEquals(RecipeConstants.INVALID_CATEGORY_NULL, exception.getMessage());
+        assertEquals("Invalid category. The input should not be null.", exception.getMessage());
     }
 
     @Test
     void testDeleteRecipesByCategory_EmptyCategory() {
         String category = GetTestObjects.getEmptyCategory();
         Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipesByCategory(category));
-        assertEquals(RecipeConstants.INVALID_CATEGORY_EMPTY, exception.getMessage());
+        assertEquals("Invalid category. The input should not be empty.", exception.getMessage());
     }
 
     @Test
     void testDeleteRecipesByCategory_InvalidCharacters() {
         String category = GetTestObjects.getInvalidCharactersCategory();
         Exception exception = assertThrows(IllegalArgumentException.class, () -> recipeService.deleteRecipesByCategory(category));
-        assertEquals(RecipeConstants.INVALID_CATEGORY_CHARACTERS, exception.getMessage());
+        assertEquals("Invalid category. The input should contain only valid characters.", exception.getMessage());
     }
 
     @Test
@@ -446,8 +445,6 @@ class RecipeServiceImplTest {
         String category = GetTestObjects.getNoRecipesFoundCategory();
         when(recipeRepository.findByCategory(category)).thenReturn(Collections.emptyList());
         Exception exception = assertThrows(ResourceNotFoundException.class, () -> recipeService.deleteRecipesByCategory(category));
-        assertEquals(String.format(RecipeConstants.NO_RECIPES_FOUND_UNDER_CATEGORY, category), exception.getMessage());
+        assertEquals("No recipes found under category: " + category, exception.getMessage());
     }
-
-
 }
