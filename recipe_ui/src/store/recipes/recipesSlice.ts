@@ -13,7 +13,7 @@ type RecipesState = {
     status: 'idle' | 'loading' | 'succeeded' | 'failed';
   };
 
-const initialState: RecipesState = {
+export const initialState: RecipesState = {
     recipes: [],
     status: 'idle',
   };

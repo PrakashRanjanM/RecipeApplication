@@ -1,7 +1,7 @@
 import { createSlice} from '@reduxjs/toolkit';
 import { loginUser } from './authThunks';
 
-interface AuthState {
+export interface AuthState {
   tokenData: { token: string; tokenType: string } | null;
   error: string | null;
   isLoading: boolean;
